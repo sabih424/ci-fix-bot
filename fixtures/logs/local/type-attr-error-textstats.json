@@ -1,0 +1,37 @@
+{
+  "id": "type-attr-error-textstats",
+  "source": "local",
+  "repo": "textstats",
+  "class": "type",
+  "secondary_classes": [],
+  "description": "Nonexistent list method.",
+  "commands": [
+    "mypy"
+  ],
+  "exit_codes": [
+    1
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/textstats/cli.py",
+      "line": 19
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -16,7 +16,7 @@\n         f\"chars: {stats.chars}\",\n     ]\n     for word, count in stats.top_words:\n-        lines.add(f\"  {word}: {count}\")\n+        lines.append(f\"  {word}: {count}\")\n     return \"\\n\".join(lines)\n \n \n",
+  "edits": [
+    {
+      "file": "src/textstats/cli.py",
+      "find": "lines.append(f\"  {word}: {count}\")",
+      "replace": "lines.add(f\"  {word}: {count}\")"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

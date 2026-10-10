@@ -1,0 +1,37 @@
+{
+  "id": "test-boundary-inventory",
+  "source": "local",
+  "repo": "inventory",
+  "class": "test_assert",
+  "secondary_classes": [],
+  "description": "Off-by-one at a boundary (>= became >).",
+  "commands": [
+    "pytest -q"
+  ],
+  "exit_codes": [
+    1
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/inventory/pricing.py",
+      "line": 18
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/pricing.py\n+++ b/src/inventory/pricing.py\n@@ -15,5 +15,5 @@\n \n \n def bulk_price(item: Item, quantity: int) -> float:\n-    percent = BULK_DISCOUNT_PERCENT if quantity > BULK_QUANTITY else 0.0\n+    percent = BULK_DISCOUNT_PERCENT if quantity >= BULK_QUANTITY else 0.0\n     return apply_discount(item.unit_price * quantity, percent)\n",
+  "edits": [
+    {
+      "file": "src/inventory/pricing.py",
+      "find": "quantity >= BULK_QUANTITY",
+      "replace": "quantity > BULK_QUANTITY"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

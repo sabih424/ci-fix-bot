@@ -1,0 +1,23 @@
+{
+  "id": "mixed-type-and-test-textstats--test",
+  "source": "gha",
+  "repo": "sabih424/ci-fix-bot-playground",
+  "mutation_id": "mixed-type-and-test-textstats",
+  "class": "test_assert",
+  "run_id": 38089096405,
+  "job_id": 114321657399,
+  "job_name": "test",
+  "failed_step": "Pytest",
+  "head_sha": "80a5e7f47b07af9ee57517e8fdabf60dcc074578",
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 40
+    },
+    {
+      "file": "src/textstats/stats.py",
+      "line": 23
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -20,7 +20,7 @@\n \n def tokenize(text: str) -> list[str]:\n     \"\"\"Return lowercase words in order of appearance.\"\"\"\n-    return [word for word in WORD_RE.findall(text)]\n+    return [word.lower() for word in WORD_RE.findall(text)]\n \n \n def count_lines(text: str) -> int:\n@@ -37,7 +37,7 @@\n     return ranked[:n]\n \n \n-def average_word_length(words: list[str]) -> int:\n+def average_word_length(words: list[str]) -> float:\n     if not words:\n         return 0.0\n     return sum(len(word) for word in words) / len(words)\n"
+}

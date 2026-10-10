@@ -1,0 +1,19 @@
+{
+  "id": "other-syntax-error-textstats--lint",
+  "source": "gha",
+  "repo": "sabih424/ci-fix-bot-playground",
+  "mutation_id": "other-syntax-error-textstats",
+  "class": "other",
+  "run_id": 38089099664,
+  "job_id": 114321667754,
+  "job_name": "lint",
+  "failed_step": "Ruff",
+  "head_sha": "d407c30d776d8c3306225cd570fa3193ede1bd45",
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 21
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -18,7 +18,7 @@\n     top_words: list[tuple[str, int]]\n \n \n-def tokenize(text: str) -> list[str]\n+def tokenize(text: str) -> list[str]:\n     \"\"\"Return lowercase words in order of appearance.\"\"\"\n     return [word.lower() for word in WORD_RE.findall(text)]\n \n"
+}

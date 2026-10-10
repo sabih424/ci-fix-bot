@@ -1,0 +1,22 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> src/inventory/__init__.py:3:1
+  |
+1 |   """A small class-based inventory library."""
+2 |
+3 | / from inventory.store import Inventory
+4 | | from inventory.models import Item, OutOfStockError
+  | |__________________________________________________^
+5 |
+6 |   __all__ = ["Inventory", "Item", "OutOfStockError"]
+  |
+help: Organize imports
+  |
+2 |
+3 + from inventory.models import Item, OutOfStockError
+4 | from inventory.store import Inventory
+  - from inventory.models import Item, OutOfStockError
+5 |
+  |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

@@ -1,0 +1,37 @@
+{
+  "id": "type-optional-return-inventory",
+  "source": "local",
+  "repo": "inventory",
+  "class": "type",
+  "secondary_classes": [],
+  "description": "Returns Item | None where Item is declared.",
+  "commands": [
+    "mypy"
+  ],
+  "exit_codes": [
+    1
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 47
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -44,4 +44,7 @@\n         return round(sum(item.total_value for item in self._items.values()), 2)\n \n     def _require(self, sku: str) -> Item:\n-        return self._items.get(sku)\n+        item = self._items.get(sku)\n+        if item is None:\n+            raise KeyError(sku)\n+        return item\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "        item = self._items.get(sku)\n        if item is None:\n            raise KeyError(sku)\n        return item\n",
+      "replace": "        return self._items.get(sku)\n"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

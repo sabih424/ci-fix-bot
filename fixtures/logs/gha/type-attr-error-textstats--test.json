@@ -1,0 +1,19 @@
+{
+  "id": "type-attr-error-textstats--test",
+  "source": "gha",
+  "repo": "sabih424/ci-fix-bot-playground",
+  "mutation_id": "type-attr-error-textstats",
+  "class": "type",
+  "run_id": 38089110950,
+  "job_id": 114321703734,
+  "job_name": "test",
+  "failed_step": "Pytest",
+  "head_sha": "d476b440685f1fe2da00c881d379b0f0567ea119",
+  "fix_locations": [
+    {
+      "file": "src/textstats/cli.py",
+      "line": 19
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -16,7 +16,7 @@\n         f\"chars: {stats.chars}\",\n     ]\n     for word, count in stats.top_words:\n-        lines.add(f\"  {word}: {count}\")\n+        lines.append(f\"  {word}: {count}\")\n     return \"\\n\".join(lines)\n \n \n"
+}

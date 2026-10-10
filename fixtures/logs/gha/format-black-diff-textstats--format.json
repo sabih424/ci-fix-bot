@@ -1,0 +1,19 @@
+{
+  "id": "format-black-diff-textstats--format",
+  "source": "gha",
+  "repo": "sabih424/ci-fix-bot-playground",
+  "mutation_id": "format-black-diff-textstats",
+  "class": "format",
+  "run_id": 38089076171,
+  "job_id": 114321598895,
+  "job_name": "format",
+  "failed_step": "Black",
+  "head_sha": "da28a282035092f1fc98b4799e46b2562252d945",
+  "fix_locations": [
+    {
+      "file": "src/textstats/cli.py",
+      "line": 24
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -21,7 +21,7 @@\n \n \n def build_parser() -> argparse.ArgumentParser:\n-    parser = argparse.ArgumentParser(prog='textstats')\n+    parser = argparse.ArgumentParser(prog=\"textstats\")\n     parser.add_argument(\"path\", type=Path)\n     parser.add_argument(\"--top\", type=int, default=DEFAULT_TOP)\n     return parser\n"
+}

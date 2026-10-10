@@ -1,0 +1,171 @@
+{
+  "lint-unused-import-textstats": {
+    "branch": "break/lint-unused-import-textstats",
+    "jobs": {
+      "lint": "lint"
+    },
+    "fix_locations": [
+      {
+        "file": "src/textstats/stats.py",
+        "line": 5
+      }
+    ],
+    "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -2,7 +2,6 @@\n \n from __future__ import annotations\n \n-import os\n import re\n from collections import Counter\n from dataclasses import dataclass\n"
+  },
+  "lint-mutable-default-textstats": {
+    "branch": "break/lint-mutable-default-textstats",
+    "jobs": {
+      "lint": "lint"
+    },
+    "fix_locations": [
+      {
+        "file": "src/textstats/cli.py",
+        "line": 34
+      }
+    ],
+    "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -31,7 +31,7 @@\n     return path.read_text(encoding=\"utf-8\")\n \n \n-def main(argv: list[str] = []) -> int:\n+def main(argv: list[str] | None = None) -> int:\n     args = build_parser().parse_args(argv)\n     path: Path = args.path\n     top: int = args.top\n"
+  },
+  "format-black-spacing-textstats": {
+    "branch": "break/format-black-spacing-textstats",
+    "jobs": {
+      "format": "format"
+    },
+    "fix_locations": [
+      {
+        "file": "src/textstats/stats.py",
+        "line": 23
+      }
+    ],
+    "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -20,7 +20,7 @@\n \n def tokenize(text: str) -> list[str]:\n     \"\"\"Return lowercase words in order of appearance.\"\"\"\n-    return [ word.lower() for word in WORD_RE.findall( text ) ]\n+    return [word.lower() for word in WORD_RE.findall(text)]\n \n \n def count_lines(text: str) -> int:\n"
+  },
+  "format-black-diff-textstats": {
+    "branch": "break/format-black-diff-textstats",
+    "jobs": {
+      "format": "format"
+    },
+    "fix_locations": [
+      {
+        "file": "src/textstats/cli.py",
+        "line": 24
+      }
+    ],
+    "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -21,7 +21,7 @@\n \n \n def build_parser() -> argparse.ArgumentParser:\n-    parser = argparse.ArgumentParser(prog='textstats')\n+    parser = argparse.ArgumentParser(prog=\"textstats\")\n     parser.add_argument(\"path\", type=Path)\n     parser.add_argument(\"--top\", type=int, default=DEFAULT_TOP)\n     return parser\n"
+  },
+  "type-wrong-return-textstats": {
+    "branch": "break/type-wrong-return-textstats",
+    "jobs": {
+      "type": "type"
+    },
+    "fix_locations": [
+      {
+        "file": "src/textstats/stats.py",
+        "line": 26
+      }
+    ],
+    "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -23,7 +23,7 @@\n     return [word.lower() for word in WORD_RE.findall(text)]\n \n \n-def count_lines(text: str) -> str:\n+def count_lines(text: str) -> int:\n     \"\"\"Count lines, treating a missing trailing newline as a final line.\"\"\"\n     if not text:\n         return 0\n"
+  },
+  "type-attr-error-textstats": {
+    "branch": "break/type-attr-error-textstats",
+    "jobs": {
+      "type": "type",
+      "test": "type"
+    },
+    "fix_locations": [
+      {
+        "file": "src/textstats/cli.py",
+        "line": 19
+      }
+    ],
+    "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -16,7 +16,7 @@\n         f\"chars: {stats.chars}\",\n     ]\n     for word, count in stats.top_words:\n-        lines.add(f\"  {word}: {count}\")\n+        lines.append(f\"  {word}: {count}\")\n     return \"\\n\".join(lines)\n \n \n"
+  },
+  "import-misspelled-module-textstats": {
+    "branch": "break/import-misspelled-module-textstats",
+    "jobs": {
+      "type": "import_dep",
+      "test": "import_dep"
+    },
+    "fix_locations": [
+      {
+        "file": "src/textstats/cli.py",
+        "line": 9
+      }
+    ],
+    "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -6,7 +6,7 @@\n import sys\n from pathlib import Path\n \n-from textstats.stat import DEFAULT_TOP, TextStats, analyze\n+from textstats.stats import DEFAULT_TOP, TextStats, analyze\n \n \n def format_report(stats: TextStats) -> str:\n"
+  },
+  "test-off-by-one-textstats": {
+    "branch": "break/test-off-by-one-textstats",
+    "jobs": {
+      "test": "test_assert"
+    },
+    "fix_locations": [
+      {
+        "file": "src/textstats/stats.py",
+        "line": 30
+      }
+    ],
+    "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -27,7 +27,7 @@\n     \"\"\"Count lines, treating a missing trailing newline as a final line.\"\"\"\n     if not text:\n         return 0\n-    return text.count(\"\\n\") + (0 if text.endswith(\"\\n\") else 0)\n+    return text.count(\"\\n\") + (0 if text.endswith(\"\\n\") else 1)\n \n \n def top_words(words: list[str], n: int = DEFAULT_TOP) -> list[tuple[str, int]]:\n"
+  },
+  "test-sort-key-textstats": {
+    "branch": "break/test-sort-key-textstats",
+    "jobs": {
+      "test": "test_assert"
+    },
+    "fix_locations": [
+      {
+        "file": "src/textstats/stats.py",
+        "line": 36
+      }
+    ],
+    "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -33,7 +33,7 @@\n def top_words(words: list[str], n: int = DEFAULT_TOP) -> list[tuple[str, int]]:\n     \"\"\"Most common words, ties broken alphabetically.\"\"\"\n     counts = Counter(words)\n-    ranked = sorted(counts.items(), key=lambda item: (item[1], item[0]))\n+    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))\n     return ranked[:n]\n \n \n"
+  },
+  "other-syntax-error-textstats": {
+    "branch": "break/other-syntax-error-textstats",
+    "jobs": {
+      "lint": "other",
+      "format": "other",
+      "type": "other",
+      "test": "other"
+    },
+    "fix_locations": [
+      {
+        "file": "src/textstats/stats.py",
+        "line": 21
+      }
+    ],
+    "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -18,7 +18,7 @@\n     top_words: list[tuple[str, int]]\n \n \n-def tokenize(text: str) -> list[str]\n+def tokenize(text: str) -> list[str]:\n     \"\"\"Return lowercase words in order of appearance.\"\"\"\n     return [word.lower() for word in WORD_RE.findall(text)]\n \n"
+  },
+  "mixed-type-and-test-textstats": {
+    "branch": "break/mixed-type-and-test-textstats",
+    "jobs": {
+      "type": "type",
+      "test": "test_assert"
+    },
+    "fix_locations": [
+      {
+        "file": "src/textstats/stats.py",
+        "line": 40
+      },
+      {
+        "file": "src/textstats/stats.py",
+        "line": 23
+      }
+    ],
+    "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -20,7 +20,7 @@\n \n def tokenize(text: str) -> list[str]:\n     \"\"\"Return lowercase words in order of appearance.\"\"\"\n-    return [word for word in WORD_RE.findall(text)]\n+    return [word.lower() for word in WORD_RE.findall(text)]\n \n \n def count_lines(text: str) -> int:\n@@ -37,7 +37,7 @@\n     return ranked[:n]\n \n \n-def average_word_length(words: list[str]) -> int:\n+def average_word_length(words: list[str]) -> float:\n     if not words:\n         return 0.0\n     return sum(len(word) for word in words) / len(words)\n"
+  },
+  "playground-pip-no-matching-dist": {
+    "branch": "break/playground-pip-no-matching-dist",
+    "jobs": {
+      "lint": "import_dep",
+      "format": "import_dep",
+      "type": "import_dep",
+      "test": "import_dep"
+    },
+    "fix_locations": [
+      {
+        "file": "requirements-dev.txt",
+        "line": 4
+      }
+    ],
+    "ground_truth_diff": "--- a/requirements-dev.txt\n+++ b/requirements-dev.txt\n@@ -1,4 +1,4 @@\n ruff==0.16.10\n black==26.5.1\n mypy==2.4.0\n-pytest==999.0.0\n+pytest==9.1.1\n"
+  }
+}

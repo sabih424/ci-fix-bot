@@ -1,0 +1,17 @@
+# Tool config for the capture scripts in this folder only. Each fixture repo
+# under repos/ has its own pyproject.toml, which takes precedence there.
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["repos"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.mypy]
+strict = true
+files = ["capture.py", "mutations.py", "make_playground.py", "fetch_gha_logs.py"]

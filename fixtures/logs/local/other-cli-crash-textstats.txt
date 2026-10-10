@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/textstats/src/textstats/__main__.py", line 5, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/textstats/src/textstats/cli.py", line 43, in main
+    print(format_report(analyze(text, top)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/textstats/src/textstats/cli.py", line 18, in format_report
+    for word, count in stats.top_words.items():
+                       ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'items'

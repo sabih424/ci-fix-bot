@@ -1,0 +1,56 @@
+name: 'CI Fix Bot'
+description: 'Diagnoses failed Python CI on pull requests and posts verified one-click suggested fixes.'
+author: 'Sabih Khalid'
+branding:
+  icon: 'tool'
+  color: 'green'
+
+inputs:
+  github-token:
+    description: 'Token used to read runs/logs and post comments. Needs contents:read, pull-requests:write, actions:read.'
+    default: ${{ github.token }}
+  provider:
+    description: 'LLM provider: openai-compatible or anthropic.'
+    default: 'openai-compatible'
+  model:
+    description: 'Model name, e.g. gpt-4o-mini or qwen2.5-coder:7b.'
+    required: true
+  api-key:
+    description: 'API key from your repo secrets. Optional for local endpoints.'
+    default: ''
+  base-url:
+    description: 'Base URL for OpenAI-compatible endpoints (point at Ollama, vLLM or llama.cpp for local models).'
+    default: 'https://api.openai.com/v1'
+  mode:
+    description: 'diagnose (comment only) or suggest (comment plus suggested changes).'
+    default: 'suggest'
+  verify:
+    description: 'Re-run the failing check with the fix applied. Only ever runs for same-repo PRs.'
+    default: 'true'
+  max-log-chars:
+    description: 'Character budget for the reduced log.'
+    default: '24000'
+  max-context-chars:
+    description: 'Character budget for code context.'
+    default: '24000'
+  max-fixes:
+    description: 'Maximum number of fixes to suggest.'
+    default: '3'
+  allow-fork-prs:
+    description: 'Diagnose and suggest (never verify or execute) on fork PRs. Only effective in workflow_run mode: on pull_request from a fork the token is read-only, so no comment can be posted.'
+    default: 'false'
+  python-version-file:
+    description: 'Optional Python version file used for verification setup.'
+    default: ''
+
+outputs:
+  failure-class:
+    description: 'Detected failure class (lint, format, type, import_dep, test_assert, other).'
+  verified-count:
+    description: 'Number of fixes that passed verification.'
+  comment-url:
+    description: 'URL of the sticky PR comment.'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'

@@ -1,0 +1,37 @@
+{
+  "id": "test-average-denominator-textstats",
+  "source": "local",
+  "repo": "textstats",
+  "class": "test_assert",
+  "secondary_classes": [],
+  "description": "Wrong denominator, full pytest output (no -q).",
+  "commands": [
+    "pytest"
+  ],
+  "exit_codes": [
+    1
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 43
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -40,7 +40,7 @@\n def average_word_length(words: list[str]) -> float:\n     if not words:\n         return 0.0\n-    return sum(len(word) for word in words) / (len(words) + 1)\n+    return sum(len(word) for word in words) / len(words)\n \n \n def analyze(text: str, top_n: int = DEFAULT_TOP) -> TextStats:\n",
+  "edits": [
+    {
+      "file": "src/textstats/stats.py",
+      "find": "/ len(words)\n",
+      "replace": "/ (len(words) + 1)\n"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

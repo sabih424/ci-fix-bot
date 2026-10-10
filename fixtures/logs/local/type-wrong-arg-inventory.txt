@@ -1,0 +1,2 @@
+src/inventory/pricing.py:19: error: Argument 1 to "apply_discount" has incompatible type "str"; expected "float"  [arg-type]
+Found 1 error in 1 file (checked 6 source files)

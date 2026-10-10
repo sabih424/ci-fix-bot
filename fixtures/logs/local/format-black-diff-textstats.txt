@@ -1,0 +1,19 @@
+--- /work/textstats/src/textstats/cli.py	2026-10-10 21:19:16.144781+00:00
++++ /work/textstats/src/textstats/cli.py	2026-10-10 21:19:16.313378+00:00
+@@ -19,11 +19,11 @@
+         lines.append(f"  {word}: {count}")
+     return "\n".join(lines)
+ 
+ 
+ def build_parser() -> argparse.ArgumentParser:
+-    parser = argparse.ArgumentParser(prog='textstats')
++    parser = argparse.ArgumentParser(prog="textstats")
+     parser.add_argument("path", type=Path)
+     parser.add_argument("--top", type=int, default=DEFAULT_TOP)
+     return parser
+ 
+ 
+would reformat /work/textstats/src/textstats/cli.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 5 files would be left unchanged.

@@ -1,0 +1,37 @@
+{
+  "id": "test-flipped-comparison-inventory",
+  "source": "local",
+  "repo": "inventory",
+  "class": "test_assert",
+  "secondary_classes": [],
+  "description": "Flipped comparison in low_stock.",
+  "commands": [
+    "pytest -q"
+  ],
+  "exit_codes": [
+    1
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 40
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -37,7 +37,7 @@\n         return item.quantity\n \n     def low_stock(self, threshold: int = LOW_STOCK_THRESHOLD) -> list[Item]:\n-        low = [item for item in self._items.values() if item.quantity > threshold]\n+        low = [item for item in self._items.values() if item.quantity < threshold]\n         return sorted(low, key=lambda item: item.sku)\n \n     def total_value(self) -> float:\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "if item.quantity < threshold",
+      "replace": "if item.quantity > threshold"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

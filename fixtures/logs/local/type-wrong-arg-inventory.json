@@ -1,0 +1,37 @@
+{
+  "id": "type-wrong-arg-inventory",
+  "source": "local",
+  "repo": "inventory",
+  "class": "type",
+  "secondary_classes": [],
+  "description": "str passed where float is required.",
+  "commands": [
+    "mypy"
+  ],
+  "exit_codes": [
+    1
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/inventory/pricing.py",
+      "line": 19
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/pricing.py\n+++ b/src/inventory/pricing.py\n@@ -16,4 +16,4 @@\n \n def bulk_price(item: Item, quantity: int) -> float:\n     percent = BULK_DISCOUNT_PERCENT if quantity >= BULK_QUANTITY else 0.0\n-    return apply_discount(str(item.unit_price * quantity), percent)\n+    return apply_discount(item.unit_price * quantity, percent)\n",
+  "edits": [
+    {
+      "file": "src/inventory/pricing.py",
+      "find": "return apply_discount(item.unit_price * quantity, percent)",
+      "replace": "return apply_discount(str(item.unit_price * quantity), percent)"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

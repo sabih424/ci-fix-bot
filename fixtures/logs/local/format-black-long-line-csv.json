@@ -1,0 +1,37 @@
+{
+  "id": "format-black-long-line-csv",
+  "source": "local",
+  "repo": "csvkit_lite",
+  "class": "format",
+  "secondary_classes": [],
+  "description": "Dict literal collapsed onto one long line.",
+  "commands": [
+    "black --check ."
+  ],
+  "exit_codes": [
+    1
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "line": 27
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/summary.py\n+++ b/src/csvkit_lite/summary.py\n@@ -24,7 +24,13 @@\n     values = numeric_column(rows, name)\n     if not values:\n         raise ValueError(f\"column {name!r} has no numeric values\")\n-    return {\"count\": float(len(values)), \"min\": min(values), \"max\": max(values), \"mean\": mean(values), \"median\": median(values)}\n+    return {\n+        \"count\": float(len(values)),\n+        \"min\": min(values),\n+        \"max\": max(values),\n+        \"mean\": mean(values),\n+        \"median\": median(values),\n+    }\n \n \n def percent_above(rows: list[Row], name: str, threshold: float) -> float:\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "find": "    return {\n        \"count\": float(len(values)),\n        \"min\": min(values),\n        \"max\": max(values),\n        \"mean\": mean(values),\n        \"median\": median(values),\n    }\n",
+      "replace": "    return {\"count\": float(len(values)), \"min\": min(values), \"max\": max(values), \"mean\": mean(values), \"median\": median(values)}\n"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

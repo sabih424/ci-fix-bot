@@ -1,0 +1,37 @@
+{
+  "id": "import-pip-resolution-impossible-csv",
+  "source": "local",
+  "repo": "csvkit_lite",
+  "class": "import_dep",
+  "secondary_classes": [],
+  "description": "Conflicting pins: black needs click>=8.",
+  "commands": [
+    "python -m pip install --dry-run -r requirements-dev.txt"
+  ],
+  "exit_codes": [
+    1
+  ],
+  "network": true,
+  "fix_locations": [
+    {
+      "file": "requirements-dev.txt",
+      "line": 1
+    }
+  ],
+  "ground_truth_diff": "--- a/requirements-dev.txt\n+++ /dev/null\n@@ -1,2 +0,0 @@\n-black==26.5.1\n-click==7.0\n",
+  "edits": [
+    {
+      "file": "requirements-dev.txt",
+      "find": null,
+      "replace": "black==26.5.1\nclick==7.0\n"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

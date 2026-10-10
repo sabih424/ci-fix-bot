@@ -1,0 +1,37 @@
+{
+  "id": "format-black-indent-inventory",
+  "source": "local",
+  "repo": "inventory",
+  "class": "format",
+  "secondary_classes": [],
+  "description": "Function body indented with 2 spaces.",
+  "commands": [
+    "black --check ."
+  ],
+  "exit_codes": [
+    1
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/inventory/pricing.py",
+      "line": 12
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/pricing.py\n+++ b/src/inventory/pricing.py\n@@ -9,9 +9,9 @@\n \n \n def apply_discount(price: float, percent: float) -> float:\n-  if not 0 <= percent <= 100:\n-    raise ValueError(f\"invalid discount {percent}\")\n-  return round(price * (1 - percent / 100), 2)\n+    if not 0 <= percent <= 100:\n+        raise ValueError(f\"invalid discount {percent}\")\n+    return round(price * (1 - percent / 100), 2)\n \n \n def bulk_price(item: Item, quantity: int) -> float:\n",
+  "edits": [
+    {
+      "file": "src/inventory/pricing.py",
+      "find": "    if not 0 <= percent <= 100:\n        raise ValueError(f\"invalid discount {percent}\")\n    return round(price * (1 - percent / 100), 2)\n",
+      "replace": "  if not 0 <= percent <= 100:\n    raise ValueError(f\"invalid discount {percent}\")\n  return round(price * (1 - percent / 100), 2)\n"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

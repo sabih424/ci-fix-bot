@@ -1,0 +1,19 @@
+{
+  "id": "playground-pip-no-matching-dist--lint",
+  "source": "gha",
+  "repo": "sabih424/ci-fix-bot-playground",
+  "mutation_id": "playground-pip-no-matching-dist",
+  "class": "import_dep",
+  "run_id": 38089103415,
+  "job_id": 114321679254,
+  "job_name": "lint",
+  "failed_step": "Install tools",
+  "head_sha": "c96fddfca7ee07be3498d4757d93e4451583c25a",
+  "fix_locations": [
+    {
+      "file": "requirements-dev.txt",
+      "line": 4
+    }
+  ],
+  "ground_truth_diff": "--- a/requirements-dev.txt\n+++ b/requirements-dev.txt\n@@ -1,4 +1,4 @@\n ruff==0.16.10\n black==26.5.1\n mypy==2.4.0\n-pytest==999.0.0\n+pytest==9.1.1\n"
+}

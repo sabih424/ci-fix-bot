@@ -1,0 +1,37 @@
+{
+  "id": "format-ruff-format-diff-inventory",
+  "source": "local",
+  "repo": "inventory",
+  "class": "format",
+  "secondary_classes": [],
+  "description": "Spaces inside parens, ruff format --diff.",
+  "commands": [
+    "ruff format --diff ."
+  ],
+  "exit_codes": [
+    1
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/inventory/models.py",
+      "line": 23
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/models.py\n+++ b/src/inventory/models.py\n@@ -20,5 +20,5 @@\n     def total_value(self) -> float:\n         return self.quantity * self.unit_price\n \n-    def label( self ) -> str:\n+    def label(self) -> str:\n         return f\"{self.sku}: {self.name} x{self.quantity}\"\n",
+  "edits": [
+    {
+      "file": "src/inventory/models.py",
+      "find": "    def label(self) -> str:",
+      "replace": "    def label( self ) -> str:"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

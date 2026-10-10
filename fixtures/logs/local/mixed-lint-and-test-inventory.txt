@@ -1,0 +1,35 @@
+F401 [*] `math` imported but unused
+ --> src/inventory/store.py:5:8
+  |
+3 | from __future__ import annotations
+4 |
+5 | import math
+  |        ^^^^
+6 |
+7 | from inventory.models import Item, OutOfStockError
+  |
+help: Remove unused import: `math`
+  |
+4 |
+  - import math
+5 |
+  |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.
+.....F.                                                                  [100%]
+=================================== FAILURES ===================================
+__________________ test_low_stock_is_strictly_below_threshold __________________
+
+    def test_low_stock_is_strictly_below_threshold() -> None:
+        inv = make_inventory()
+>       assert [item.sku for item in inv.low_stock()] == ["B2"]
+E       AssertionError: assert ['B2', 'C3'] == ['B2']
+E         
+E         Left contains one more item: 'C3'
+E         Use -v to get more diff
+
+tests/test_store.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_store.py::test_low_stock_is_strictly_below_threshold - Asse...
+1 failed, 6 passed in 0.02s

@@ -1,0 +1,16 @@
+.....F.                                                                  [100%]
+=================================== FAILURES ===================================
+__________________ test_low_stock_is_strictly_below_threshold __________________
+
+    def test_low_stock_is_strictly_below_threshold() -> None:
+        inv = make_inventory()
+>       assert [item.sku for item in inv.low_stock()] == ["B2"]
+E       AssertionError: assert ['A1'] == ['B2']
+E         
+E         At index 0 diff: 'A1' != 'B2'
+E         Use -v to get more diff
+
+tests/test_store.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_store.py::test_low_stock_is_strictly_below_threshold - Asse...
+1 failed, 6 passed in 0.02s

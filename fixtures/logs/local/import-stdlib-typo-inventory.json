@@ -1,0 +1,37 @@
+{
+  "id": "import-stdlib-typo-inventory",
+  "source": "local",
+  "repo": "inventory",
+  "class": "import_dep",
+  "secondary_classes": [],
+  "description": "Misspelled stdlib module.",
+  "commands": [
+    "pytest -q"
+  ],
+  "exit_codes": [
+    2
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/inventory/models.py",
+      "line": 5
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/models.py\n+++ b/src/inventory/models.py\n@@ -2,7 +2,7 @@\n \n from __future__ import annotations\n \n-from dataclass import dataclass\n+from dataclasses import dataclass\n \n \n class OutOfStockError(Exception):\n",
+  "edits": [
+    {
+      "file": "src/inventory/models.py",
+      "find": "from dataclasses import dataclass",
+      "replace": "from dataclass import dataclass"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

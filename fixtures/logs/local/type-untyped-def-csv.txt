@@ -1,0 +1,4 @@
+src/csvkit_lite/reader.py:17: error: Function is missing a type annotation  [no-untyped-def]
+tests/test_reader.py:14: error: Call to untyped function "column" in typed context  [no-untyped-call]
+src/csvkit_lite/summary.py:19: error: Call to untyped function "column" in typed context  [no-untyped-call]
+Found 3 errors in 3 files (checked 5 source files)

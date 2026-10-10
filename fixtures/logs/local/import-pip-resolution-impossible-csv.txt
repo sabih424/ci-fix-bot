@@ -1,0 +1,18 @@
+Requirement already satisfied: black==26.5.1 in /opt/venv/lib/python3.12/site-packages (from -r requirements-dev.txt (line 1)) (26.5.1)
+Collecting click==7.0 (from -r requirements-dev.txt (line 2))
+  Downloading Click-7.0-py2.py3-none-any.whl.metadata (3.5 kB)
+INFO: pip is looking at multiple versions of black to determine which version is compatible with other requirements. This could take a while.
+ERROR: Cannot install black==26.5.1 and click==7.0 because these package versions have conflicting dependencies.
+
+The conflict is caused by:
+    The user requested click==7.0
+    black 26.5.1 depends on click>=8.0.0
+
+Additionally, some packages in these conflicts have no matching distributions available for your environment:
+    click
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts

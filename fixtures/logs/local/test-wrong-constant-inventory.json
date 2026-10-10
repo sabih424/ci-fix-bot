@@ -1,0 +1,37 @@
+{
+  "id": "test-wrong-constant-inventory",
+  "source": "local",
+  "repo": "inventory",
+  "class": "test_assert",
+  "secondary_classes": [],
+  "description": "Wrong constant.",
+  "commands": [
+    "pytest -q"
+  ],
+  "exit_codes": [
+    1
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/inventory/pricing.py",
+      "line": 7
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/pricing.py\n+++ b/src/inventory/pricing.py\n@@ -4,7 +4,7 @@\n \n from inventory.models import Item\n \n-BULK_QUANTITY = 1000\n+BULK_QUANTITY = 100\n BULK_DISCOUNT_PERCENT = 10.0\n \n \n",
+  "edits": [
+    {
+      "file": "src/inventory/pricing.py",
+      "find": "BULK_QUANTITY = 100\n",
+      "replace": "BULK_QUANTITY = 1000\n"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

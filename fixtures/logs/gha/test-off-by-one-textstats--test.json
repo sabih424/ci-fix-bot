@@ -1,0 +1,19 @@
+{
+  "id": "test-off-by-one-textstats--test",
+  "source": "gha",
+  "repo": "sabih424/ci-fix-bot-playground",
+  "mutation_id": "test-off-by-one-textstats",
+  "class": "test_assert",
+  "run_id": 38088891847,
+  "job_id": 114321054249,
+  "job_name": "test",
+  "failed_step": "Pytest",
+  "head_sha": "a5bc790fed59e05c228047a71dc5ae23b4a0f2dd",
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 30
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -27,7 +27,7 @@\n     \"\"\"Count lines, treating a missing trailing newline as a final line.\"\"\"\n     if not text:\n         return 0\n-    return text.count(\"\\n\") + (0 if text.endswith(\"\\n\") else 0)\n+    return text.count(\"\\n\") + (0 if text.endswith(\"\\n\") else 1)\n \n \n def top_words(words: list[str], n: int = DEFAULT_TOP) -> list[tuple[str, int]]:\n"
+}

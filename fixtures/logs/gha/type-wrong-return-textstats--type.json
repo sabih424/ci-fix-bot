@@ -1,0 +1,19 @@
+{
+  "id": "type-wrong-return-textstats--type",
+  "source": "gha",
+  "repo": "sabih424/ci-fix-bot-playground",
+  "mutation_id": "type-wrong-return-textstats",
+  "class": "type",
+  "run_id": 38089114743,
+  "job_id": 114321715666,
+  "job_name": "type",
+  "failed_step": "Mypy",
+  "head_sha": "19f871e843d3572989e1b77ff9a5203cd067bf4f",
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 26
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -23,7 +23,7 @@\n     return [word.lower() for word in WORD_RE.findall(text)]\n \n \n-def count_lines(text: str) -> str:\n+def count_lines(text: str) -> int:\n     \"\"\"Count lines, treating a missing trailing newline as a final line.\"\"\"\n     if not text:\n         return 0\n"
+}

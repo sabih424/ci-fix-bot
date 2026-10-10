@@ -1,0 +1,10 @@
+unformatted: File would be reformatted
+  --> src/csvkit_lite/reader.py:30:8
+   |
+29 |         return ""
+   -     out=io.StringIO()
+30 +     out = io.StringIO()
+31 |     writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator="\n")
+   |
+
+1 file would be reformatted, 4 files already formatted

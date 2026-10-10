@@ -1,0 +1,50 @@
+{
+  "id": "mixed-type-and-test-textstats",
+  "source": "local",
+  "repo": "textstats",
+  "class": "test_assert",
+  "secondary_classes": [
+    "type"
+  ],
+  "description": "Wrong return annotation plus missing lower(); mypy then pytest.",
+  "commands": [
+    "mypy",
+    "pytest -q"
+  ],
+  "exit_codes": [
+    1,
+    1
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 40
+    },
+    {
+      "file": "src/textstats/stats.py",
+      "line": 23
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -20,7 +20,7 @@\n \n def tokenize(text: str) -> list[str]:\n     \"\"\"Return lowercase words in order of appearance.\"\"\"\n-    return [word for word in WORD_RE.findall(text)]\n+    return [word.lower() for word in WORD_RE.findall(text)]\n \n \n def count_lines(text: str) -> int:\n@@ -37,7 +37,7 @@\n     return ranked[:n]\n \n \n-def average_word_length(words: list[str]) -> int:\n+def average_word_length(words: list[str]) -> float:\n     if not words:\n         return 0.0\n     return sum(len(word) for word in words) / len(words)\n",
+  "edits": [
+    {
+      "file": "src/textstats/stats.py",
+      "find": "def average_word_length(words: list[str]) -> float:",
+      "replace": "def average_word_length(words: list[str]) -> int:"
+    },
+    {
+      "file": "src/textstats/stats.py",
+      "find": "[word.lower() for word in",
+      "replace": "[word for word in"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

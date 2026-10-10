@@ -1,0 +1,12 @@
+B006 Do not use mutable data structures for argument defaults
+  --> src/textstats/cli.py:34:28
+   |
+34 | def main(argv: list[str] = []) -> int:
+   |                            ^^
+35 |     args = build_parser().parse_args(argv)
+36 |     path: Path = args.path
+   |
+help: Replace with `None`; initialize within function
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

@@ -1,0 +1,247 @@
+﻿2026-10-10T21:49:39.2900084Z Current runner version: '2.337.0'
+2026-10-10T21:49:39.2919858Z ##[group]Runner Image Provisioner
+2026-10-10T21:49:39.2920574Z Hosted Compute Agent
+2026-10-10T21:49:39.2921245Z Version: 20261002.596
+2026-10-10T21:49:39.2921777Z Commit: c3d12f3313a95f25162a1503be624f3b0617f8c0
+2026-10-10T21:49:39.2922389Z Build Date: 2026-10-02T22:28:27Z
+2026-10-10T21:49:39.2923020Z Worker ID: {5f8ef415-a004-4749-ad45-99918b41fc56}
+2026-10-10T21:49:39.2923677Z Region: westus3
+2026-10-10T21:49:39.2924163Z Cloud: Azure
+2026-10-10T21:49:39.2924623Z ##[endgroup]
+2026-10-10T21:49:39.2925850Z ##[group]Operating System
+2026-10-10T21:49:39.2926419Z Ubuntu
+2026-10-10T21:49:39.2927007Z 24.04.5
+2026-10-10T21:49:39.2927417Z LTS
+2026-10-10T21:49:39.2927904Z ##[endgroup]
+2026-10-10T21:49:39.2928384Z ##[group]Runner Image
+2026-10-10T21:49:39.2928895Z Image: ubuntu-24.04
+2026-10-10T21:49:39.2929411Z Version: 20261004.327.1
+2026-10-10T21:49:39.2930426Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261004.327/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-10T21:49:39.2931847Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261004.327
+2026-10-10T21:49:39.2932673Z ##[endgroup]
+2026-10-10T21:49:39.2933605Z ##[group]GITHUB_TOKEN Permissions
+2026-10-10T21:49:39.2935463Z Contents: read
+2026-10-10T21:49:39.2935979Z Metadata: read
+2026-10-10T21:49:39.2936407Z ##[endgroup]
+2026-10-10T21:49:39.2938727Z Secret source: Actions
+2026-10-10T21:49:39.2939469Z Cache mode: write
+2026-10-10T21:49:39.2940160Z Prepare workflow directory
+2026-10-10T21:49:39.3191452Z Prepare all required actions
+2026-10-10T21:49:39.3232694Z Getting action download info
+2026-10-10T21:49:39.6035437Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-10-10T21:49:39.6862858Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+2026-10-10T21:49:39.8601223Z Complete job name: type
+2026-10-10T21:49:39.9190966Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-10-10T21:49:39.9191748Z with:
+2026-10-10T21:49:39.9192128Z   repository: sabih424/ci-fix-bot-playground
+2026-10-10T21:49:39.9195295Z   token: ***
+2026-10-10T21:49:39.9195649Z   ssh-strict: true
+2026-10-10T21:49:39.9196001Z   ssh-user: git
+2026-10-10T21:49:39.9196358Z   persist-credentials: true
+2026-10-10T21:49:39.9196882Z   clean: true
+2026-10-10T21:49:39.9197234Z   sparse-checkout-cone-mode: true
+2026-10-10T21:49:39.9197646Z   fetch-depth: 1
+2026-10-10T21:49:39.9197987Z   fetch-tags: false
+2026-10-10T21:49:39.9198346Z   show-progress: true
+2026-10-10T21:49:39.9198696Z   lfs: false
+2026-10-10T21:49:39.9199020Z   submodules: false
+2026-10-10T21:49:39.9199375Z   set-safe-directory: true
+2026-10-10T21:49:39.9199775Z   allow-unsafe-pr-checkout: false
+2026-10-10T21:49:39.9200387Z ##[endgroup]
+2026-10-10T21:49:40.0004507Z Syncing repository: sabih424/ci-fix-bot-playground
+2026-10-10T21:49:40.0006597Z ##[group]Getting Git version info
+2026-10-10T21:49:40.0007830Z Working directory is '/home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground'
+2026-10-10T21:49:40.0009313Z [command]/usr/bin/git version
+2026-10-10T21:49:40.0059860Z git version 2.55.0
+2026-10-10T21:49:40.0078418Z ##[endgroup]
+2026-10-10T21:49:40.0083806Z Temporarily overriding HOME='/home/runner/work/_temp/facca84f-422b-499b-bf58-1b67b146310d' before making global git config changes
+2026-10-10T21:49:40.0085569Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-10T21:49:40.0088051Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground
+2026-10-10T21:49:40.0128782Z Deleting the contents of '/home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground'
+2026-10-10T21:49:40.0131375Z ##[group]Determining repository object format
+2026-10-10T21:49:40.0132524Z ##[endgroup]
+2026-10-10T21:49:40.0133378Z ##[group]Initializing the repository
+2026-10-10T21:49:40.0136298Z [command]/usr/bin/git init /home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground
+2026-10-10T21:49:40.0947725Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-10T21:49:40.0948926Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-10T21:49:40.0949895Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-10T21:49:40.0950668Z hint: call:
+2026-10-10T21:49:40.0951191Z hint:
+2026-10-10T21:49:40.0951714Z hint: 	git config --global init.defaultBranch <name>
+2026-10-10T21:49:40.0952206Z hint:
+2026-10-10T21:49:40.0952661Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-10T21:49:40.0953480Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-10T21:49:40.0954052Z hint:
+2026-10-10T21:49:40.0954387Z hint: 	git branch -m <name>
+2026-10-10T21:49:40.0954766Z hint:
+2026-10-10T21:49:40.0955292Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-10T21:49:40.0956182Z Initialized empty Git repository in /home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground/.git/
+2026-10-10T21:49:40.0958410Z [command]/usr/bin/git remote add origin https://github.com/sabih424/ci-fix-bot-playground
+2026-10-10T21:49:40.1008611Z ##[endgroup]
+2026-10-10T21:49:40.1011506Z ##[group]Disabling automatic garbage collection
+2026-10-10T21:49:40.1012047Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-10T21:49:40.1040013Z ##[endgroup]
+2026-10-10T21:49:40.1040744Z ##[group]Setting up auth
+2026-10-10T21:49:40.1041178Z Removing SSH command configuration
+2026-10-10T21:49:40.1044894Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-10T21:49:40.1073988Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-10T21:49:40.1388204Z Removing HTTP extra header
+2026-10-10T21:49:40.1392799Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-10T21:49:40.1420865Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-10T21:49:40.1604729Z Removing includeIf entries pointing to credentials config files
+2026-10-10T21:49:40.1608097Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-10T21:49:40.1636223Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-10T21:49:40.1830786Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d10ca0a5-d48a-4afe-ae94-2b1dd455cca5.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-10T21:49:40.1863698Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground/.git.path /home/runner/work/_temp/git-credentials-d10ca0a5-d48a-4afe-ae94-2b1dd455cca5.config
+2026-10-10T21:49:40.1892126Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d10ca0a5-d48a-4afe-ae94-2b1dd455cca5.config
+2026-10-10T21:49:40.1924358Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d10ca0a5-d48a-4afe-ae94-2b1dd455cca5.config
+2026-10-10T21:49:40.1954058Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d10ca0a5-d48a-4afe-ae94-2b1dd455cca5.config
+2026-10-10T21:49:40.1980476Z ##[endgroup]
+2026-10-10T21:49:40.1981318Z ##[group]Fetching the repository
+2026-10-10T21:49:40.1985614Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +80a5e7f47b07af9ee57517e8fdabf60dcc074578:refs/remotes/origin/break/mixed-type-and-test-textstats
+2026-10-10T21:49:40.5574999Z From https://github.com/sabih424/ci-fix-bot-playground
+2026-10-10T21:49:40.5575913Z  * [new ref]         80a5e7f47b07af9ee57517e8fdabf60dcc074578 -> origin/break/mixed-type-and-test-textstats
+2026-10-10T21:49:40.5583769Z [command]/usr/bin/git branch --list --remote origin/break/mixed-type-and-test-textstats
+2026-10-10T21:49:40.5609110Z   origin/break/mixed-type-and-test-textstats
+2026-10-10T21:49:40.5614928Z [command]/usr/bin/git rev-parse refs/remotes/origin/break/mixed-type-and-test-textstats
+2026-10-10T21:49:40.5637387Z 80a5e7f47b07af9ee57517e8fdabf60dcc074578
+2026-10-10T21:49:40.5640310Z ##[endgroup]
+2026-10-10T21:49:40.5641042Z ##[group]Determining the checkout info
+2026-10-10T21:49:40.5641844Z ##[endgroup]
+2026-10-10T21:49:40.5643829Z [command]/usr/bin/git sparse-checkout disable
+2026-10-10T21:49:40.5689024Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-10T21:49:40.5717107Z ##[group]Checking out the ref
+2026-10-10T21:49:40.5720391Z [command]/usr/bin/git checkout --progress --force -B break/mixed-type-and-test-textstats refs/remotes/origin/break/mixed-type-and-test-textstats
+2026-10-10T21:49:40.5777124Z Switched to a new branch 'break/mixed-type-and-test-textstats'
+2026-10-10T21:49:40.5782182Z branch 'break/mixed-type-and-test-textstats' set up to track 'origin/break/mixed-type-and-test-textstats'.
+2026-10-10T21:49:40.5787187Z ##[endgroup]
+2026-10-10T21:49:40.5823696Z [command]/usr/bin/git log -1 --format=%H
+2026-10-10T21:49:40.5847688Z 80a5e7f47b07af9ee57517e8fdabf60dcc074578
+2026-10-10T21:49:40.6086486Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+2026-10-10T21:49:40.6087282Z with:
+2026-10-10T21:49:40.6087613Z   python-version: 3.12
+2026-10-10T21:49:40.6087984Z   check-latest: false
+2026-10-10T21:49:40.6091021Z   token: ***
+2026-10-10T21:49:40.6091370Z   update-environment: true
+2026-10-10T21:49:40.6091785Z   allow-prereleases: false
+2026-10-10T21:49:40.6092162Z   freethreaded: false
+2026-10-10T21:49:40.6092516Z ##[endgroup]
+2026-10-10T21:49:40.7000980Z ##[group]Installed versions
+2026-10-10T21:49:40.7069254Z Successfully set up CPython (3.12.15)
+2026-10-10T21:49:40.7070786Z ##[endgroup]
+2026-10-10T21:49:40.7197956Z ##[group]Run pip install -r requirements-dev.txt
+2026-10-10T21:49:40.7198575Z [36;1mpip install -r requirements-dev.txt[0m
+2026-10-10T21:49:40.7440325Z shell: /usr/bin/bash -e {0}
+2026-10-10T21:49:40.7440804Z env:
+2026-10-10T21:49:40.7441245Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-10-10T21:49:40.7441897Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib/pkgconfig
+2026-10-10T21:49:40.7442523Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-10-10T21:49:40.7443090Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-10-10T21:49:40.7501143Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-10-10T21:49:40.7501950Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib
+2026-10-10T21:49:40.7502531Z ##[endgroup]
+2026-10-10T21:49:41.7568932Z Collecting ruff==0.16.10 (from -r requirements-dev.txt (line 1))
+2026-10-10T21:49:41.7943981Z   Downloading ruff-0.16.10-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+2026-10-10T21:49:41.8350413Z Collecting black==26.5.1 (from -r requirements-dev.txt (line 2))
+2026-10-10T21:49:41.8384385Z   Downloading black-26.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (95 kB)
+2026-10-10T21:49:41.9243027Z Collecting mypy==2.4.0 (from -r requirements-dev.txt (line 3))
+2026-10-10T21:49:41.9275543Z   Downloading mypy-2.4.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+2026-10-10T21:49:41.9456515Z Collecting pytest==9.1.1 (from -r requirements-dev.txt (line 4))
+2026-10-10T21:49:41.9500821Z   Downloading pytest-9.1.1-py3-none-any.whl.metadata (7.6 kB)
+2026-10-10T21:49:41.9633023Z Collecting click>=8.0.0 (from black==26.5.1->-r requirements-dev.txt (line 2))
+2026-10-10T21:49:41.9665765Z   Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+2026-10-10T21:49:41.9743464Z Collecting mypy-extensions>=0.4.3 (from black==26.5.1->-r requirements-dev.txt (line 2))
+2026-10-10T21:49:41.9773846Z   Downloading mypy_extensions-1.1.0-py3-none-any.whl.metadata (1.1 kB)
+2026-10-10T21:49:41.9887434Z Collecting packaging>=22.0 (from black==26.5.1->-r requirements-dev.txt (line 2))
+2026-10-10T21:49:41.9924550Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-10-10T21:49:42.0015979Z Collecting pathspec>=1.0.0 (from black==26.5.1->-r requirements-dev.txt (line 2))
+2026-10-10T21:49:42.0045333Z   Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+2026-10-10T21:49:42.0212423Z Collecting platformdirs>=2 (from black==26.5.1->-r requirements-dev.txt (line 2))
+2026-10-10T21:49:42.0244043Z   Downloading platformdirs-4.12.4-py3-none-any.whl.metadata (5.5 kB)
+2026-10-10T21:49:42.0356222Z Collecting pytokens~=0.4.0 (from black==26.5.1->-r requirements-dev.txt (line 2))
+2026-10-10T21:49:42.0387195Z   Downloading pytokens-0.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-10-10T21:49:42.0515424Z Collecting typing_extensions>=4.6.0 (from mypy==2.4.0->-r requirements-dev.txt (line 3))
+2026-10-10T21:49:42.0549526Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-10-10T21:49:42.1505707Z Collecting librt>=0.16.0 (from mypy==2.4.0->-r requirements-dev.txt (line 3))
+2026-10-10T21:49:42.1539729Z   Downloading librt-0.16.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.3 kB)
+2026-10-10T21:49:42.1869387Z Collecting ast-serialize<1.0.0,>=0.11.2 (from mypy==2.4.0->-r requirements-dev.txt (line 3))
+2026-10-10T21:49:42.1903157Z   Downloading ast_serialize-0.12.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.4 kB)
+2026-10-10T21:49:42.1985352Z Collecting iniconfig>=1.0.1 (from pytest==9.1.1->-r requirements-dev.txt (line 4))
+2026-10-10T21:49:42.2013845Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-10-10T21:49:42.2102334Z Collecting pluggy<2,>=1.5 (from pytest==9.1.1->-r requirements-dev.txt (line 4))
+2026-10-10T21:49:42.2133293Z   Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+2026-10-10T21:49:42.2260517Z Collecting pygments>=2.7.2 (from pytest==9.1.1->-r requirements-dev.txt (line 4))
+2026-10-10T21:49:42.2290492Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-10-10T21:49:42.2371249Z Downloading ruff-0.16.10-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.4 MB)
+2026-10-10T21:49:42.3253937Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.4/10.4 MB 123.4 MB/s  0:00:00
+2026-10-10T21:49:42.3292756Z Downloading black-26.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+2026-10-10T21:49:42.3383750Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 227.0 MB/s  0:00:00
+2026-10-10T21:49:42.3421241Z Downloading mypy-2.4.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (15.6 MB)
+2026-10-10T21:49:42.4443770Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.6/15.6 MB 152.4 MB/s  0:00:00
+2026-10-10T21:49:42.4480462Z Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+2026-10-10T21:49:42.4538618Z Downloading ast_serialize-0.12.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+2026-10-10T21:49:42.5331561Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 13.8 MB/s  0:00:00
+2026-10-10T21:49:42.5369861Z Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+2026-10-10T21:49:42.5423073Z Downloading pytokens-0.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (269 kB)
+2026-10-10T21:49:42.5477399Z Downloading click-8.5.0-py3-none-any.whl (125 kB)
+2026-10-10T21:49:42.7638036Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-10-10T21:49:42.7688607Z Downloading librt-0.16.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (531 kB)
+2026-10-10T21:49:42.9606286Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 532.0/532.0 kB 1.4 MB/s  0:00:00
+2026-10-10T21:49:42.9641963Z Downloading mypy_extensions-1.1.0-py3-none-any.whl (5.0 kB)
+2026-10-10T21:49:42.9697965Z Downloading packaging-26.3-py3-none-any.whl (129 kB)
+2026-10-10T21:49:42.9750836Z Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+2026-10-10T21:49:42.9868791Z Downloading platformdirs-4.12.4-py3-none-any.whl (32 kB)
+2026-10-10T21:49:42.9913395Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-10-10T21:49:42.9968770Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 287.4 MB/s  0:00:00
+2026-10-10T21:49:43.0002654Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-10-10T21:49:43.2603701Z Installing collected packages: typing_extensions, ruff, pytokens, pygments, pluggy, platformdirs, pathspec, packaging, mypy-extensions, librt, iniconfig, click, ast-serialize, pytest, mypy, black
+2026-10-10T21:49:45.8251756Z 
+2026-10-10T21:49:45.8268172Z Successfully installed ast-serialize-0.12.1 black-26.5.1 click-8.5.0 iniconfig-2.3.1 librt-0.16.0 mypy-2.4.0 mypy-extensions-1.1.0 packaging-26.3 pathspec-1.1.1 platformdirs-4.12.4 pluggy-1.6.0 pygments-2.21.0 pytest-9.1.1 pytokens-0.4.1 ruff-0.16.10 typing_extensions-4.16.0
+2026-10-10T21:49:45.8961116Z ##[group]Run mypy
+2026-10-10T21:49:45.8961361Z [36;1mmypy[0m
+2026-10-10T21:49:45.9020509Z shell: /usr/bin/bash -e {0}
+2026-10-10T21:49:45.9020730Z env:
+2026-10-10T21:49:45.9020961Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-10-10T21:49:45.9021326Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib/pkgconfig
+2026-10-10T21:49:45.9021688Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-10-10T21:49:45.9021997Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-10-10T21:49:45.9022300Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-10-10T21:49:45.9022618Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib
+2026-10-10T21:49:45.9022892Z ##[endgroup]
+2026-10-10T21:49:46.9017009Z src/textstats/stats.py:42: error: Incompatible return value type (got "float", expected "int")  [return-value]
+2026-10-10T21:49:46.9018143Z src/textstats/stats.py:43: error: Incompatible return value type (got "float", expected "int")  [return-value]
+2026-10-10T21:49:47.2826989Z Found 2 errors in 1 file (checked 6 source files)
+2026-10-10T21:49:47.2921583Z ##[error]Process completed with exit code 1.
+2026-10-10T21:49:47.3033621Z Post job cleanup.
+2026-10-10T21:49:47.3711654Z [command]/usr/bin/git version
+2026-10-10T21:49:47.3748955Z git version 2.55.0
+2026-10-10T21:49:47.3787013Z Temporarily overriding HOME='/home/runner/work/_temp/cc922c63-235d-4543-862e-e7a21aa7fcfe' before making global git config changes
+2026-10-10T21:49:47.3788079Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-10T21:49:47.3791653Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground
+2026-10-10T21:49:47.3819689Z Removing SSH command configuration
+2026-10-10T21:49:47.3824895Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-10T21:49:47.3854777Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-10T21:49:47.4062732Z Removing HTTP extra header
+2026-10-10T21:49:47.4067463Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-10T21:49:47.4100321Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-10T21:49:47.4303637Z Removing includeIf entries pointing to credentials config files
+2026-10-10T21:49:47.4308939Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-10T21:49:47.4336283Z includeif.gitdir:/home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground/.git.path
+2026-10-10T21:49:47.4337661Z includeif.gitdir:/home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground/.git/worktrees/*.path
+2026-10-10T21:49:47.4338465Z includeif.gitdir:/github/workspace/.git.path
+2026-10-10T21:49:47.4339041Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-10T21:49:47.4342911Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground/.git.path
+2026-10-10T21:49:47.4366440Z /home/runner/work/_temp/git-credentials-d10ca0a5-d48a-4afe-ae94-2b1dd455cca5.config
+2026-10-10T21:49:47.4375479Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-d10ca0a5\-d48a\-4afe\-ae94\-2b1dd455cca5\.config
+2026-10-10T21:49:47.4411811Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground/.git/worktrees/*.path
+2026-10-10T21:49:47.4435563Z /home/runner/work/_temp/git-credentials-d10ca0a5-d48a-4afe-ae94-2b1dd455cca5.config
+2026-10-10T21:49:47.4453331Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/ci-fix-bot-playground/ci-fix-bot-playground/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-d10ca0a5\-d48a\-4afe\-ae94\-2b1dd455cca5\.config
+2026-10-10T21:49:47.4489444Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-10-10T21:49:47.4514921Z /github/runner_temp/git-credentials-d10ca0a5-d48a-4afe-ae94-2b1dd455cca5.config
+2026-10-10T21:49:47.4520695Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d10ca0a5\-d48a\-4afe\-ae94\-2b1dd455cca5\.config
+2026-10-10T21:49:47.4551625Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-10T21:49:47.4574400Z /github/runner_temp/git-credentials-d10ca0a5-d48a-4afe-ae94-2b1dd455cca5.config
+2026-10-10T21:49:47.4581872Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d10ca0a5\-d48a\-4afe\-ae94\-2b1dd455cca5\.config
+2026-10-10T21:49:47.4614871Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-10T21:49:47.4800476Z Removing credentials config '/home/runner/work/_temp/git-credentials-d10ca0a5-d48a-4afe-ae94-2b1dd455cca5.config'
+2026-10-10T21:49:47.4922125Z Cleaning up orphan processes

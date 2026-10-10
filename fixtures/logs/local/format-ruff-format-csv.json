@@ -1,0 +1,37 @@
+{
+  "id": "format-ruff-format-csv",
+  "source": "local",
+  "repo": "csvkit_lite",
+  "class": "format",
+  "secondary_classes": [],
+  "description": "Missing spaces around '=', ruff format --check.",
+  "commands": [
+    "ruff format --check ."
+  ],
+  "exit_codes": [
+    1
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "line": 30
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/reader.py\n+++ b/src/csvkit_lite/reader.py\n@@ -27,7 +27,7 @@\n def write_rows(rows: list[Row]) -> str:\n     if not rows:\n         return \"\"\n-    out=io.StringIO()\n+    out = io.StringIO()\n     writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator=\"\\n\")\n     writer.writeheader()\n     writer.writerows(rows)\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "find": "    out = io.StringIO()\n",
+      "replace": "    out=io.StringIO()\n"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "import-circular-inventory",
+  "source": "local",
+  "repo": "inventory",
+  "class": "import_dep",
+  "secondary_classes": [],
+  "description": "Circular import between models and store.",
+  "commands": [
+    "pytest -q"
+  ],
+  "exit_codes": [
+    2
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/inventory/models.py",
+      "line": 6
+    },
+    {
+      "file": "src/inventory/models.py",
+      "line": 25
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/models.py\n+++ b/src/inventory/models.py\n@@ -3,8 +3,6 @@\n from __future__ import annotations\n \n from dataclasses import dataclass\n-\n-from inventory.store import LOW_STOCK_THRESHOLD\n \n \n class OutOfStockError(Exception):\n@@ -22,8 +20,5 @@\n     def total_value(self) -> float:\n         return self.quantity * self.unit_price\n \n-    def is_low(self) -> bool:\n-        return self.quantity < LOW_STOCK_THRESHOLD\n-\n     def label(self) -> str:\n         return f\"{self.sku}: {self.name} x{self.quantity}\"\n",
+  "edits": [
+    {
+      "file": "src/inventory/models.py",
+      "find": "from dataclasses import dataclass\n",
+      "replace": "from dataclasses import dataclass\n\nfrom inventory.store import LOW_STOCK_THRESHOLD\n"
+    },
+    {
+      "file": "src/inventory/models.py",
+      "find": "    def label(self) -> str:",
+      "replace": "    def is_low(self) -> bool:\n        return self.quantity < LOW_STOCK_THRESHOLD\n\n    def label(self) -> str:"
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

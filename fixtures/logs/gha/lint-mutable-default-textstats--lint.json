@@ -1,0 +1,19 @@
+{
+  "id": "lint-mutable-default-textstats--lint",
+  "source": "gha",
+  "repo": "sabih424/ci-fix-bot-playground",
+  "mutation_id": "lint-mutable-default-textstats",
+  "class": "lint",
+  "run_id": 38089088547,
+  "job_id": 114321633598,
+  "job_name": "lint",
+  "failed_step": "Ruff",
+  "head_sha": "12136cf7477ce54b41711647c67ac3f94d426ed6",
+  "fix_locations": [
+    {
+      "file": "src/textstats/cli.py",
+      "line": 34
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -31,7 +31,7 @@\n     return path.read_text(encoding=\"utf-8\")\n \n \n-def main(argv: list[str] = []) -> int:\n+def main(argv: list[str] | None = None) -> int:\n     args = build_parser().parse_args(argv)\n     path: Path = args.path\n     top: int = args.top\n"
+}

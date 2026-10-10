@@ -1,0 +1,46 @@
+{
+  "id": "import-missing-third-party-csv",
+  "source": "local",
+  "repo": "csvkit_lite",
+  "class": "import_dep",
+  "secondary_classes": [],
+  "description": "Uses a package that isn't installed.",
+  "commands": [
+    "pytest -q"
+  ],
+  "exit_codes": [
+    2
+  ],
+  "network": false,
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "line": 8
+    },
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "line": 19
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/reader.py\n+++ b/src/csvkit_lite/reader.py\n@@ -6,18 +6,12 @@\n import io\n from collections.abc import Callable, Iterable\n \n-import requests\n-\n Row = dict[str, str]\n \n \n def read_rows(text: str) -> list[Row]:\n     reader = csv.DictReader(io.StringIO(text))\n     return [dict(row) for row in reader]\n-\n-\n-def fetch_csv(url: str) -> str:\n-    return str(requests.get(url, timeout=10).text)\n \n \n def column(rows: Iterable[Row], name: str) -> list[str]:\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "find": "from collections.abc import Callable, Iterable\n",
+      "replace": "from collections.abc import Callable, Iterable\n\nimport requests\n"
+    },
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "find": "def column(",
+      "replace": "def fetch_csv(url: str) -> str:\n    return str(requests.get(url, timeout=10).text)\n\n\ndef column("
+    }
+  ],
+  "tool_versions": {
+    "python": "Python 3.12.15",
+    "ruff": "ruff 0.16.10",
+    "black": "black, 26.5.1 (compiled: yes)",
+    "mypy": "mypy 2.4.0 (compiled: yes)",
+    "pytest": "pytest 9.1.1",
+    "pip": "pip 26.2.1"
+  }
+}

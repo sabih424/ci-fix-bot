@@ -1,0 +1,14 @@
+F841 Local variable `remaining` is assigned to but never used
+  --> src/inventory/store.py:29:9
+   |
+27 |         if amount > item.quantity:
+28 |             raise OutOfStockError(f"only {item.quantity} of {sku} left")
+29 |         remaining = item.quantity - amount
+   |         ^^^^^^^^^
+30 |         item.quantity -= amount
+31 |         return item.quantity
+   |
+help: Remove assignment to unused variable `remaining`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

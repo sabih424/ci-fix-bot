@@ -1,0 +1,19 @@
+F401 [*] `os` imported but unused
+ --> src/textstats/stats.py:5:8
+  |
+3 | from __future__ import annotations
+4 |
+5 | import os
+  |        ^^
+6 | import re
+7 | from collections import Counter
+  |
+help: Remove unused import: `os`
+  |
+4 |
+  - import os
+5 | import re
+  |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

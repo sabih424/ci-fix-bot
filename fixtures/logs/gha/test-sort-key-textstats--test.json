@@ -1,0 +1,19 @@
+{
+  "id": "test-sort-key-textstats--test",
+  "source": "gha",
+  "repo": "sabih424/ci-fix-bot-playground",
+  "mutation_id": "test-sort-key-textstats",
+  "class": "test_assert",
+  "run_id": 38089107547,
+  "job_id": 114321692282,
+  "job_name": "test",
+  "failed_step": "Pytest",
+  "head_sha": "2e4ec6d9622250220748af03f3684859bb2fbcba",
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 36
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -33,7 +33,7 @@\n def top_words(words: list[str], n: int = DEFAULT_TOP) -> list[tuple[str, int]]:\n     \"\"\"Most common words, ties broken alphabetically.\"\"\"\n     counts = Counter(words)\n-    ranked = sorted(counts.items(), key=lambda item: (item[1], item[0]))\n+    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))\n     return ranked[:n]\n \n \n"
+}

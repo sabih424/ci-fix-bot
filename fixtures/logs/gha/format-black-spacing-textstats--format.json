@@ -1,0 +1,19 @@
+{
+  "id": "format-black-spacing-textstats--format",
+  "source": "gha",
+  "repo": "sabih424/ci-fix-bot-playground",
+  "mutation_id": "format-black-spacing-textstats",
+  "class": "format",
+  "run_id": 38089080378,
+  "job_id": 114321609925,
+  "job_name": "format",
+  "failed_step": "Black",
+  "head_sha": "b21ae924f9c193d9d972ef763323cf71f75405e8",
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 23
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -20,7 +20,7 @@\n \n def tokenize(text: str) -> list[str]:\n     \"\"\"Return lowercase words in order of appearance.\"\"\"\n-    return [ word.lower() for word in WORD_RE.findall( text ) ]\n+    return [word.lower() for word in WORD_RE.findall(text)]\n \n \n def count_lines(text: str) -> int:\n"
+}

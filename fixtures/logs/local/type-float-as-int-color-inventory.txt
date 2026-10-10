@@ -1,0 +1,2 @@
+src/inventory/models.py:21: [1m[31merror:(B[m Incompatible return value type (got (B[m[1m"float"(B[m, expected (B[m[1m"int"(B[m)  (B[m[33m[return-value](B[m
+[1m[31mFound 1 error in 1 file (checked 6 source files)(B[m

@@ -1,0 +1,8 @@
+src/textstats/stats.py:29: error: Incompatible return value type (got "int", expected "str")  [return-value]
+src/textstats/stats.py:30: error: Incompatible return value type (got "int", expected "str")  [return-value]
+src/textstats/stats.py:49: error: Argument "lines" to "TextStats" has incompatible type "str"; expected "int"  [arg-type]
+tests/test_stats.py:15: error: Non-overlapping equality check (left operand type: "str", right operand type: "Literal[0]")  [comparison-overlap]
+tests/test_stats.py:16: error: Non-overlapping equality check (left operand type: "str", right operand type: "Literal[1]")  [comparison-overlap]
+tests/test_stats.py:17: error: Non-overlapping equality check (left operand type: "str", right operand type: "Literal[2]")  [comparison-overlap]
+tests/test_stats.py:18: error: Non-overlapping equality check (left operand type: "str", right operand type: "Literal[2]")  [comparison-overlap]
+Found 7 errors in 2 files (checked 6 source files)

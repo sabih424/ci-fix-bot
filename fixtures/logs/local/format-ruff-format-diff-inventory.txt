@@ -1,0 +1,11 @@
+--- src/inventory/models.py
++++ src/inventory/models.py
+@@ -20,5 +20,5 @@
+     def total_value(self) -> float:
+         return self.quantity * self.unit_price
+ 
+-    def label( self ) -> str:
++    def label(self) -> str:
+         return f"{self.sku}: {self.name} x{self.quantity}"
+
+1 file would be reformatted, 5 files already formatted
