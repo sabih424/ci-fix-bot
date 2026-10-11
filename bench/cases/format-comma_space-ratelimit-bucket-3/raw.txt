@@ -1,0 +1,4 @@
+would reformat /cases/format-comma_space-ratelimit-bucket-3/repo/src/ratelimit/bucket.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 4 files would be left unchanged.

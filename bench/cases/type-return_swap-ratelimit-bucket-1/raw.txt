@@ -1,0 +1,4 @@
+src/ratelimit/bucket.py:50: error: Incompatible return value type (got "bool", expected "str")  [return-value]
+src/ratelimit/bucket.py:51: error: Incompatible return value type (got "bool", expected "str")  [return-value]
+tests/test_bucket.py:28: error: Non-overlapping equality check (left operand type: "list[str]", right operand type: "list[bool]")  [comparison-overlap]
+Found 3 errors in 2 files (checked 5 source files)

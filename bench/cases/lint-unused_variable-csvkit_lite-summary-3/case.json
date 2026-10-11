@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_variable-csvkit_lite-summary-3",
+  "class": "lint",
+  "operator": "unused_variable",
+  "repo": "csvkit_lite",
+  "description": "unused local variable in src/csvkit_lite/summary.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_variable-csvkit_lite-summary-3/repo",
+  "changed_files": [
+    "src/csvkit_lite/summary.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "line": 37
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/summary.py\n+++ b/src/csvkit_lite/summary.py\n@@ -34,7 +34,6 @@\n \n \n def percent_above(rows: list[Row], name: str, threshold: float) -> float:\n-    unused_total = 0\n     values = numeric_column(rows, name)\n     if not values:\n         return 0.0\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "find": "def percent_above(rows: list[Row], name: str, threshold: float) -> float:\n    values = numeric_column(rows, name)\n",
+      "replace": "def percent_above(rows: list[Row], name: str, threshold: float) -> float:\n    unused_total = 0\n    values = numeric_column(rows, name)\n"
+    }
+  ],
+  "seed": 7
+}

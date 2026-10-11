@@ -1,0 +1,32 @@
+{
+  "id": "format-no_space_assign-textstats-stats-1",
+  "class": "format",
+  "operator": "no_space_assign",
+  "repo": "textstats",
+  "description": "missing spaces around `=` in src/textstats/stats.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-no_space_assign-textstats-stats-1/repo",
+  "changed_files": [
+    "src/textstats/stats.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 36
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -33,7 +33,7 @@\n def top_words(words: list[str], n: int = DEFAULT_TOP) -> list[tuple[str, int]]:\n     \"\"\"Most common words, ties broken alphabetically.\"\"\"\n     counts = Counter(words)\n-    ranked=sorted(counts.items(), key=lambda item: (-item[1], item[0]))\n+    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))\n     return ranked[:n]\n \n \n",
+  "edits": [
+    {
+      "file": "src/textstats/stats.py",
+      "find": "    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))\n",
+      "replace": "    ranked=sorted(counts.items(), key=lambda item: (-item[1], item[0]))\n"
+    }
+  ],
+  "seed": 7
+}

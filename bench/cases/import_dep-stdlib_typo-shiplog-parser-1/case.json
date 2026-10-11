@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-stdlib_typo-shiplog-parser-1",
+  "class": "import_dep",
+  "operator": "stdlib_typo",
+  "repo": "shiplog",
+  "description": "misspelled stdlib module datetime in src/shiplog/parser.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-stdlib_typo-shiplog-parser-1/repo",
+  "changed_files": [
+    "src/shiplog/parser.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/parser.py",
+      "line": 6
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/parser.py\n+++ b/src/shiplog/parser.py\n@@ -3,7 +3,7 @@\n from __future__ import annotations\n \n from dataclasses import dataclass\n-from datetim import date\n+from datetime import date\n \n STATUSES = (\"created\", \"shipped\", \"in_transit\", \"delivered\", \"returned\")\n FIELDS = 3\n",
+  "edits": [
+    {
+      "file": "src/shiplog/parser.py",
+      "find": "from datetime import date\n",
+      "replace": "from datetim import date\n"
+    }
+  ],
+  "seed": 7
+}

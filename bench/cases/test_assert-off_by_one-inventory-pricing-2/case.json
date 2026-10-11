@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-off_by_one-inventory-pricing-2",
+  "class": "test_assert",
+  "operator": "off_by_one",
+  "repo": "inventory",
+  "description": "constant 1 -> 2 in src/inventory/pricing.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-off_by_one-inventory-pricing-2/repo",
+  "changed_files": [
+    "src/inventory/pricing.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/pricing.py",
+      "line": 14
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/pricing.py\n+++ b/src/inventory/pricing.py\n@@ -11,7 +11,7 @@\n def apply_discount(price: float, percent: float) -> float:\n     if not 0 <= percent <= 100:\n         raise ValueError(f\"invalid discount {percent}\")\n-    return round(price * (2 - percent / 100), 2)\n+    return round(price * (1 - percent / 100), 2)\n \n \n def bulk_price(item: Item, quantity: int) -> float:\n",
+  "edits": [
+    {
+      "file": "src/inventory/pricing.py",
+      "find": "    return round(price * (1 - percent / 100), 2)\n",
+      "replace": "    return round(price * (2 - percent / 100), 2)\n"
+    }
+  ],
+  "seed": 7
+}

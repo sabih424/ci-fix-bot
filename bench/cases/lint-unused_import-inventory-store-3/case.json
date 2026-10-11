@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_import-inventory-store-3",
+  "class": "lint",
+  "operator": "unused_import",
+  "repo": "inventory",
+  "description": "unused `import sys` in src/inventory/store.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_import-inventory-store-3/repo",
+  "changed_files": [
+    "src/inventory/store.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 5
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -2,7 +2,6 @@\n \n from __future__ import annotations\n \n-import sys\n from inventory.models import Item, OutOfStockError\n \n LOW_STOCK_THRESHOLD = 5\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "from inventory.models import Item, OutOfStockError\n",
+      "replace": "import sys\nfrom inventory.models import Item, OutOfStockError\n"
+    }
+  ],
+  "seed": 7
+}

@@ -1,0 +1,11 @@
+src/csvkit_lite/summary.py:20: error: Incompatible return value type (got "list[float]", expected "str")  [return-value]
+src/csvkit_lite/summary.py:29: error: Dict entry 1 has incompatible type "str": "str"; expected "str": "float"  [dict-item]
+src/csvkit_lite/summary.py:30: error: Dict entry 2 has incompatible type "str": "str"; expected "str": "float"  [dict-item]
+src/csvkit_lite/summary.py:31: error: Dict entry 3 has incompatible type "str": "str"; expected "str": "float"  [dict-item]
+src/csvkit_lite/summary.py:31: error: Value of type variable "_NumberT" of "mean" cannot be "str"  [type-var]
+src/csvkit_lite/summary.py:32: error: Dict entry 4 has incompatible type "str": "str"; expected "str": "float"  [dict-item]
+src/csvkit_lite/summary.py:32: error: Value of type variable "_NumberT" of "median" cannot be "str"  [type-var]
+src/csvkit_lite/summary.py:40: error: Generator has incompatible item type "int"; expected "bool"  [misc]
+src/csvkit_lite/summary.py:40: error: Unsupported operand types for > ("str" and "float")  [operator]
+tests/test_summary.py:15: error: Non-overlapping equality check (left operand type: "str", right operand type: "list[float]")  [comparison-overlap]
+Found 10 errors in 2 files (checked 5 source files)

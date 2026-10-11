@@ -1,0 +1,31 @@
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_bucket.py _____________________
+ImportError while importing test module '/cases/import_dep-local_name_typo-ratelimit-__init__-0/repo/tests/test_bucket.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_bucket.py:5: in <module>
+    from ratelimit.bucket import RateLimitError, TokenBucket
+src/ratelimit/__init__.py:3: in <module>
+    from ratelimit.bucket import RateLimitError_v2 as RateLimitError, TokenBucket
+E   ImportError: cannot import name 'RateLimitError_v2' from 'ratelimit.bucket' (/cases/import_dep-local_name_typo-ratelimit-__init__-0/repo/src/ratelimit/bucket.py)
+____________________ ERROR collecting tests/test_window.py _____________________
+ImportError while importing test module '/cases/import_dep-local_name_typo-ratelimit-__init__-0/repo/tests/test_window.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_window.py:5: in <module>
+    from ratelimit import SlidingWindow
+src/ratelimit/__init__.py:3: in <module>
+    from ratelimit.bucket import RateLimitError_v2 as RateLimitError, TokenBucket
+E   ImportError: cannot import name 'RateLimitError_v2' from 'ratelimit.bucket' (/cases/import_dep-local_name_typo-ratelimit-__init__-0/repo/src/ratelimit/bucket.py)
+=========================== short test summary info ============================
+ERROR tests/test_bucket.py
+ERROR tests/test_window.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.06s

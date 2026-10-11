@@ -1,0 +1,64 @@
+.FFFFF.........                                                          [100%]
+=================================== FAILURES ===================================
+___________________________ test_acquire_until_empty ___________________________
+
+    def test_acquire_until_empty() -> None:
+        bucket, _ = make()
+>       assert [bucket.try_acquire() for _ in range(4)] == [True, True, True, False]
+E       assert [True, True, True, True] == [True, True, True, False]
+E         
+E         At index 3 diff: True != False
+E         Use -v to get more diff
+
+tests/test_bucket.py:28: AssertionError
+____________________________ test_refills_over_time ____________________________
+
+    def test_refills_over_time() -> None:
+        bucket, clock = make()
+        assert bucket.try_acquire(3)
+        clock.now = 2.0
+>       assert bucket.available == 2
+E       assert 3 == 2
+E        +  where 3 = TokenBucket(capacity=3, refill_per_second=1.0, clock=<test_bucket.FakeClock object at 0x72492971b8c0>, _tokens=3.0, _updated=2.0).available
+
+tests/test_bucket.py:35: AssertionError
+_________________________ test_refill_caps_at_capacity _________________________
+
+    def test_refill_caps_at_capacity() -> None:
+        bucket, clock = make()
+        clock.now = 100.0
+>       assert bucket.available == 3
+E       assert 103 == 3
+E        +  where 103 = TokenBucket(capacity=3, refill_per_second=1.0, clock=<test_bucket.FakeClock object at 0x7249297233b0>, _tokens=103.0, _updated=100.0).available
+
+tests/test_bucket.py:41: AssertionError
+________________________________ test_wait_time ________________________________
+
+    def test_wait_time() -> None:
+        bucket, _ = make(capacity=2, rate=0.5)
+        assert bucket.try_acquire(2)
+>       assert bucket.wait_time(1) == 2.0
+E       assert 0.0 == 2.0
+E        +  where 0.0 = wait_time(1)
+E        +    where wait_time = TokenBucket(capacity=2, refill_per_second=0.5, clock=<test_bucket.FakeClock object at 0x724929718fb0>, _tokens=2.0, _updated=0.0).wait_time
+
+tests/test_bucket.py:47: AssertionError
+___________________________ test_wait_time_zero_rate ___________________________
+
+    def test_wait_time_zero_rate() -> None:
+        bucket, _ = make(capacity=1, rate=0.0)
+        assert bucket.try_acquire()
+>       assert bucket.wait_time() == float("inf")
+E       AssertionError: assert 0.0 == inf
+E        +  where 0.0 = wait_time()
+E        +    where wait_time = TokenBucket(capacity=1, refill_per_second=0.0, clock=<test_bucket.FakeClock object at 0x724929722600>, _tokens=1.0, _updated=0.0).wait_time
+E        +  and   inf = float('inf')
+
+tests/test_bucket.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bucket.py::test_acquire_until_empty - assert [True, True, T...
+FAILED tests/test_bucket.py::test_refills_over_time - assert 3 == 2
+FAILED tests/test_bucket.py::test_refill_caps_at_capacity - assert 103 == 3
+FAILED tests/test_bucket.py::test_wait_time - assert 0.0 == 2.0
+FAILED tests/test_bucket.py::test_wait_time_zero_rate - AssertionError: asser...
+5 failed, 10 passed in 0.03s

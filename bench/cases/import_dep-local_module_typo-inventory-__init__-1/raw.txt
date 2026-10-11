@@ -1,0 +1,31 @@
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_pricing.py ____________________
+ImportError while importing test module '/cases/import_dep-local_module_typo-inventory-__init__-1/repo/tests/test_pricing.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pricing.py:3: in <module>
+    from inventory.models import Item
+src/inventory/__init__.py:4: in <module>
+    from inventory.stor import Inventory
+E   ModuleNotFoundError: No module named 'inventory.stor'
+_____________________ ERROR collecting tests/test_store.py _____________________
+ImportError while importing test module '/cases/import_dep-local_module_typo-inventory-__init__-1/repo/tests/test_store.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_store.py:4: in <module>
+    from inventory.store import Inventory
+src/inventory/__init__.py:4: in <module>
+    from inventory.stor import Inventory
+E   ModuleNotFoundError: No module named 'inventory.stor'
+=========================== short test summary info ============================
+ERROR tests/test_pricing.py
+ERROR tests/test_store.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.06s

@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-off_by_one-inventory-store-0",
+  "class": "test_assert",
+  "operator": "off_by_one",
+  "repo": "inventory",
+  "description": "constant 5 -> 6 in src/inventory/store.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-off_by_one-inventory-store-0/repo",
+  "changed_files": [
+    "src/inventory/store.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 7
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -4,7 +4,7 @@\n \n from inventory.models import Item, OutOfStockError\n \n-LOW_STOCK_THRESHOLD = 6\n+LOW_STOCK_THRESHOLD = 5\n \n \n class Inventory:\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "LOW_STOCK_THRESHOLD = 5\n",
+      "replace": "LOW_STOCK_THRESHOLD = 6\n"
+    }
+  ],
+  "seed": 7
+}

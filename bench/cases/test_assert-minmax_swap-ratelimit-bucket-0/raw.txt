@@ -1,0 +1,16 @@
+..F............                                                          [100%]
+=================================== FAILURES ===================================
+____________________________ test_refills_over_time ____________________________
+
+    def test_refills_over_time() -> None:
+        bucket, clock = make()
+        assert bucket.try_acquire(3)
+        clock.now = 2.0
+>       assert bucket.available == 2
+E       assert 0 == 2
+E        +  where 0 = TokenBucket(capacity=3, refill_per_second=1.0, clock=<test_bucket.FakeClock object at 0x796c079ce660>, _tokens=0.0, _updated=2.0).available
+
+tests/test_bucket.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bucket.py::test_refills_over_time - assert 0 == 2
+1 failed, 14 passed in 0.02s

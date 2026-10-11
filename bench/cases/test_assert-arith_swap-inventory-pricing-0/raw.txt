@@ -1,0 +1,24 @@
+FF.....                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________________ test_apply_discount ______________________________
+
+    def test_apply_discount() -> None:
+>       assert apply_discount(50.0, 10) == 45.0
+E       assert 55.0 == 45.0
+E        +  where 55.0 = apply_discount(50.0, 10)
+
+tests/test_pricing.py:8: AssertionError
+_____________________ test_bulk_price_applies_at_threshold _____________________
+
+    def test_bulk_price_applies_at_threshold() -> None:
+        item = Item("A1", "bolt", 0, 0.5)
+        assert bulk_price(item, 99) == 49.5
+>       assert bulk_price(item, 100) == 45.0
+E       AssertionError: assert 55.0 == 45.0
+E        +  where 55.0 = bulk_price(Item(sku='A1', name='bolt', quantity=0, unit_price=0.5), 100)
+
+tests/test_pricing.py:16: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_apply_discount - assert 55.0 == 45.0
+FAILED tests/test_pricing.py::test_bulk_price_applies_at_threshold - Assertio...
+2 failed, 5 passed in 0.02s

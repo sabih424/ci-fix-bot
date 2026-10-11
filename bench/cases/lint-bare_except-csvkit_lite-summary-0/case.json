@@ -1,0 +1,32 @@
+{
+  "id": "lint-bare_except-csvkit_lite-summary-0",
+  "class": "lint",
+  "operator": "bare_except",
+  "repo": "csvkit_lite",
+  "description": "bare except in src/csvkit_lite/summary.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-bare_except-csvkit_lite-summary-0/repo",
+  "changed_files": [
+    "src/csvkit_lite/summary.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "line": 14
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/summary.py\n+++ b/src/csvkit_lite/summary.py\n@@ -11,7 +11,7 @@\n def to_float(value: str) -> float | None:\n     try:\n         return float(value)\n-    except:\n+    except ValueError:\n         return None\n \n \n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "find": "    except ValueError:\n",
+      "replace": "    except:\n"
+    }
+  ],
+  "seed": 7
+}

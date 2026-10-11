@@ -1,0 +1,32 @@
+{
+  "id": "lint-none_comparison-csvkit_lite-summary-0",
+  "class": "lint",
+  "operator": "none_comparison",
+  "repo": "csvkit_lite",
+  "description": "`!= None` in src/csvkit_lite/summary.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-none_comparison-csvkit_lite-summary-0/repo",
+  "changed_files": [
+    "src/csvkit_lite/summary.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "line": 20
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/summary.py\n+++ b/src/csvkit_lite/summary.py\n@@ -17,7 +17,7 @@\n \n def numeric_column(rows: Iterable[Row], name: str) -> list[float]:\n     values = [to_float(value) for value in column(rows, name)]\n-    return [value for value in values if value != None]\n+    return [value for value in values if value is not None]\n \n \n def summarize(rows: list[Row], name: str) -> dict[str, float]:\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "find": "    return [value for value in values if value is not None]\n",
+      "replace": "    return [value for value in values if value != None]\n"
+    }
+  ],
+  "seed": 7
+}

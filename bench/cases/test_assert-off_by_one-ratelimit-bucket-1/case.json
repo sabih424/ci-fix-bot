@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-off_by_one-ratelimit-bucket-1",
+  "class": "test_assert",
+  "operator": "off_by_one",
+  "repo": "ratelimit",
+  "description": "constant 0 -> 1 in src/ratelimit/bucket.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-off_by_one-ratelimit-bucket-1/repo",
+  "changed_files": [
+    "src/ratelimit/bucket.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "line": 57
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/bucket.py\n+++ b/src/ratelimit/bucket.py\n@@ -54,7 +54,7 @@\n         \"\"\"Seconds until `tokens` are available (0.0 if they already are).\"\"\"\n         self._refill()\n         missing = tokens - self._tokens\n-        if missing <= 1:\n+        if missing <= 0:\n             return 0.0\n         if self.refill_per_second == 0:\n             return float(\"inf\")\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "find": "        if missing <= 0:\n",
+      "replace": "        if missing <= 1:\n"
+    }
+  ],
+  "seed": 7
+}

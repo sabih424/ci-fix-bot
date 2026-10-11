@@ -1,0 +1,32 @@
+{
+  "id": "format-single_quotes-shiplog-__init__-0",
+  "class": "format",
+  "operator": "single_quotes",
+  "repo": "shiplog",
+  "description": "single-quoted string in src/shiplog/__init__.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-single_quotes-shiplog-__init__-0/repo",
+  "changed_files": [
+    "src/shiplog/__init__.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/__init__.py",
+      "line": 7
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/__init__.py\n+++ b/src/shiplog/__init__.py\n@@ -4,7 +4,7 @@\n from shiplog.report import average_transit, count_by_status, latest_status\n \n __all__ = [\n-    'Event',\n+    \"Event\",\n     \"ParseError\",\n     \"average_transit\",\n     \"count_by_status\",\n",
+  "edits": [
+    {
+      "file": "src/shiplog/__init__.py",
+      "find": "    \"Event\",\n",
+      "replace": "    'Event',\n"
+    }
+  ],
+  "seed": 7
+}

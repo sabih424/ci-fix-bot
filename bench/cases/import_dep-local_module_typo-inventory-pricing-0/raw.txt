@@ -1,0 +1,18 @@
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_pricing.py ____________________
+ImportError while importing test module '/cases/import_dep-local_module_typo-inventory-pricing-0/repo/tests/test_pricing.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pricing.py:4: in <module>
+    from inventory.pricing import apply_discount, bulk_price
+src/inventory/pricing.py:5: in <module>
+    from inventory.model import Item
+E   ModuleNotFoundError: No module named 'inventory.model'
+=========================== short test summary info ============================
+ERROR tests/test_pricing.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.05s

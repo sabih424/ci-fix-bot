@@ -1,0 +1,31 @@
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_reader.py _____________________
+ImportError while importing test module '/cases/import_dep-local_module_typo-csvkit_lite-__init__-0/repo/tests/test_reader.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_reader.py:1: in <module>
+    from csvkit_lite.reader import column, filter_rows, read_rows, write_rows
+src/csvkit_lite/__init__.py:3: in <module>
+    from csvkit_lite.reade import read_rows, write_rows
+E   ModuleNotFoundError: No module named 'csvkit_lite.reade'
+____________________ ERROR collecting tests/test_summary.py ____________________
+ImportError while importing test module '/cases/import_dep-local_module_typo-csvkit_lite-__init__-0/repo/tests/test_summary.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_summary.py:3: in <module>
+    from csvkit_lite.reader import read_rows
+src/csvkit_lite/__init__.py:3: in <module>
+    from csvkit_lite.reade import read_rows, write_rows
+E   ModuleNotFoundError: No module named 'csvkit_lite.reade'
+=========================== short test summary info ============================
+ERROR tests/test_reader.py
+ERROR tests/test_summary.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.06s

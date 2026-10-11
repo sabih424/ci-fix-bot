@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-bool_swap-ratelimit-bucket-0",
+  "class": "test_assert",
+  "operator": "bool_swap",
+  "repo": "ratelimit",
+  "description": "flipped boolean result in src/ratelimit/bucket.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-bool_swap-ratelimit-bucket-0/repo",
+  "changed_files": [
+    "src/ratelimit/bucket.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "line": 50
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/bucket.py\n+++ b/src/ratelimit/bucket.py\n@@ -47,7 +47,7 @@\n         self._refill()\n         if self._tokens >= tokens:\n             self._tokens -= tokens\n-            return False\n+            return True\n         return False\n \n     def wait_time(self, tokens: int = 1) -> float:\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "find": "            return True\n",
+      "replace": "            return False\n"
+    }
+  ],
+  "seed": 7
+}

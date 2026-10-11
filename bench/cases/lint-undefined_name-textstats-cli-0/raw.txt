@@ -1,0 +1,9 @@
+F821 Undefined name `parser_`
+  --> src/textstats/cli.py:27:12
+   |
+25 |     parser.add_argument("path", type=Path)
+26 |     parser.add_argument("--top", type=int, default=DEFAULT_TOP)
+27 |     return parser_
+   |            ^^^^^^^
+
+Found 1 error.

@@ -1,0 +1,32 @@
+{
+  "id": "lint-undefined_name-shiplog-report-0",
+  "class": "lint",
+  "operator": "undefined_name",
+  "repo": "shiplog",
+  "description": "misspelled `days` in src/shiplog/report.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-undefined_name-shiplog-report-0/repo",
+  "changed_files": [
+    "src/shiplog/report.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/report.py",
+      "line": 28
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/report.py\n+++ b/src/shiplog/report.py\n@@ -25,7 +25,7 @@\n             shipped[event.package] = event\n         elif event.status == \"delivered\" and event.package in shipped:\n             days[event.package] = (event.day - shipped[event.package].day).days\n-    return days_\n+    return days\n \n \n def average_transit(events: list[Event]) -> float:\n",
+  "edits": [
+    {
+      "file": "src/shiplog/report.py",
+      "find": "    return days\n",
+      "replace": "    return days_\n"
+    }
+  ],
+  "seed": 7
+}

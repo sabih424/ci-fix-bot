@@ -1,0 +1,30 @@
+{
+  "id": "type-drop_return_annotation-csvkit_lite-summary-1",
+  "class": "type",
+  "operator": "drop_return_annotation",
+  "repo": "csvkit_lite",
+  "description": "missing return annotation in src/csvkit_lite/summary.py",
+  "failing_cmd": [
+    "mypy"
+  ],
+  "exit_code": 1,
+  "root": "/cases/type-drop_return_annotation-csvkit_lite-summary-1/repo",
+  "changed_files": [
+    "src/csvkit_lite/summary.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "line": 18
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/summary.py\n+++ b/src/csvkit_lite/summary.py\n@@ -15,7 +15,7 @@\n         return None\n \n \n-def numeric_column(rows: Iterable[Row], name: str):\n+def numeric_column(rows: Iterable[Row], name: str) -> list[float]:\n     values = [to_float(value) for value in column(rows, name)]\n     return [value for value in values if value is not None]\n \n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "find": "def numeric_column(rows: Iterable[Row], name: str) -> list[float]:\n",
+      "replace": "def numeric_column(rows: Iterable[Row], name: str):\n"
+    }
+  ],
+  "seed": 7
+}

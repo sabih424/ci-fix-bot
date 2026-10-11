@@ -1,0 +1,11 @@
+E722 Do not use bare `except`
+  --> src/csvkit_lite/summary.py:14:5
+   |
+12 |     try:
+13 |         return float(value)
+14 |     except:
+   |     ^^^^^^
+15 |         return None
+   |
+
+Found 1 error.

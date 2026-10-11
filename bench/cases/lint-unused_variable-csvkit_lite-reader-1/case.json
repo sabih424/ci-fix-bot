@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_variable-csvkit_lite-reader-1",
+  "class": "lint",
+  "operator": "unused_variable",
+  "repo": "csvkit_lite",
+  "description": "unused local variable in src/csvkit_lite/reader.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_variable-csvkit_lite-reader-1/repo",
+  "changed_files": [
+    "src/csvkit_lite/reader.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "line": 18
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/reader.py\n+++ b/src/csvkit_lite/reader.py\n@@ -15,7 +15,6 @@\n \n \n def column(rows: Iterable[Row], name: str) -> list[str]:\n-    unused_total = 0\n     return [row[name] for row in rows]\n \n \n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "find": "    return [row[name] for row in rows]\n",
+      "replace": "    unused_total = 0\n    return [row[name] for row in rows]\n"
+    }
+  ],
+  "seed": 7
+}

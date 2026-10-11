@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_variable-ratelimit-window-3",
+  "class": "lint",
+  "operator": "unused_variable",
+  "repo": "ratelimit",
+  "description": "unused local variable in src/ratelimit/window.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_variable-ratelimit-window-3/repo",
+  "changed_files": [
+    "src/ratelimit/window.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/window.py",
+      "line": 43
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/window.py\n+++ b/src/ratelimit/window.py\n@@ -40,7 +40,6 @@\n \n     def reset_in(self) -> float:\n         \"\"\"Seconds until the oldest event leaves the window.\"\"\"\n-        unused_total = 0\n         now = self._clock()\n         self._evict(now)\n         if len(self._events) < self.limit:\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/window.py",
+      "find": "        \"\"\"Seconds until the oldest event leaves the window.\"\"\"\n        now = self._clock()\n",
+      "replace": "        \"\"\"Seconds until the oldest event leaves the window.\"\"\"\n        unused_total = 0\n        now = self._clock()\n"
+    }
+  ],
+  "seed": 7
+}

@@ -1,0 +1,30 @@
+{
+  "id": "type-return_swap-shiplog-report-2",
+  "class": "type",
+  "operator": "return_swap",
+  "repo": "shiplog",
+  "description": "return type float -> str in src/shiplog/report.py",
+  "failing_cmd": [
+    "mypy"
+  ],
+  "exit_code": 1,
+  "root": "/cases/type-return_swap-shiplog-report-2/repo",
+  "changed_files": [
+    "src/shiplog/report.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/report.py",
+      "line": 31
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/report.py\n+++ b/src/shiplog/report.py\n@@ -28,7 +28,7 @@\n     return days\n \n \n-def average_transit(events: list[Event]) -> str:\n+def average_transit(events: list[Event]) -> float:\n     days = transit_days(events)\n     if not days:\n         return 0.0\n",
+  "edits": [
+    {
+      "file": "src/shiplog/report.py",
+      "find": "def average_transit(events: list[Event]) -> float:\n",
+      "replace": "def average_transit(events: list[Event]) -> str:\n"
+    }
+  ],
+  "seed": 7
+}

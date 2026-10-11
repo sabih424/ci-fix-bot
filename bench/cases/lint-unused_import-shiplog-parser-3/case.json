@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_import-shiplog-parser-3",
+  "class": "lint",
+  "operator": "unused_import",
+  "repo": "shiplog",
+  "description": "unused `import sys` in src/shiplog/parser.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_import-shiplog-parser-3/repo",
+  "changed_files": [
+    "src/shiplog/parser.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/parser.py",
+      "line": 5
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/parser.py\n+++ b/src/shiplog/parser.py\n@@ -2,7 +2,6 @@\n \n from __future__ import annotations\n \n-import sys\n from dataclasses import dataclass\n from datetime import date\n \n",
+  "edits": [
+    {
+      "file": "src/shiplog/parser.py",
+      "find": "from dataclasses import dataclass\n",
+      "replace": "import sys\nfrom dataclasses import dataclass\n"
+    }
+  ],
+  "seed": 7
+}

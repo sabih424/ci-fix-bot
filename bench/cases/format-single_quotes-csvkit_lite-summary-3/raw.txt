@@ -1,0 +1,4 @@
+would reformat /cases/format-single_quotes-csvkit_lite-summary-3/repo/src/csvkit_lite/summary.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 4 files would be left unchanged.

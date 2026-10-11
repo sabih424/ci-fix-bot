@@ -1,0 +1,14 @@
+F841 Local variable `unused_total` is assigned to but never used
+  --> src/ratelimit/window.py:43:9
+   |
+41 |     def reset_in(self) -> float:
+42 |         """Seconds until the oldest event leaves the window."""
+43 |         unused_total = 0
+   |         ^^^^^^^^^^^^
+44 |         now = self._clock()
+45 |         self._evict(now)
+   |
+help: Remove assignment to unused variable `unused_total`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

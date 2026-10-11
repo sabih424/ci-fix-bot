@@ -1,0 +1,733 @@
+{
+  "seed": 7,
+  "per_class": 24,
+  "valid_per_class": {
+    "lint": 84,
+    "format": 163,
+    "type": 81,
+    "import_dep": 38,
+    "test_assert": 28
+  },
+  "cases": [
+    {
+      "id": "lint-bare_except-csvkit_lite-summary-0",
+      "class": "lint",
+      "operator": "bare_except",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "lint-none_comparison-csvkit_lite-summary-0",
+      "class": "lint",
+      "operator": "none_comparison",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "lint-none_comparison-inventory-store-0",
+      "class": "lint",
+      "operator": "none_comparison",
+      "repo": "inventory"
+    },
+    {
+      "id": "lint-none_comparison-shiplog-report-0",
+      "class": "lint",
+      "operator": "none_comparison",
+      "repo": "shiplog"
+    },
+    {
+      "id": "lint-undefined_name-inventory-store-0",
+      "class": "lint",
+      "operator": "undefined_name",
+      "repo": "inventory"
+    },
+    {
+      "id": "lint-undefined_name-shiplog-report-0",
+      "class": "lint",
+      "operator": "undefined_name",
+      "repo": "shiplog"
+    },
+    {
+      "id": "lint-undefined_name-textstats-cli-0",
+      "class": "lint",
+      "operator": "undefined_name",
+      "repo": "textstats"
+    },
+    {
+      "id": "lint-unused_import-csvkit_lite-reader-5",
+      "class": "lint",
+      "operator": "unused_import",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "lint-unused_import-csvkit_lite-summary-7",
+      "class": "lint",
+      "operator": "unused_import",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "lint-unused_import-inventory-store-3",
+      "class": "lint",
+      "operator": "unused_import",
+      "repo": "inventory"
+    },
+    {
+      "id": "lint-unused_import-ratelimit-__init__-1",
+      "class": "lint",
+      "operator": "unused_import",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "lint-unused_import-ratelimit-bucket-7",
+      "class": "lint",
+      "operator": "unused_import",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "lint-unused_import-shiplog-__init__-4",
+      "class": "lint",
+      "operator": "unused_import",
+      "repo": "shiplog"
+    },
+    {
+      "id": "lint-unused_import-shiplog-parser-3",
+      "class": "lint",
+      "operator": "unused_import",
+      "repo": "shiplog"
+    },
+    {
+      "id": "lint-unused_import-textstats-__main__-2",
+      "class": "lint",
+      "operator": "unused_import",
+      "repo": "textstats"
+    },
+    {
+      "id": "lint-unused_import-textstats-stats-7",
+      "class": "lint",
+      "operator": "unused_import",
+      "repo": "textstats"
+    },
+    {
+      "id": "lint-unused_variable-csvkit_lite-reader-1",
+      "class": "lint",
+      "operator": "unused_variable",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "lint-unused_variable-csvkit_lite-summary-3",
+      "class": "lint",
+      "operator": "unused_variable",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "lint-unused_variable-inventory-pricing-1",
+      "class": "lint",
+      "operator": "unused_variable",
+      "repo": "inventory"
+    },
+    {
+      "id": "lint-unused_variable-ratelimit-bucket-1",
+      "class": "lint",
+      "operator": "unused_variable",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "lint-unused_variable-ratelimit-window-3",
+      "class": "lint",
+      "operator": "unused_variable",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "lint-unused_variable-shiplog-parser-1",
+      "class": "lint",
+      "operator": "unused_variable",
+      "repo": "shiplog"
+    },
+    {
+      "id": "lint-unused_variable-shiplog-report-3",
+      "class": "lint",
+      "operator": "unused_variable",
+      "repo": "shiplog"
+    },
+    {
+      "id": "lint-unused_variable-textstats-cli-1",
+      "class": "lint",
+      "operator": "unused_variable",
+      "repo": "textstats"
+    },
+    {
+      "id": "format-comma_space-csvkit_lite-summary-4",
+      "class": "format",
+      "operator": "comma_space",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "format-comma_space-inventory-store-0",
+      "class": "format",
+      "operator": "comma_space",
+      "repo": "inventory"
+    },
+    {
+      "id": "format-comma_space-ratelimit-bucket-3",
+      "class": "format",
+      "operator": "comma_space",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "format-comma_space-shiplog-report-5",
+      "class": "format",
+      "operator": "comma_space",
+      "repo": "shiplog"
+    },
+    {
+      "id": "format-missing_blank_lines-csvkit_lite-summary-2",
+      "class": "format",
+      "operator": "missing_blank_lines",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "format-missing_blank_lines-inventory-store-0",
+      "class": "format",
+      "operator": "missing_blank_lines",
+      "repo": "inventory"
+    },
+    {
+      "id": "format-missing_blank_lines-ratelimit-window-0",
+      "class": "format",
+      "operator": "missing_blank_lines",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "format-missing_blank_lines-shiplog-parser-0",
+      "class": "format",
+      "operator": "missing_blank_lines",
+      "repo": "shiplog"
+    },
+    {
+      "id": "format-missing_blank_lines-textstats-cli-1",
+      "class": "format",
+      "operator": "missing_blank_lines",
+      "repo": "textstats"
+    },
+    {
+      "id": "format-no_space_assign-csvkit_lite-reader-2",
+      "class": "format",
+      "operator": "no_space_assign",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "format-no_space_assign-inventory-store-0",
+      "class": "format",
+      "operator": "no_space_assign",
+      "repo": "inventory"
+    },
+    {
+      "id": "format-no_space_assign-ratelimit-bucket-6",
+      "class": "format",
+      "operator": "no_space_assign",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "format-no_space_assign-shiplog-parser-2",
+      "class": "format",
+      "operator": "no_space_assign",
+      "repo": "shiplog"
+    },
+    {
+      "id": "format-no_space_assign-textstats-stats-1",
+      "class": "format",
+      "operator": "no_space_assign",
+      "repo": "textstats"
+    },
+    {
+      "id": "format-single_quotes-csvkit_lite-summary-3",
+      "class": "format",
+      "operator": "single_quotes",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "format-single_quotes-inventory-store-0",
+      "class": "format",
+      "operator": "single_quotes",
+      "repo": "inventory"
+    },
+    {
+      "id": "format-single_quotes-ratelimit-__init__-0",
+      "class": "format",
+      "operator": "single_quotes",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "format-single_quotes-shiplog-__init__-0",
+      "class": "format",
+      "operator": "single_quotes",
+      "repo": "shiplog"
+    },
+    {
+      "id": "format-single_quotes-textstats-cli-2",
+      "class": "format",
+      "operator": "single_quotes",
+      "repo": "textstats"
+    },
+    {
+      "id": "format-trailing_whitespace-csvkit_lite-reader-0",
+      "class": "format",
+      "operator": "trailing_whitespace",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "format-trailing_whitespace-inventory-store-2",
+      "class": "format",
+      "operator": "trailing_whitespace",
+      "repo": "inventory"
+    },
+    {
+      "id": "format-trailing_whitespace-ratelimit-bucket-4",
+      "class": "format",
+      "operator": "trailing_whitespace",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "format-trailing_whitespace-shiplog-parser-0",
+      "class": "format",
+      "operator": "trailing_whitespace",
+      "repo": "shiplog"
+    },
+    {
+      "id": "format-trailing_whitespace-textstats-cli-0",
+      "class": "format",
+      "operator": "trailing_whitespace",
+      "repo": "textstats"
+    },
+    {
+      "id": "type-drop_return_annotation-csvkit_lite-summary-1",
+      "class": "type",
+      "operator": "drop_return_annotation",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "type-drop_return_annotation-csvkit_lite-summary-3",
+      "class": "type",
+      "operator": "drop_return_annotation",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "type-drop_return_annotation-inventory-pricing-0",
+      "class": "type",
+      "operator": "drop_return_annotation",
+      "repo": "inventory"
+    },
+    {
+      "id": "type-drop_return_annotation-inventory-pricing-1",
+      "class": "type",
+      "operator": "drop_return_annotation",
+      "repo": "inventory"
+    },
+    {
+      "id": "type-drop_return_annotation-shiplog-report-2",
+      "class": "type",
+      "operator": "drop_return_annotation",
+      "repo": "shiplog"
+    },
+    {
+      "id": "type-drop_return_annotation-textstats-cli-2",
+      "class": "type",
+      "operator": "drop_return_annotation",
+      "repo": "textstats"
+    },
+    {
+      "id": "type-drop_return_annotation-textstats-cli-3",
+      "class": "type",
+      "operator": "drop_return_annotation",
+      "repo": "textstats"
+    },
+    {
+      "id": "type-optional_drop-csvkit_lite-summary-0",
+      "class": "type",
+      "operator": "optional_drop",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "type-optional_drop-inventory-store-0",
+      "class": "type",
+      "operator": "optional_drop",
+      "repo": "inventory"
+    },
+    {
+      "id": "type-param_swap-csvkit_lite-reader-1",
+      "class": "type",
+      "operator": "param_swap",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "type-param_swap-inventory-store-0",
+      "class": "type",
+      "operator": "param_swap",
+      "repo": "inventory"
+    },
+    {
+      "id": "type-param_swap-inventory-store-6",
+      "class": "type",
+      "operator": "param_swap",
+      "repo": "inventory"
+    },
+    {
+      "id": "type-param_swap-ratelimit-bucket-0",
+      "class": "type",
+      "operator": "param_swap",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "type-param_swap-shiplog-parser-0",
+      "class": "type",
+      "operator": "param_swap",
+      "repo": "shiplog"
+    },
+    {
+      "id": "type-param_swap-textstats-stats-0",
+      "class": "type",
+      "operator": "param_swap",
+      "repo": "textstats"
+    },
+    {
+      "id": "type-return_swap-csvkit_lite-reader-1",
+      "class": "type",
+      "operator": "return_swap",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "type-return_swap-csvkit_lite-summary-0",
+      "class": "type",
+      "operator": "return_swap",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "type-return_swap-inventory-models-0",
+      "class": "type",
+      "operator": "return_swap",
+      "repo": "inventory"
+    },
+    {
+      "id": "type-return_swap-ratelimit-bucket-1",
+      "class": "type",
+      "operator": "return_swap",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "type-return_swap-ratelimit-window-1",
+      "class": "type",
+      "operator": "return_swap",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "type-return_swap-shiplog-report-0",
+      "class": "type",
+      "operator": "return_swap",
+      "repo": "shiplog"
+    },
+    {
+      "id": "type-return_swap-shiplog-report-2",
+      "class": "type",
+      "operator": "return_swap",
+      "repo": "shiplog"
+    },
+    {
+      "id": "type-return_swap-textstats-stats-0",
+      "class": "type",
+      "operator": "return_swap",
+      "repo": "textstats"
+    },
+    {
+      "id": "type-return_swap-textstats-stats-1",
+      "class": "type",
+      "operator": "return_swap",
+      "repo": "textstats"
+    },
+    {
+      "id": "import_dep-local_module_typo-csvkit_lite-__init__-0",
+      "class": "import_dep",
+      "operator": "local_module_typo",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "import_dep-local_module_typo-inventory-__init__-1",
+      "class": "import_dep",
+      "operator": "local_module_typo",
+      "repo": "inventory"
+    },
+    {
+      "id": "import_dep-local_module_typo-inventory-pricing-0",
+      "class": "import_dep",
+      "operator": "local_module_typo",
+      "repo": "inventory"
+    },
+    {
+      "id": "import_dep-local_module_typo-ratelimit-__init__-0",
+      "class": "import_dep",
+      "operator": "local_module_typo",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "import_dep-local_module_typo-ratelimit-__init__-1",
+      "class": "import_dep",
+      "operator": "local_module_typo",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "import_dep-local_module_typo-shiplog-report-0",
+      "class": "import_dep",
+      "operator": "local_module_typo",
+      "repo": "shiplog"
+    },
+    {
+      "id": "import_dep-local_module_typo-textstats-__init__-0",
+      "class": "import_dep",
+      "operator": "local_module_typo",
+      "repo": "textstats"
+    },
+    {
+      "id": "import_dep-local_module_typo-textstats-cli-0",
+      "class": "import_dep",
+      "operator": "local_module_typo",
+      "repo": "textstats"
+    },
+    {
+      "id": "import_dep-local_name_typo-csvkit_lite-__init__-0",
+      "class": "import_dep",
+      "operator": "local_name_typo",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "import_dep-local_name_typo-csvkit_lite-summary-0",
+      "class": "import_dep",
+      "operator": "local_name_typo",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "import_dep-local_name_typo-inventory-__init__-0",
+      "class": "import_dep",
+      "operator": "local_name_typo",
+      "repo": "inventory"
+    },
+    {
+      "id": "import_dep-local_name_typo-ratelimit-__init__-0",
+      "class": "import_dep",
+      "operator": "local_name_typo",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "import_dep-local_name_typo-ratelimit-__init__-1",
+      "class": "import_dep",
+      "operator": "local_name_typo",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "import_dep-local_name_typo-shiplog-__init__-1",
+      "class": "import_dep",
+      "operator": "local_name_typo",
+      "repo": "shiplog"
+    },
+    {
+      "id": "import_dep-local_name_typo-shiplog-report-0",
+      "class": "import_dep",
+      "operator": "local_name_typo",
+      "repo": "shiplog"
+    },
+    {
+      "id": "import_dep-local_name_typo-textstats-__init__-0",
+      "class": "import_dep",
+      "operator": "local_name_typo",
+      "repo": "textstats"
+    },
+    {
+      "id": "import_dep-local_name_typo-textstats-cli-0",
+      "class": "import_dep",
+      "operator": "local_name_typo",
+      "repo": "textstats"
+    },
+    {
+      "id": "import_dep-stdlib_typo-inventory-models-0",
+      "class": "import_dep",
+      "operator": "stdlib_typo",
+      "repo": "inventory"
+    },
+    {
+      "id": "import_dep-stdlib_typo-ratelimit-bucket-0",
+      "class": "import_dep",
+      "operator": "stdlib_typo",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "import_dep-stdlib_typo-ratelimit-window-0",
+      "class": "import_dep",
+      "operator": "stdlib_typo",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "import_dep-stdlib_typo-shiplog-parser-1",
+      "class": "import_dep",
+      "operator": "stdlib_typo",
+      "repo": "shiplog"
+    },
+    {
+      "id": "import_dep-stdlib_typo-shiplog-report-0",
+      "class": "import_dep",
+      "operator": "stdlib_typo",
+      "repo": "shiplog"
+    },
+    {
+      "id": "import_dep-stdlib_typo-textstats-cli-0",
+      "class": "import_dep",
+      "operator": "stdlib_typo",
+      "repo": "textstats"
+    },
+    {
+      "id": "import_dep-stdlib_typo-textstats-stats-0",
+      "class": "import_dep",
+      "operator": "stdlib_typo",
+      "repo": "textstats"
+    },
+    {
+      "id": "test_assert-arith_swap-inventory-pricing-0",
+      "class": "test_assert",
+      "operator": "arith_swap",
+      "repo": "inventory"
+    },
+    {
+      "id": "test_assert-arith_swap-ratelimit-bucket-1",
+      "class": "test_assert",
+      "operator": "arith_swap",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "test_assert-arith_swap-ratelimit-window-1",
+      "class": "test_assert",
+      "operator": "arith_swap",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "test_assert-arith_swap-ratelimit-window-2",
+      "class": "test_assert",
+      "operator": "arith_swap",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "test_assert-bool_swap-ratelimit-bucket-0",
+      "class": "test_assert",
+      "operator": "bool_swap",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "test_assert-bool_swap-ratelimit-window-0",
+      "class": "test_assert",
+      "operator": "bool_swap",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "test_assert-compare_flip-csvkit_lite-summary-0",
+      "class": "test_assert",
+      "operator": "compare_flip",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "test_assert-compare_flip-inventory-pricing-1",
+      "class": "test_assert",
+      "operator": "compare_flip",
+      "repo": "inventory"
+    },
+    {
+      "id": "test_assert-compare_flip-inventory-store-2",
+      "class": "test_assert",
+      "operator": "compare_flip",
+      "repo": "inventory"
+    },
+    {
+      "id": "test_assert-compare_flip-ratelimit-bucket-3",
+      "class": "test_assert",
+      "operator": "compare_flip",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "test_assert-compare_flip-ratelimit-window-4",
+      "class": "test_assert",
+      "operator": "compare_flip",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "test_assert-minmax_swap-csvkit_lite-summary-0",
+      "class": "test_assert",
+      "operator": "minmax_swap",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "test_assert-minmax_swap-csvkit_lite-summary-1",
+      "class": "test_assert",
+      "operator": "minmax_swap",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "test_assert-minmax_swap-ratelimit-bucket-0",
+      "class": "test_assert",
+      "operator": "minmax_swap",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "test_assert-minmax_swap-ratelimit-bucket-1",
+      "class": "test_assert",
+      "operator": "minmax_swap",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "test_assert-off_by_one-csvkit_lite-summary-0",
+      "class": "test_assert",
+      "operator": "off_by_one",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "test_assert-off_by_one-csvkit_lite-summary-1",
+      "class": "test_assert",
+      "operator": "off_by_one",
+      "repo": "csvkit_lite"
+    },
+    {
+      "id": "test_assert-off_by_one-inventory-pricing-0",
+      "class": "test_assert",
+      "operator": "off_by_one",
+      "repo": "inventory"
+    },
+    {
+      "id": "test_assert-off_by_one-inventory-pricing-2",
+      "class": "test_assert",
+      "operator": "off_by_one",
+      "repo": "inventory"
+    },
+    {
+      "id": "test_assert-off_by_one-inventory-store-0",
+      "class": "test_assert",
+      "operator": "off_by_one",
+      "repo": "inventory"
+    },
+    {
+      "id": "test_assert-off_by_one-ratelimit-bucket-1",
+      "class": "test_assert",
+      "operator": "off_by_one",
+      "repo": "ratelimit"
+    },
+    {
+      "id": "test_assert-off_by_one-shiplog-report-1",
+      "class": "test_assert",
+      "operator": "off_by_one",
+      "repo": "shiplog"
+    },
+    {
+      "id": "test_assert-off_by_one-textstats-cli-0",
+      "class": "test_assert",
+      "operator": "off_by_one",
+      "repo": "textstats"
+    },
+    {
+      "id": "test_assert-off_by_one-textstats-cli-1",
+      "class": "test_assert",
+      "operator": "off_by_one",
+      "repo": "textstats"
+    }
+  ]
+}

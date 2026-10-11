@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-stdlib_typo-textstats-cli-0",
+  "class": "import_dep",
+  "operator": "stdlib_typo",
+  "repo": "textstats",
+  "description": "misspelled stdlib module argparse in src/textstats/cli.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-stdlib_typo-textstats-cli-0/repo",
+  "changed_files": [
+    "src/textstats/cli.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/cli.py",
+      "line": 5
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -2,7 +2,7 @@\n \n from __future__ import annotations\n \n-import argparser\n+import argparse\n import sys\n from pathlib import Path\n \n",
+  "edits": [
+    {
+      "file": "src/textstats/cli.py",
+      "find": "import argparse\n",
+      "replace": "import argparser\n"
+    }
+  ],
+  "seed": 7
+}

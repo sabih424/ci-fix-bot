@@ -1,0 +1,23 @@
+.....F..                                                                 [100%]
+=================================== FAILURES ===================================
+________________________________ test_summarize ________________________________
+
+    def test_summarize() -> None:
+>       assert summarize(ROWS, "price") == {
+            "count": 3.0,
+            "min": 10.0,
+            "max": 30.0,
+            "mean": 20.0,
+            "median": 20.0,
+        }
+E       AssertionError: assert {'count': 3.0...n': 20.0, ...} == {'count': 3.0...n': 20.0, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'min': 30.0} != {'min': 10.0}
+E         Use -v to get more diff
+
+tests/test_summary.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_summary.py::test_summarize - AssertionError: assert {'count...
+1 failed, 7 passed in 0.02s

@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-local_name_typo-shiplog-__init__-1",
+  "class": "import_dep",
+  "operator": "local_name_typo",
+  "repo": "shiplog",
+  "description": "importing missing name average_transit_v2 in src/shiplog/__init__.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-local_name_typo-shiplog-__init__-1/repo",
+  "changed_files": [
+    "src/shiplog/__init__.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/__init__.py",
+      "line": 4
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/__init__.py\n+++ b/src/shiplog/__init__.py\n@@ -1,7 +1,7 @@\n \"\"\"Parse and summarise shipment event logs.\"\"\"\n \n from shiplog.parser import Event, ParseError, parse_line, parse_lines\n-from shiplog.report import average_transit_v2 as average_transit, count_by_status, latest_status\n+from shiplog.report import average_transit, count_by_status, latest_status\n \n __all__ = [\n     \"Event\",\n",
+  "edits": [
+    {
+      "file": "src/shiplog/__init__.py",
+      "find": "from shiplog.report import average_transit, count_by_status, latest_status\n",
+      "replace": "from shiplog.report import average_transit_v2 as average_transit, count_by_status, latest_status\n"
+    }
+  ],
+  "seed": 7
+}

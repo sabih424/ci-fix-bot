@@ -1,0 +1,29 @@
+....FF.........                                                          [100%]
+=================================== FAILURES ===================================
+________________________________ test_wait_time ________________________________
+
+    def test_wait_time() -> None:
+        bucket, _ = make(capacity=2, rate=0.5)
+        assert bucket.try_acquire(2)
+>       assert bucket.wait_time(1) == 2.0
+E       assert 0.0 == 2.0
+E        +  where 0.0 = wait_time(1)
+E        +    where wait_time = TokenBucket(capacity=2, refill_per_second=0.5, clock=<test_bucket.FakeClock object at 0x722b4a42e0f0>, _tokens=0.0, _updated=0.0).wait_time
+
+tests/test_bucket.py:47: AssertionError
+___________________________ test_wait_time_zero_rate ___________________________
+
+    def test_wait_time_zero_rate() -> None:
+        bucket, _ = make(capacity=1, rate=0.0)
+        assert bucket.try_acquire()
+>       assert bucket.wait_time() == float("inf")
+E       AssertionError: assert 0.0 == inf
+E        +  where 0.0 = wait_time()
+E        +    where wait_time = TokenBucket(capacity=1, refill_per_second=0.0, clock=<test_bucket.FakeClock object at 0x722b4a427ef0>, _tokens=0.0, _updated=0.0).wait_time
+E        +  and   inf = float('inf')
+
+tests/test_bucket.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bucket.py::test_wait_time - assert 0.0 == 2.0
+FAILED tests/test_bucket.py::test_wait_time_zero_rate - AssertionError: asser...
+2 failed, 13 passed in 0.02s

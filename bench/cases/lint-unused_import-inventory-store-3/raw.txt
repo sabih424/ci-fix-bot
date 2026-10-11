@@ -1,0 +1,38 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> src/inventory/store.py:3:1
+  |
+1 |   """The Inventory container."""
+2 |
+3 | / from __future__ import annotations
+4 | |
+5 | | import sys
+6 | | from inventory.models import Item, OutOfStockError
+  | |__________________________________________________^
+7 |
+8 |   LOW_STOCK_THRESHOLD = 5
+  |
+help: Organize imports
+  |
+5 | import sys
+6 +
+7 | from inventory.models import Item, OutOfStockError
+  |
+
+F401 [*] `sys` imported but unused
+ --> src/inventory/store.py:5:8
+  |
+3 | from __future__ import annotations
+4 |
+5 | import sys
+  |        ^^^
+6 | from inventory.models import Item, OutOfStockError
+  |
+help: Remove unused import: `sys`
+  |
+4 |
+  - import sys
+5 | from inventory.models import Item, OutOfStockError
+  |
+
+Found 2 errors.
+[*] 2 fixable with the `--fix` option.

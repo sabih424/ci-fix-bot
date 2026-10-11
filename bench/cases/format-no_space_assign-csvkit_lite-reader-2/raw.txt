@@ -1,0 +1,4 @@
+would reformat /cases/format-no_space_assign-csvkit_lite-reader-2/repo/src/csvkit_lite/reader.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 4 files would be left unchanged.

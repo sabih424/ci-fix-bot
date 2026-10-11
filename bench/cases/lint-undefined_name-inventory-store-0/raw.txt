@@ -1,0 +1,9 @@
+F821 Undefined name `item_`
+  --> src/inventory/store.py:50:16
+   |
+48 |         if item is None:
+49 |             raise KeyError(sku)
+50 |         return item_
+   |                ^^^^^
+
+Found 1 error.

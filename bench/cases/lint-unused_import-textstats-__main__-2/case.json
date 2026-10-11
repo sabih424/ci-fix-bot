@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_import-textstats-__main__-2",
+  "class": "lint",
+  "operator": "unused_import",
+  "repo": "textstats",
+  "description": "unused `import os` in src/textstats/__main__.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_import-textstats-__main__-2/repo",
+  "changed_files": [
+    "src/textstats/__main__.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/__main__.py",
+      "line": 1
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/__main__.py\n+++ b/src/textstats/__main__.py\n@@ -1,4 +1,3 @@\n-import os\n import sys\n \n from textstats.cli import main\n",
+  "edits": [
+    {
+      "file": "src/textstats/__main__.py",
+      "find": "import sys\n",
+      "replace": "import os\nimport sys\n"
+    }
+  ],
+  "seed": 7
+}

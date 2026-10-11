@@ -1,0 +1,30 @@
+{
+  "claude-haiku-5-5": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "base_url": "https://api.anthropic.com",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "price_in": 0.1,
+    "price_out": 0.5
+  },
+  "claude-sonnet-5-5": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "base_url": "https://api.anthropic.com",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "price_in": 2.0,
+    "price_out": 10.0
+  },
+  "gpt-4o-mini": {
+    "provider": "openai-compatible",
+    "model": "gpt-4o-mini",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "OPENAI_API_KEY"
+  },
+  "qwen2.5-coder-7b": {
+    "provider": "openai-compatible",
+    "model": "qwen2.5-coder:7b",
+    "base_url": "http://localhost:11434/v1",
+    "local": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "lint-none_comparison-shiplog-report-0",
+  "class": "lint",
+  "operator": "none_comparison",
+  "repo": "shiplog",
+  "description": "`== None` in src/shiplog/report.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-none_comparison-shiplog-report-0/repo",
+  "changed_files": [
+    "src/shiplog/report.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/report.py",
+      "line": 14
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/report.py\n+++ b/src/shiplog/report.py\n@@ -11,7 +11,7 @@\n     latest: dict[str, Event] = {}\n     for event in events:\n         current = latest.get(event.package)\n-        if current == None or event.day >= current.day:\n+        if current is None or event.day >= current.day:\n             latest[event.package] = event\n     return {pkg: ev.status for pkg, ev in sorted(latest.items())}\n \n",
+  "edits": [
+    {
+      "file": "src/shiplog/report.py",
+      "find": "        if current is None or event.day >= current.day:\n",
+      "replace": "        if current == None or event.day >= current.day:\n"
+    }
+  ],
+  "seed": 7
+}

@@ -1,0 +1,32 @@
+{
+  "id": "format-no_space_assign-inventory-store-0",
+  "class": "format",
+  "operator": "no_space_assign",
+  "repo": "inventory",
+  "description": "missing spaces around `=` in src/inventory/store.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-no_space_assign-inventory-store-0/repo",
+  "changed_files": [
+    "src/inventory/store.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 26
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -23,7 +23,7 @@\n         return self._items.get(sku)\n \n     def remove_stock(self, sku: str, amount: int) -> int:\n-        item=self._require(sku)\n+        item = self._require(sku)\n         if amount > item.quantity:\n             raise OutOfStockError(f\"only {item.quantity} of {sku} left\")\n         item.quantity -= amount\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "    def remove_stock(self, sku: str, amount: int) -> int:\n        item = self._require(sku)\n",
+      "replace": "    def remove_stock(self, sku: str, amount: int) -> int:\n        item=self._require(sku)\n"
+    }
+  ],
+  "seed": 7
+}

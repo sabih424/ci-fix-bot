@@ -1,0 +1,11 @@
+E711 Comparison to `None` should be `cond is not None`
+  --> src/csvkit_lite/summary.py:20:51
+   |
+18 | def numeric_column(rows: Iterable[Row], name: str) -> list[float]:
+19 |     values = [to_float(value) for value in column(rows, name)]
+20 |     return [value for value in values if value != None]
+   |                                                   ^^^^
+help: Replace with `cond is not None`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

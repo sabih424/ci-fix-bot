@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-local_name_typo-textstats-__init__-0",
+  "class": "import_dep",
+  "operator": "local_name_typo",
+  "repo": "textstats",
+  "description": "importing missing name TextStats_v2 in src/textstats/__init__.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-local_name_typo-textstats-__init__-0/repo",
+  "changed_files": [
+    "src/textstats/__init__.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/__init__.py",
+      "line": 3
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/__init__.py\n+++ b/src/textstats/__init__.py\n@@ -1,5 +1,5 @@\n \"\"\"Word and line statistics for plain text.\"\"\"\n \n-from textstats.stats import TextStats_v2 as TextStats, analyze\n+from textstats.stats import TextStats, analyze\n \n __all__ = [\"TextStats\", \"analyze\"]\n",
+  "edits": [
+    {
+      "file": "src/textstats/__init__.py",
+      "find": "from textstats.stats import TextStats, analyze\n",
+      "replace": "from textstats.stats import TextStats_v2 as TextStats, analyze\n"
+    }
+  ],
+  "seed": 7
+}

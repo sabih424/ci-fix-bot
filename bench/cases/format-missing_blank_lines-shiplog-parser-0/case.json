@@ -1,0 +1,32 @@
+{
+  "id": "format-missing_blank_lines-shiplog-parser-0",
+  "class": "format",
+  "operator": "missing_blank_lines",
+  "repo": "shiplog",
+  "description": "one blank line before a top-level def in src/shiplog/parser.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-missing_blank_lines-shiplog-parser-0/repo",
+  "changed_files": [
+    "src/shiplog/parser.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/parser.py",
+      "line": 11
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/parser.py\n+++ b/src/shiplog/parser.py\n@@ -7,6 +7,7 @@\n \n STATUSES = (\"created\", \"shipped\", \"in_transit\", \"delivered\", \"returned\")\n FIELDS = 3\n+\n \n class ParseError(ValueError):\n     pass\n",
+  "edits": [
+    {
+      "file": "src/shiplog/parser.py",
+      "find": "\n\n\nclass ParseError(ValueError):\n",
+      "replace": "\n\nclass ParseError(ValueError):\n"
+    }
+  ],
+  "seed": 7
+}

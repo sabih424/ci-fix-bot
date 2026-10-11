@@ -1,0 +1,9 @@
+src/inventory/store.py:26: error: Argument 1 to "_require" of "Inventory" has incompatible type "str"; expected "int"  [arg-type]
+src/inventory/store.py:35: error: Argument 1 to "_require" of "Inventory" has incompatible type "str"; expected "int"  [arg-type]
+src/inventory/store.py:47: error: No overload variant of "get" of "dict" matches argument type "int"  [call-overload]
+src/inventory/store.py:47: note: Possible overload variants:
+src/inventory/store.py:47: note:     def get(self, str, None = ..., /) -> Item | None
+src/inventory/store.py:47: note:     def get(self, str, Item, /) -> Item
+src/inventory/store.py:47: note:     def [_T] get(self, str, _T, /) -> Item | _T
+src/inventory/store.py:50: error: Returning Any from function declared to return "Item"  [no-any-return]
+Found 4 errors in 1 file (checked 6 source files)

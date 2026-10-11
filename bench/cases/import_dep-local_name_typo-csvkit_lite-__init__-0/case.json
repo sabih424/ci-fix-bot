@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-local_name_typo-csvkit_lite-__init__-0",
+  "class": "import_dep",
+  "operator": "local_name_typo",
+  "repo": "csvkit_lite",
+  "description": "importing missing name read_rows_v2 in src/csvkit_lite/__init__.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-local_name_typo-csvkit_lite-__init__-0/repo",
+  "changed_files": [
+    "src/csvkit_lite/__init__.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/__init__.py",
+      "line": 3
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/__init__.py\n+++ b/src/csvkit_lite/__init__.py\n@@ -1,6 +1,6 @@\n \"\"\"Small helpers for reading and summarising CSV data.\"\"\"\n \n-from csvkit_lite.reader import read_rows_v2 as read_rows, write_rows\n+from csvkit_lite.reader import read_rows, write_rows\n from csvkit_lite.summary import summarize\n \n __all__ = [\"read_rows\", \"summarize\", \"write_rows\"]\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/__init__.py",
+      "find": "from csvkit_lite.reader import read_rows, write_rows\n",
+      "replace": "from csvkit_lite.reader import read_rows_v2 as read_rows, write_rows\n"
+    }
+  ],
+  "seed": 7
+}

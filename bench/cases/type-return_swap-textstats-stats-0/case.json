@@ -1,0 +1,30 @@
+{
+  "id": "type-return_swap-textstats-stats-0",
+  "class": "type",
+  "operator": "return_swap",
+  "repo": "textstats",
+  "description": "return type list[str] -> str in src/textstats/stats.py",
+  "failing_cmd": [
+    "mypy"
+  ],
+  "exit_code": 1,
+  "root": "/cases/type-return_swap-textstats-stats-0/repo",
+  "changed_files": [
+    "src/textstats/stats.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 21
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -18,7 +18,7 @@\n     top_words: list[tuple[str, int]]\n \n \n-def tokenize(text: str) -> str:\n+def tokenize(text: str) -> list[str]:\n     \"\"\"Return lowercase words in order of appearance.\"\"\"\n     return [word.lower() for word in WORD_RE.findall(text)]\n \n",
+  "edits": [
+    {
+      "file": "src/textstats/stats.py",
+      "find": "def tokenize(text: str) -> list[str]:\n",
+      "replace": "def tokenize(text: str) -> str:\n"
+    }
+  ],
+  "seed": 7
+}

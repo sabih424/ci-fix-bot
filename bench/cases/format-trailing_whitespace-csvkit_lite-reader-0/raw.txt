@@ -1,0 +1,4 @@
+would reformat /cases/format-trailing_whitespace-csvkit_lite-reader-0/repo/src/csvkit_lite/reader.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 4 files would be left unchanged.

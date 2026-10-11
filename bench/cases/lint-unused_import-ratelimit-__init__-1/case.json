@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_import-ratelimit-__init__-1",
+  "class": "lint",
+  "operator": "unused_import",
+  "repo": "ratelimit",
+  "description": "unused `import math` in src/ratelimit/__init__.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_import-ratelimit-__init__-1/repo",
+  "changed_files": [
+    "src/ratelimit/__init__.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/__init__.py",
+      "line": 3
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/__init__.py\n+++ b/src/ratelimit/__init__.py\n@@ -1,6 +1,5 @@\n \"\"\"Small in-process rate limiters.\"\"\"\n \n-import math\n from ratelimit.bucket import RateLimitError, TokenBucket\n from ratelimit.window import SlidingWindow\n \n",
+  "edits": [
+    {
+      "file": "src/ratelimit/__init__.py",
+      "find": "from ratelimit.bucket import RateLimitError, TokenBucket\n",
+      "replace": "import math\nfrom ratelimit.bucket import RateLimitError, TokenBucket\n"
+    }
+  ],
+  "seed": 7
+}

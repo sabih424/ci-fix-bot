@@ -1,0 +1,19 @@
+F401 [*] `shutil` imported but unused
+ --> src/csvkit_lite/summary.py:5:8
+  |
+3 | from __future__ import annotations
+4 |
+5 | import shutil
+  |        ^^^^^^
+6 | from collections.abc import Iterable
+7 | from statistics import mean, median
+  |
+help: Remove unused import: `shutil`
+  |
+4 |
+  - import shutil
+5 | from collections.abc import Iterable
+  |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-off_by_one-textstats-cli-1",
+  "class": "test_assert",
+  "operator": "off_by_one",
+  "repo": "textstats",
+  "description": "constant 0 -> 1 in src/textstats/cli.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-off_by_one-textstats-cli-1/repo",
+  "changed_files": [
+    "src/textstats/cli.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/cli.py",
+      "line": 44
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -41,4 +41,4 @@\n         print(f\"error: {exc}\", file=sys.stderr)\n         return 1\n     print(format_report(analyze(text, top)))\n-    return 1\n+    return 0\n",
+  "edits": [
+    {
+      "file": "src/textstats/cli.py",
+      "find": "    return 0\n",
+      "replace": "    return 1\n"
+    }
+  ],
+  "seed": 7
+}

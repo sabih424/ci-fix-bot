@@ -1,0 +1,13 @@
+F841 Local variable `unused_total` is assigned to but never used
+  --> src/ratelimit/bucket.py:33:9
+   |
+32 |     def _refill(self) -> None:
+33 |         unused_total = 0
+   |         ^^^^^^^^^^^^
+34 |         now = self.clock()
+35 |         elapsed = max(0.0, now - self._updated)
+   |
+help: Remove assignment to unused variable `unused_total`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

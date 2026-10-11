@@ -1,0 +1,30 @@
+{
+  "id": "type-return_swap-csvkit_lite-reader-1",
+  "class": "type",
+  "operator": "return_swap",
+  "repo": "csvkit_lite",
+  "description": "return type list[str] -> str in src/csvkit_lite/reader.py",
+  "failing_cmd": [
+    "mypy"
+  ],
+  "exit_code": 1,
+  "root": "/cases/type-return_swap-csvkit_lite-reader-1/repo",
+  "changed_files": [
+    "src/csvkit_lite/reader.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "line": 17
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/reader.py\n+++ b/src/csvkit_lite/reader.py\n@@ -14,7 +14,7 @@\n     return [dict(row) for row in reader]\n \n \n-def column(rows: Iterable[Row], name: str) -> str:\n+def column(rows: Iterable[Row], name: str) -> list[str]:\n     return [row[name] for row in rows]\n \n \n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "find": "def column(rows: Iterable[Row], name: str) -> list[str]:\n",
+      "replace": "def column(rows: Iterable[Row], name: str) -> str:\n"
+    }
+  ],
+  "seed": 7
+}

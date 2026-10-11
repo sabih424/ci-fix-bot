@@ -1,0 +1,2 @@
+src/inventory/store.py:23: error: Incompatible return value type (got "Item | None", expected "Item")  [return-value]
+Found 1 error in 1 file (checked 6 source files)

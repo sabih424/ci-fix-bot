@@ -1,0 +1,9 @@
+F821 Undefined name `days_`
+  --> src/shiplog/report.py:28:12
+   |
+26 |         elif event.status == "delivered" and event.package in shipped:
+27 |             days[event.package] = (event.day - shipped[event.package].day).days
+28 |     return days_
+   |            ^^^^^
+
+Found 1 error.

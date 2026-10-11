@@ -1,0 +1,4 @@
+would reformat /cases/format-single_quotes-shiplog-__init__-0/repo/src/shiplog/__init__.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 4 files would be left unchanged.

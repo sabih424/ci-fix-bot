@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_variable-shiplog-report-3",
+  "class": "lint",
+  "operator": "unused_variable",
+  "repo": "shiplog",
+  "description": "unused local variable in src/shiplog/report.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_variable-shiplog-report-3/repo",
+  "changed_files": [
+    "src/shiplog/report.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/report.py",
+      "line": 39
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/report.py\n+++ b/src/shiplog/report.py\n@@ -36,7 +36,6 @@\n \n \n def count_by_status(events: list[Event]) -> dict[str, int]:\n-    unused_total = 0\n     counts: dict[str, int] = defaultdict(int)\n     for status in latest_status(events).values():\n         counts[status] += 1\n",
+  "edits": [
+    {
+      "file": "src/shiplog/report.py",
+      "find": "    counts: dict[str, int] = defaultdict(int)\n",
+      "replace": "    unused_total = 0\n    counts: dict[str, int] = defaultdict(int)\n"
+    }
+  ],
+  "seed": 7
+}

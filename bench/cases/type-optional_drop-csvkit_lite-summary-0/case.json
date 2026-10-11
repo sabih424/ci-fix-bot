@@ -1,0 +1,30 @@
+{
+  "id": "type-optional_drop-csvkit_lite-summary-0",
+  "class": "type",
+  "operator": "optional_drop",
+  "repo": "csvkit_lite",
+  "description": "Optional return declared non-optional in src/csvkit_lite/summary.py",
+  "failing_cmd": [
+    "mypy"
+  ],
+  "exit_code": 1,
+  "root": "/cases/type-optional_drop-csvkit_lite-summary-0/repo",
+  "changed_files": [
+    "src/csvkit_lite/summary.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "line": 11
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/summary.py\n+++ b/src/csvkit_lite/summary.py\n@@ -8,7 +8,7 @@\n from csvkit_lite.reader import Row, column\n \n \n-def to_float(value: str) -> float:\n+def to_float(value: str) -> float | None:\n     try:\n         return float(value)\n     except ValueError:\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "find": "def to_float(value: str) -> float | None:\n",
+      "replace": "def to_float(value: str) -> float:\n"
+    }
+  ],
+  "seed": 7
+}

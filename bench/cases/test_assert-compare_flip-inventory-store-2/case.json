@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-compare_flip-inventory-store-2",
+  "class": "test_assert",
+  "operator": "compare_flip",
+  "repo": "inventory",
+  "description": "`<` -> `<=` in src/inventory/store.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-compare_flip-inventory-store-2/repo",
+  "changed_files": [
+    "src/inventory/store.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 40
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -37,7 +37,7 @@\n         return item.quantity\n \n     def low_stock(self, threshold: int = LOW_STOCK_THRESHOLD) -> list[Item]:\n-        low = [item for item in self._items.values() if item.quantity <= threshold]\n+        low = [item for item in self._items.values() if item.quantity < threshold]\n         return sorted(low, key=lambda item: item.sku)\n \n     def total_value(self) -> float:\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "        low = [item for item in self._items.values() if item.quantity < threshold]\n",
+      "replace": "        low = [item for item in self._items.values() if item.quantity <= threshold]\n"
+    }
+  ],
+  "seed": 7
+}

@@ -1,0 +1,30 @@
+{
+  "id": "type-drop_return_annotation-textstats-cli-2",
+  "class": "type",
+  "operator": "drop_return_annotation",
+  "repo": "textstats",
+  "description": "missing return annotation in src/textstats/cli.py",
+  "failing_cmd": [
+    "mypy"
+  ],
+  "exit_code": 1,
+  "root": "/cases/type-drop_return_annotation-textstats-cli-2/repo",
+  "changed_files": [
+    "src/textstats/cli.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/cli.py",
+      "line": 30
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -27,7 +27,7 @@\n     return parser\n \n \n-def read_text(path: Path):\n+def read_text(path: Path) -> str:\n     return path.read_text(encoding=\"utf-8\")\n \n \n",
+  "edits": [
+    {
+      "file": "src/textstats/cli.py",
+      "find": "def read_text(path: Path) -> str:\n",
+      "replace": "def read_text(path: Path):\n"
+    }
+  ],
+  "seed": 7
+}

@@ -1,0 +1,2 @@
+src/csvkit_lite/summary.py:15: error: Incompatible return value type (got "None", expected "float")  [return-value]
+Found 1 error in 1 file (checked 5 source files)

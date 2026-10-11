@@ -1,0 +1,3 @@
+src/ratelimit/window.py:39: error: Incompatible return value type (got "int", expected "str")  [return-value]
+tests/test_window.py:32: error: Non-overlapping equality check (left operand type: "str", right operand type: "Literal[2]")  [comparison-overlap]
+Found 2 errors in 2 files (checked 5 source files)

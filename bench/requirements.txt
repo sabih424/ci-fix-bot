@@ -1,0 +1,5 @@
+# Benchmark harness (bench/*.py). The checks themselves run in the Docker
+# image from bench/Dockerfile with fixtures/requirements-tools.txt.
+-r ../fixtures/requirements-tools.txt
+pydantic==2.14.0
+matplotlib==3.11.2

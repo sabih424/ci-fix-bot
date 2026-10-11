@@ -1,0 +1,19 @@
+F401 [*] `shutil` imported but unused
+ --> src/ratelimit/bucket.py:5:8
+  |
+3 | from __future__ import annotations
+4 |
+5 | import shutil
+  |        ^^^^^^
+6 | import time
+7 | from collections.abc import Callable
+  |
+help: Remove unused import: `shutil`
+  |
+4 |
+  - import shutil
+5 | import time
+  |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

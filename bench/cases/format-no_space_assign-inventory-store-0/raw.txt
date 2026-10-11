@@ -1,0 +1,4 @@
+would reformat /cases/format-no_space_assign-inventory-store-0/repo/src/inventory/store.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 5 files would be left unchanged.

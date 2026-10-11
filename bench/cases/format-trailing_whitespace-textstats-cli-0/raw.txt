@@ -1,0 +1,4 @@
+would reformat /cases/format-trailing_whitespace-textstats-cli-0/repo/src/textstats/cli.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 5 files would be left unchanged.

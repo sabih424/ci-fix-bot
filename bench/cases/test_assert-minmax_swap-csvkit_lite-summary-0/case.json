@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-minmax_swap-csvkit_lite-summary-0",
+  "class": "test_assert",
+  "operator": "minmax_swap",
+  "repo": "csvkit_lite",
+  "description": "`min` -> `max` in src/csvkit_lite/summary.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-minmax_swap-csvkit_lite-summary-0/repo",
+  "changed_files": [
+    "src/csvkit_lite/summary.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "line": 29
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/summary.py\n+++ b/src/csvkit_lite/summary.py\n@@ -26,7 +26,7 @@\n         raise ValueError(f\"column {name!r} has no numeric values\")\n     return {\n         \"count\": float(len(values)),\n-        \"min\": max(values),\n+        \"min\": min(values),\n         \"max\": max(values),\n         \"mean\": mean(values),\n         \"median\": median(values),\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "find": "        \"min\": min(values),\n",
+      "replace": "        \"min\": max(values),\n"
+    }
+  ],
+  "seed": 7
+}

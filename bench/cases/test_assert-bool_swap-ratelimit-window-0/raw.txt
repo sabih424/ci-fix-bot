@@ -1,0 +1,28 @@
+.........FF....                                                          [100%]
+=================================== FAILURES ===================================
+___________________________ test_allows_up_to_limit ____________________________
+
+    def test_allows_up_to_limit() -> None:
+        win = SlidingWindow(2, 10.0, FakeClock())
+>       assert [win.allow(), win.allow(), win.allow()] == [True, True, False]
+E       assert [False, False, False] == [True, True, False]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+tests/test_window.py:18: AssertionError
+____________________________ test_old_events_expire ____________________________
+
+    def test_old_events_expire() -> None:
+        clock = FakeClock()
+        win = SlidingWindow(1, 5.0, clock)
+>       assert win.allow()
+E       assert False
+E        +  where False = allow()
+E        +    where allow = <ratelimit.window.SlidingWindow object at 0x7eb0575ca7b0>.allow
+
+tests/test_window.py:24: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_window.py::test_allows_up_to_limit - assert [False, False, ...
+FAILED tests/test_window.py::test_old_events_expire - assert False
+2 failed, 13 passed in 0.02s

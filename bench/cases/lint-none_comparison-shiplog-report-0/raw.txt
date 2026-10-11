@@ -1,0 +1,14 @@
+E711 Comparison to `None` should be `cond is None`
+  --> src/shiplog/report.py:14:23
+   |
+12 |     for event in events:
+13 |         current = latest.get(event.package)
+14 |         if current == None or event.day >= current.day:
+   |                       ^^^^
+15 |             latest[event.package] = event
+16 |     return {pkg: ev.status for pkg, ev in sorted(latest.items())}
+   |
+help: Replace with `cond is None`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

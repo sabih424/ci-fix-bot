@@ -1,0 +1,2 @@
+src/textstats/cli.py:34: error: Function is missing a return type annotation  [no-untyped-def]
+Found 1 error in 1 file (checked 6 source files)

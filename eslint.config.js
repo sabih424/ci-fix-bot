@@ -26,7 +26,7 @@ const coreForbiddenImports = [
 ];
 
 export default tseslint.config(
-  { ignores: ['dist/', 'node_modules/', 'coverage/', 'fixtures/', 'bench/', '.venv/'] },
+  { ignores: ['dist/', 'node_modules/', 'coverage/', 'fixtures/', 'bench/', '.venv/', '.stats/'] },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   {

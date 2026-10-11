@@ -1,0 +1,30 @@
+{
+  "id": "type-drop_return_annotation-inventory-pricing-0",
+  "class": "type",
+  "operator": "drop_return_annotation",
+  "repo": "inventory",
+  "description": "missing return annotation in src/inventory/pricing.py",
+  "failing_cmd": [
+    "mypy"
+  ],
+  "exit_code": 1,
+  "root": "/cases/type-drop_return_annotation-inventory-pricing-0/repo",
+  "changed_files": [
+    "src/inventory/pricing.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/pricing.py",
+      "line": 11
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/pricing.py\n+++ b/src/inventory/pricing.py\n@@ -8,7 +8,7 @@\n BULK_DISCOUNT_PERCENT = 10.0\n \n \n-def apply_discount(price: float, percent: float):\n+def apply_discount(price: float, percent: float) -> float:\n     if not 0 <= percent <= 100:\n         raise ValueError(f\"invalid discount {percent}\")\n     return round(price * (1 - percent / 100), 2)\n",
+  "edits": [
+    {
+      "file": "src/inventory/pricing.py",
+      "find": "def apply_discount(price: float, percent: float) -> float:\n",
+      "replace": "def apply_discount(price: float, percent: float):\n"
+    }
+  ],
+  "seed": 7
+}

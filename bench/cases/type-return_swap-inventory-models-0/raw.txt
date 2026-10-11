@@ -1,0 +1,3 @@
+src/inventory/models.py:21: error: Incompatible return value type (got "float", expected "str")  [return-value]
+src/inventory/store.py:44: error: Generator has incompatible item type "str"; expected "bool"  [misc]
+Found 2 errors in 2 files (checked 6 source files)

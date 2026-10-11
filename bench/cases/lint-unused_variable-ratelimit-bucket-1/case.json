@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_variable-ratelimit-bucket-1",
+  "class": "lint",
+  "operator": "unused_variable",
+  "repo": "ratelimit",
+  "description": "unused local variable in src/ratelimit/bucket.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_variable-ratelimit-bucket-1/repo",
+  "changed_files": [
+    "src/ratelimit/bucket.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "line": 33
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/bucket.py\n+++ b/src/ratelimit/bucket.py\n@@ -30,7 +30,6 @@\n         self._updated = self.clock()\n \n     def _refill(self) -> None:\n-        unused_total = 0\n         now = self.clock()\n         elapsed = max(0.0, now - self._updated)\n         refilled = self._tokens + elapsed * self.refill_per_second\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "find": "        now = self.clock()\n",
+      "replace": "        unused_total = 0\n        now = self.clock()\n"
+    }
+  ],
+  "seed": 7
+}

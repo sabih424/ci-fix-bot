@@ -1,0 +1,4 @@
+would reformat /cases/format-trailing_whitespace-ratelimit-bucket-4/repo/src/ratelimit/bucket.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 4 files would be left unchanged.

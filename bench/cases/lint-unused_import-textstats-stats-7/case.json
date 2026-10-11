@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_import-textstats-stats-7",
+  "class": "lint",
+  "operator": "unused_import",
+  "repo": "textstats",
+  "description": "unused `import shutil` in src/textstats/stats.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_import-textstats-stats-7/repo",
+  "changed_files": [
+    "src/textstats/stats.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 5
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -2,7 +2,6 @@\n \n from __future__ import annotations\n \n-import shutil\n import re\n from collections import Counter\n from dataclasses import dataclass\n",
+  "edits": [
+    {
+      "file": "src/textstats/stats.py",
+      "find": "import re\n",
+      "replace": "import shutil\nimport re\n"
+    }
+  ],
+  "seed": 7
+}

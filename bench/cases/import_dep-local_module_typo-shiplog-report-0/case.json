@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-local_module_typo-shiplog-report-0",
+  "class": "import_dep",
+  "operator": "local_module_typo",
+  "repo": "shiplog",
+  "description": "misspelled module shiplog.parser in src/shiplog/report.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-local_module_typo-shiplog-report-0/repo",
+  "changed_files": [
+    "src/shiplog/report.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/report.py",
+      "line": 7
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/report.py\n+++ b/src/shiplog/report.py\n@@ -4,7 +4,7 @@\n \n from collections import defaultdict\n \n-from shiplog.parse import Event\n+from shiplog.parser import Event\n \n \n def latest_status(events: list[Event]) -> dict[str, str]:\n",
+  "edits": [
+    {
+      "file": "src/shiplog/report.py",
+      "find": "from shiplog.parser import Event\n",
+      "replace": "from shiplog.parse import Event\n"
+    }
+  ],
+  "seed": 7
+}

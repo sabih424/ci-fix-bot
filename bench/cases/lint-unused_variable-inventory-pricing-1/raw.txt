@@ -1,0 +1,13 @@
+F841 Local variable `unused_total` is assigned to but never used
+  --> src/inventory/pricing.py:18:5
+   |
+17 | def bulk_price(item: Item, quantity: int) -> float:
+18 |     unused_total = 0
+   |     ^^^^^^^^^^^^
+19 |     percent = BULK_DISCOUNT_PERCENT if quantity >= BULK_QUANTITY else 0.0
+20 |     return apply_discount(item.unit_price * quantity, percent)
+   |
+help: Remove assignment to unused variable `unused_total`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

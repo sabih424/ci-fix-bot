@@ -1,0 +1,4 @@
+src/textstats/stats.py:23: error: Incompatible return value type (got "list[Any]", expected "str")  [return-value]
+src/textstats/stats.py:52: error: Argument 1 to "top_words" has incompatible type "str"; expected "list[str]"  [arg-type]
+tests/test_stats.py:11: error: Non-overlapping equality check (left operand type: "str", right operand type: "list[str]")  [comparison-overlap]
+Found 3 errors in 2 files (checked 6 source files)

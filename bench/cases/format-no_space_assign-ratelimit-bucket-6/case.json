@@ -1,0 +1,32 @@
+{
+  "id": "format-no_space_assign-ratelimit-bucket-6",
+  "class": "format",
+  "operator": "no_space_assign",
+  "repo": "ratelimit",
+  "description": "missing spaces around `=` in src/ratelimit/bucket.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-no_space_assign-ratelimit-bucket-6/repo",
+  "changed_files": [
+    "src/ratelimit/bucket.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "line": 37
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/bucket.py\n+++ b/src/ratelimit/bucket.py\n@@ -34,7 +34,7 @@\n         elapsed = max(0.0, now - self._updated)\n         refilled = self._tokens + elapsed * self.refill_per_second\n         self._tokens = min(float(self.capacity), refilled)\n-        self._updated=now\n+        self._updated = now\n \n     @property\n     def available(self) -> int:\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "find": "        self._updated = now\n",
+      "replace": "        self._updated=now\n"
+    }
+  ],
+  "seed": 7
+}

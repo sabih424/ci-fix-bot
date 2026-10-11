@@ -1,0 +1,32 @@
+{
+  "id": "lint-undefined_name-inventory-store-0",
+  "class": "lint",
+  "operator": "undefined_name",
+  "repo": "inventory",
+  "description": "misspelled `item` in src/inventory/store.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-undefined_name-inventory-store-0/repo",
+  "changed_files": [
+    "src/inventory/store.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 50
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -47,4 +47,4 @@\n         item = self._items.get(sku)\n         if item is None:\n             raise KeyError(sku)\n-        return item_\n+        return item\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "        return item\n",
+      "replace": "        return item_\n"
+    }
+  ],
+  "seed": 7
+}

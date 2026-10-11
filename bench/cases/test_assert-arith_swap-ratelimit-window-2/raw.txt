@@ -1,0 +1,19 @@
+............F..                                                          [100%]
+=================================== FAILURES ===================================
+________________________________ test_reset_in _________________________________
+
+    def test_reset_in() -> None:
+        clock = FakeClock()
+        win = SlidingWindow(1, 10.0, clock)
+        assert win.reset_in() == 0.0
+        win.allow()
+        clock.now = 4.0
+>       assert win.reset_in() == 6.0
+E       assert 14.0 == 6.0
+E        +  where 14.0 = reset_in()
+E        +    where reset_in = <ratelimit.window.SlidingWindow object at 0x7b61b6a3a930>.reset_in
+
+tests/test_window.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_window.py::test_reset_in - assert 14.0 == 6.0
+1 failed, 14 passed in 0.02s

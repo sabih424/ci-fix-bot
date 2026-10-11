@@ -1,0 +1,32 @@
+{
+  "id": "format-no_space_assign-shiplog-parser-2",
+  "class": "format",
+  "operator": "no_space_assign",
+  "repo": "shiplog",
+  "description": "missing spaces around `=` in src/shiplog/parser.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-no_space_assign-shiplog-parser-2/repo",
+  "changed_files": [
+    "src/shiplog/parser.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/parser.py",
+      "line": 40
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/parser.py\n+++ b/src/shiplog/parser.py\n@@ -37,7 +37,7 @@\n def parse_lines(lines: list[str]) -> list[Event]:\n     events: list[Event] = []\n     for line in lines:\n-        stripped=line.strip()\n+        stripped = line.strip()\n         if not stripped or stripped.startswith(\"#\"):\n             continue\n         events.append(parse_line(stripped))\n",
+  "edits": [
+    {
+      "file": "src/shiplog/parser.py",
+      "find": "        stripped = line.strip()\n",
+      "replace": "        stripped=line.strip()\n"
+    }
+  ],
+  "seed": 7
+}

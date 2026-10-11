@@ -1,0 +1,32 @@
+{
+  "id": "format-missing_blank_lines-textstats-cli-1",
+  "class": "format",
+  "operator": "missing_blank_lines",
+  "repo": "textstats",
+  "description": "one blank line before a top-level def in src/textstats/cli.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-missing_blank_lines-textstats-cli-1/repo",
+  "changed_files": [
+    "src/textstats/cli.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/cli.py",
+      "line": 22
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -18,6 +18,7 @@\n     for word, count in stats.top_words:\n         lines.append(f\"  {word}: {count}\")\n     return \"\\n\".join(lines)\n+\n \n def build_parser() -> argparse.ArgumentParser:\n     parser = argparse.ArgumentParser(prog=\"textstats\")\n",
+  "edits": [
+    {
+      "file": "src/textstats/cli.py",
+      "find": "\n\n\ndef build_parser() -> argparse.ArgumentParser:\n",
+      "replace": "\n\ndef build_parser() -> argparse.ArgumentParser:\n"
+    }
+  ],
+  "seed": 7
+}

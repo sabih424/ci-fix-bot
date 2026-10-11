@@ -1,0 +1,43 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/textstats/stats.py:3:1
+   |
+ 1 |   """Core text statistics."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import shutil
+ 6 | | import re
+ 7 | | from collections import Counter
+ 8 | | from dataclasses import dataclass
+   | |_________________________________^
+ 9 |
+10 |   WORD_RE = re.compile(r"[A-Za-z']+")
+   |
+help: Organize imports
+  |
+4 |
+5 + import re
+6 | import shutil
+  - import re
+7 | from collections import Counter
+  |
+
+F401 [*] `shutil` imported but unused
+ --> src/textstats/stats.py:5:8
+  |
+3 | from __future__ import annotations
+4 |
+5 | import shutil
+  |        ^^^^^^
+6 | import re
+7 | from collections import Counter
+  |
+help: Remove unused import: `shutil`
+  |
+4 |
+  - import shutil
+5 | import re
+  |
+
+Found 2 errors.
+[*] 2 fixable with the `--fix` option.

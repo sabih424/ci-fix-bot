@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-minmax_swap-csvkit_lite-summary-1",
+  "class": "test_assert",
+  "operator": "minmax_swap",
+  "repo": "csvkit_lite",
+  "description": "`max` -> `min` in src/csvkit_lite/summary.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-minmax_swap-csvkit_lite-summary-1/repo",
+  "changed_files": [
+    "src/csvkit_lite/summary.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "line": 30
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/summary.py\n+++ b/src/csvkit_lite/summary.py\n@@ -27,7 +27,7 @@\n     return {\n         \"count\": float(len(values)),\n         \"min\": min(values),\n-        \"max\": min(values),\n+        \"max\": max(values),\n         \"mean\": mean(values),\n         \"median\": median(values),\n     }\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "find": "        \"max\": max(values),\n",
+      "replace": "        \"max\": min(values),\n"
+    }
+  ],
+  "seed": 7
+}

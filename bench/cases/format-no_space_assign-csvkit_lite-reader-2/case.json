@@ -1,0 +1,32 @@
+{
+  "id": "format-no_space_assign-csvkit_lite-reader-2",
+  "class": "format",
+  "operator": "no_space_assign",
+  "repo": "csvkit_lite",
+  "description": "missing spaces around `=` in src/csvkit_lite/reader.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-no_space_assign-csvkit_lite-reader-2/repo",
+  "changed_files": [
+    "src/csvkit_lite/reader.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "line": 31
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/reader.py\n+++ b/src/csvkit_lite/reader.py\n@@ -28,7 +28,7 @@\n     if not rows:\n         return \"\"\n     out = io.StringIO()\n-    writer=csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator=\"\\n\")\n+    writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator=\"\\n\")\n     writer.writeheader()\n     writer.writerows(rows)\n     return out.getvalue()\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "find": "    writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator=\"\\n\")\n",
+      "replace": "    writer=csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator=\"\\n\")\n"
+    }
+  ],
+  "seed": 7
+}

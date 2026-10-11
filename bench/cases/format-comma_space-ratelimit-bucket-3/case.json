@@ -1,0 +1,32 @@
+{
+  "id": "format-comma_space-ratelimit-bucket-3",
+  "class": "format",
+  "operator": "comma_space",
+  "repo": "ratelimit",
+  "description": "missing space after comma in src/ratelimit/bucket.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-comma_space-ratelimit-bucket-3/repo",
+  "changed_files": [
+    "src/ratelimit/bucket.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "line": 53
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/bucket.py\n+++ b/src/ratelimit/bucket.py\n@@ -50,7 +50,7 @@\n             return True\n         return False\n \n-    def wait_time(self,tokens: int = 1) -> float:\n+    def wait_time(self, tokens: int = 1) -> float:\n         \"\"\"Seconds until `tokens` are available (0.0 if they already are).\"\"\"\n         self._refill()\n         missing = tokens - self._tokens\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "find": "    def wait_time(self, tokens: int = 1) -> float:\n",
+      "replace": "    def wait_time(self,tokens: int = 1) -> float:\n"
+    }
+  ],
+  "seed": 7
+}

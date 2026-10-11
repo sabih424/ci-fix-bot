@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-arith_swap-ratelimit-window-1",
+  "class": "test_assert",
+  "operator": "arith_swap",
+  "repo": "ratelimit",
+  "description": "`-` -> `+` in src/ratelimit/window.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-arith_swap-ratelimit-window-1/repo",
+  "changed_files": [
+    "src/ratelimit/window.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/window.py",
+      "line": 39
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/window.py\n+++ b/src/ratelimit/window.py\n@@ -36,7 +36,7 @@\n \n     def remaining(self) -> int:\n         self._evict(self._clock())\n-        return self.limit + len(self._events)\n+        return self.limit - len(self._events)\n \n     def reset_in(self) -> float:\n         \"\"\"Seconds until the oldest event leaves the window.\"\"\"\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/window.py",
+      "find": "        return self.limit - len(self._events)\n",
+      "replace": "        return self.limit + len(self._events)\n"
+    }
+  ],
+  "seed": 7
+}

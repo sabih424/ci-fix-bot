@@ -1,0 +1,4 @@
+would reformat /cases/format-no_space_assign-textstats-stats-1/repo/src/textstats/stats.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 5 files would be left unchanged.

@@ -1,0 +1,30 @@
+{
+  "id": "type-param_swap-shiplog-parser-0",
+  "class": "type",
+  "operator": "param_swap",
+  "repo": "shiplog",
+  "description": "param line: str -> int in src/shiplog/parser.py",
+  "failing_cmd": [
+    "mypy"
+  ],
+  "exit_code": 1,
+  "root": "/cases/type-param_swap-shiplog-parser-0/repo",
+  "changed_files": [
+    "src/shiplog/parser.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/parser.py",
+      "line": 23
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/parser.py\n+++ b/src/shiplog/parser.py\n@@ -20,7 +20,7 @@\n     status: str\n \n \n-def parse_line(line: int) -> Event:\n+def parse_line(line: str) -> Event:\n     parts = line.split()\n     if len(parts) != FIELDS:\n         raise ParseError(f\"expected {FIELDS} fields, got {len(parts)}: {line!r}\")\n",
+  "edits": [
+    {
+      "file": "src/shiplog/parser.py",
+      "find": "def parse_line(line: str) -> Event:\n",
+      "replace": "def parse_line(line: int) -> Event:\n"
+    }
+  ],
+  "seed": 7
+}

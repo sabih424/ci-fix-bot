@@ -1,0 +1,30 @@
+{
+  "id": "type-param_swap-inventory-store-6",
+  "class": "type",
+  "operator": "param_swap",
+  "repo": "inventory",
+  "description": "param sku: str -> int in src/inventory/store.py",
+  "failing_cmd": [
+    "mypy"
+  ],
+  "exit_code": 1,
+  "root": "/cases/type-param_swap-inventory-store-6/repo",
+  "changed_files": [
+    "src/inventory/store.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 46
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -43,7 +43,7 @@\n     def total_value(self) -> float:\n         return round(sum(item.total_value for item in self._items.values()), 2)\n \n-    def _require(self, sku: int) -> Item:\n+    def _require(self, sku: str) -> Item:\n         item = self._items.get(sku)\n         if item is None:\n             raise KeyError(sku)\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "    def _require(self, sku: str) -> Item:\n",
+      "replace": "    def _require(self, sku: int) -> Item:\n"
+    }
+  ],
+  "seed": 7
+}

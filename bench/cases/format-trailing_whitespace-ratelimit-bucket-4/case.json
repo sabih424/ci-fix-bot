@@ -1,0 +1,32 @@
+{
+  "id": "format-trailing_whitespace-ratelimit-bucket-4",
+  "class": "format",
+  "operator": "trailing_whitespace",
+  "repo": "ratelimit",
+  "description": "trailing whitespace in src/ratelimit/bucket.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-trailing_whitespace-ratelimit-bucket-4/repo",
+  "changed_files": [
+    "src/ratelimit/bucket.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "line": 48
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/bucket.py\n+++ b/src/ratelimit/bucket.py\n@@ -45,7 +45,7 @@\n         if tokens > self.capacity:\n             raise RateLimitError(f\"asked for {tokens}, capacity is {self.capacity}\")\n         self._refill()\n-        if self._tokens >= tokens:   \n+        if self._tokens >= tokens:\n             self._tokens -= tokens\n             return True\n         return False\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "find": "        if self._tokens >= tokens:\n",
+      "replace": "        if self._tokens >= tokens:   \n"
+    }
+  ],
+  "seed": 7
+}

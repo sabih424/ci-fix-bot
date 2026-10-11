@@ -1,0 +1,13 @@
+F841 Local variable `unused_total` is assigned to but never used
+  --> src/csvkit_lite/summary.py:37:5
+   |
+36 | def percent_above(rows: list[Row], name: str, threshold: float) -> float:
+37 |     unused_total = 0
+   |     ^^^^^^^^^^^^
+38 |     values = numeric_column(rows, name)
+39 |     if not values:
+   |
+help: Remove assignment to unused variable `unused_total`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

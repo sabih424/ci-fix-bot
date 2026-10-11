@@ -5,3 +5,8 @@ coverage/
 SPEC.md
 CLAUDE.md
 .venv/
+.stats/
+bench/cases/
+bench/results/
+bench/.work/
+bench/REPORT.md

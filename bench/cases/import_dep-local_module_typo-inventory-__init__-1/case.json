@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-local_module_typo-inventory-__init__-1",
+  "class": "import_dep",
+  "operator": "local_module_typo",
+  "repo": "inventory",
+  "description": "misspelled module inventory.store in src/inventory/__init__.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-local_module_typo-inventory-__init__-1/repo",
+  "changed_files": [
+    "src/inventory/__init__.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/__init__.py",
+      "line": 4
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/__init__.py\n+++ b/src/inventory/__init__.py\n@@ -1,6 +1,6 @@\n \"\"\"A small class-based inventory library.\"\"\"\n \n from inventory.models import Item, OutOfStockError\n-from inventory.stor import Inventory\n+from inventory.store import Inventory\n \n __all__ = [\"Inventory\", \"Item\", \"OutOfStockError\"]\n",
+  "edits": [
+    {
+      "file": "src/inventory/__init__.py",
+      "find": "from inventory.store import Inventory\n",
+      "replace": "from inventory.stor import Inventory\n"
+    }
+  ],
+  "seed": 7
+}

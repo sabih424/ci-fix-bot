@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-stdlib_typo-inventory-models-0",
+  "class": "import_dep",
+  "operator": "stdlib_typo",
+  "repo": "inventory",
+  "description": "misspelled stdlib module dataclasses in src/inventory/models.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-stdlib_typo-inventory-models-0/repo",
+  "changed_files": [
+    "src/inventory/models.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/models.py",
+      "line": 5
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/models.py\n+++ b/src/inventory/models.py\n@@ -2,7 +2,7 @@\n \n from __future__ import annotations\n \n-from dataclass import dataclass\n+from dataclasses import dataclass\n \n \n class OutOfStockError(Exception):\n",
+  "edits": [
+    {
+      "file": "src/inventory/models.py",
+      "find": "from dataclasses import dataclass\n",
+      "replace": "from dataclass import dataclass\n"
+    }
+  ],
+  "seed": 7
+}

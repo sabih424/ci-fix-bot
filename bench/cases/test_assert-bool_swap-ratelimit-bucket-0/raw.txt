@@ -1,0 +1,49 @@
+.FF.FF.........                                                          [100%]
+=================================== FAILURES ===================================
+___________________________ test_acquire_until_empty ___________________________
+
+    def test_acquire_until_empty() -> None:
+        bucket, _ = make()
+>       assert [bucket.try_acquire() for _ in range(4)] == [True, True, True, False]
+E       assert [False, False, False, False] == [True, True, True, False]
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+tests/test_bucket.py:28: AssertionError
+____________________________ test_refills_over_time ____________________________
+
+    def test_refills_over_time() -> None:
+        bucket, clock = make()
+>       assert bucket.try_acquire(3)
+E       assert False
+E        +  where False = try_acquire(3)
+E        +    where try_acquire = TokenBucket(capacity=3, refill_per_second=1.0, clock=<test_bucket.FakeClock object at 0x776f85af7d40>, _tokens=0.0, _updated=0.0).try_acquire
+
+tests/test_bucket.py:33: AssertionError
+________________________________ test_wait_time ________________________________
+
+    def test_wait_time() -> None:
+        bucket, _ = make(capacity=2, rate=0.5)
+>       assert bucket.try_acquire(2)
+E       assert False
+E        +  where False = try_acquire(2)
+E        +    where try_acquire = TokenBucket(capacity=2, refill_per_second=0.5, clock=<test_bucket.FakeClock object at 0x776f85afe9f0>, _tokens=0.0, _updated=0.0).try_acquire
+
+tests/test_bucket.py:46: AssertionError
+___________________________ test_wait_time_zero_rate ___________________________
+
+    def test_wait_time_zero_rate() -> None:
+        bucket, _ = make(capacity=1, rate=0.0)
+>       assert bucket.try_acquire()
+E       assert False
+E        +  where False = try_acquire()
+E        +    where try_acquire = TokenBucket(capacity=1, refill_per_second=0.0, clock=<test_bucket.FakeClock object at 0x776f85af4bf0>, _tokens=0.0, _updated=0.0).try_acquire
+
+tests/test_bucket.py:53: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bucket.py::test_acquire_until_empty - assert [False, False,...
+FAILED tests/test_bucket.py::test_refills_over_time - assert False
+FAILED tests/test_bucket.py::test_wait_time - assert False
+FAILED tests/test_bucket.py::test_wait_time_zero_rate - assert False
+4 failed, 11 passed in 0.02s

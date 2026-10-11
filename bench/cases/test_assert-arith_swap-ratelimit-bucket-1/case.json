@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-arith_swap-ratelimit-bucket-1",
+  "class": "test_assert",
+  "operator": "arith_swap",
+  "repo": "ratelimit",
+  "description": "`+` -> `-` in src/ratelimit/bucket.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-arith_swap-ratelimit-bucket-1/repo",
+  "changed_files": [
+    "src/ratelimit/bucket.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "line": 35
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/bucket.py\n+++ b/src/ratelimit/bucket.py\n@@ -32,7 +32,7 @@\n     def _refill(self) -> None:\n         now = self.clock()\n         elapsed = max(0.0, now - self._updated)\n-        refilled = self._tokens - elapsed * self.refill_per_second\n+        refilled = self._tokens + elapsed * self.refill_per_second\n         self._tokens = min(float(self.capacity), refilled)\n         self._updated = now\n \n",
+  "edits": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "find": "        refilled = self._tokens + elapsed * self.refill_per_second\n",
+      "replace": "        refilled = self._tokens - elapsed * self.refill_per_second\n"
+    }
+  ],
+  "seed": 7
+}

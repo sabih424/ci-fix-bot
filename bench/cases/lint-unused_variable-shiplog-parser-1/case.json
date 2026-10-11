@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_variable-shiplog-parser-1",
+  "class": "lint",
+  "operator": "unused_variable",
+  "repo": "shiplog",
+  "description": "unused local variable in src/shiplog/parser.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_variable-shiplog-parser-1/repo",
+  "changed_files": [
+    "src/shiplog/parser.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/parser.py",
+      "line": 38
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/parser.py\n+++ b/src/shiplog/parser.py\n@@ -35,7 +35,6 @@\n \n \n def parse_lines(lines: list[str]) -> list[Event]:\n-    unused_total = 0\n     events: list[Event] = []\n     for line in lines:\n         stripped = line.strip()\n",
+  "edits": [
+    {
+      "file": "src/shiplog/parser.py",
+      "find": "    events: list[Event] = []\n",
+      "replace": "    unused_total = 0\n    events: list[Event] = []\n"
+    }
+  ],
+  "seed": 7
+}

@@ -1,0 +1,4 @@
+would reformat /cases/format-single_quotes-textstats-cli-2/repo/src/textstats/cli.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 5 files would be left unchanged.

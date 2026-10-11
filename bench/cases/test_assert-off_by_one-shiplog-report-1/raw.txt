@@ -1,0 +1,17 @@
+........F                                                                [100%]
+=================================== FAILURES ===================================
+_____________________________ test_count_by_status _____________________________
+
+    def test_count_by_status() -> None:
+>       assert count_by_status(parse_lines(LOG)) == {"delivered": 2, "in_transit": 1}
+E       AssertionError: assert {'delivered':...n_transit': 2} == {'delivered':...n_transit': 1}
+E         
+E         Differing items:
+E         {'in_transit': 2} != {'in_transit': 1}
+E         {'delivered': 4} != {'delivered': 2}
+E         Use -v to get more diff
+
+tests/test_report.py:34: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_report.py::test_count_by_status - AssertionError: assert {'...
+1 failed, 8 passed in 0.02s

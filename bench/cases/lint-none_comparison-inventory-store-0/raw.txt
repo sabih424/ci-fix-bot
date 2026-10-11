@@ -1,0 +1,14 @@
+E711 Comparison to `None` should be `cond is None`
+  --> src/inventory/store.py:48:20
+   |
+46 |     def _require(self, sku: str) -> Item:
+47 |         item = self._items.get(sku)
+48 |         if item == None:
+   |                    ^^^^
+49 |             raise KeyError(sku)
+50 |         return item
+   |
+help: Replace with `cond is None`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

@@ -1,0 +1,32 @@
+{
+  "id": "format-comma_space-csvkit_lite-summary-4",
+  "class": "format",
+  "operator": "comma_space",
+  "repo": "csvkit_lite",
+  "description": "missing space after comma in src/csvkit_lite/summary.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-comma_space-csvkit_lite-summary-4/repo",
+  "changed_files": [
+    "src/csvkit_lite/summary.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "line": 36
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/summary.py\n+++ b/src/csvkit_lite/summary.py\n@@ -33,7 +33,7 @@\n     }\n \n \n-def percent_above(rows: list[Row],name: str, threshold: float) -> float:\n+def percent_above(rows: list[Row], name: str, threshold: float) -> float:\n     values = numeric_column(rows, name)\n     if not values:\n         return 0.0\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "find": "def percent_above(rows: list[Row], name: str, threshold: float) -> float:\n",
+      "replace": "def percent_above(rows: list[Row],name: str, threshold: float) -> float:\n"
+    }
+  ],
+  "seed": 7
+}

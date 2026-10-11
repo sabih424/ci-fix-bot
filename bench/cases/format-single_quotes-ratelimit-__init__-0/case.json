@@ -1,0 +1,32 @@
+{
+  "id": "format-single_quotes-ratelimit-__init__-0",
+  "class": "format",
+  "operator": "single_quotes",
+  "repo": "ratelimit",
+  "description": "single-quoted string in src/ratelimit/__init__.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-single_quotes-ratelimit-__init__-0/repo",
+  "changed_files": [
+    "src/ratelimit/__init__.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/__init__.py",
+      "line": 6
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/__init__.py\n+++ b/src/ratelimit/__init__.py\n@@ -3,4 +3,4 @@\n from ratelimit.bucket import RateLimitError, TokenBucket\n from ratelimit.window import SlidingWindow\n \n-__all__ = ['RateLimitError', \"SlidingWindow\", \"TokenBucket\"]\n+__all__ = [\"RateLimitError\", \"SlidingWindow\", \"TokenBucket\"]\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/__init__.py",
+      "find": "__all__ = [\"RateLimitError\", \"SlidingWindow\", \"TokenBucket\"]\n",
+      "replace": "__all__ = ['RateLimitError', \"SlidingWindow\", \"TokenBucket\"]\n"
+    }
+  ],
+  "seed": 7
+}

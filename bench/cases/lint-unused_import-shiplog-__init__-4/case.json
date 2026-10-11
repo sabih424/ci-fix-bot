@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_import-shiplog-__init__-4",
+  "class": "lint",
+  "operator": "unused_import",
+  "repo": "shiplog",
+  "description": "unused `import itertools` in src/shiplog/__init__.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_import-shiplog-__init__-4/repo",
+  "changed_files": [
+    "src/shiplog/__init__.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/__init__.py",
+      "line": 3
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/__init__.py\n+++ b/src/shiplog/__init__.py\n@@ -1,6 +1,5 @@\n \"\"\"Parse and summarise shipment event logs.\"\"\"\n \n-import itertools\n from shiplog.parser import Event, ParseError, parse_line, parse_lines\n from shiplog.report import average_transit, count_by_status, latest_status\n \n",
+  "edits": [
+    {
+      "file": "src/shiplog/__init__.py",
+      "find": "from shiplog.parser import Event, ParseError, parse_line, parse_lines\n",
+      "replace": "import itertools\nfrom shiplog.parser import Event, ParseError, parse_line, parse_lines\n"
+    }
+  ],
+  "seed": 7
+}

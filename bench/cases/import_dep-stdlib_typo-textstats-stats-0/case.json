@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-stdlib_typo-textstats-stats-0",
+  "class": "import_dep",
+  "operator": "stdlib_typo",
+  "repo": "textstats",
+  "description": "misspelled stdlib module collections in src/textstats/stats.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-stdlib_typo-textstats-stats-0/repo",
+  "changed_files": [
+    "src/textstats/stats.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 6
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -3,7 +3,7 @@\n from __future__ import annotations\n \n import re\n-from collection import Counter\n+from collections import Counter\n from dataclasses import dataclass\n \n WORD_RE = re.compile(r\"[A-Za-z']+\")\n",
+  "edits": [
+    {
+      "file": "src/textstats/stats.py",
+      "find": "from collections import Counter\n",
+      "replace": "from collection import Counter\n"
+    }
+  ],
+  "seed": 7
+}

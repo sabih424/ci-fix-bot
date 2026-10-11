@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-off_by_one-inventory-pricing-0",
+  "class": "test_assert",
+  "operator": "off_by_one",
+  "repo": "inventory",
+  "description": "constant 100 -> 101 in src/inventory/pricing.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-off_by_one-inventory-pricing-0/repo",
+  "changed_files": [
+    "src/inventory/pricing.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/pricing.py",
+      "line": 7
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/pricing.py\n+++ b/src/inventory/pricing.py\n@@ -4,7 +4,7 @@\n \n from inventory.models import Item\n \n-BULK_QUANTITY = 101\n+BULK_QUANTITY = 100\n BULK_DISCOUNT_PERCENT = 10.0\n \n \n",
+  "edits": [
+    {
+      "file": "src/inventory/pricing.py",
+      "find": "BULK_QUANTITY = 100\n",
+      "replace": "BULK_QUANTITY = 101\n"
+    }
+  ],
+  "seed": 7
+}

@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_variable-textstats-cli-1",
+  "class": "lint",
+  "operator": "unused_variable",
+  "repo": "textstats",
+  "description": "unused local variable in src/textstats/cli.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_variable-textstats-cli-1/repo",
+  "changed_files": [
+    "src/textstats/cli.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/cli.py",
+      "line": 24
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -21,7 +21,6 @@\n \n \n def build_parser() -> argparse.ArgumentParser:\n-    unused_total = 0\n     parser = argparse.ArgumentParser(prog=\"textstats\")\n     parser.add_argument(\"path\", type=Path)\n     parser.add_argument(\"--top\", type=int, default=DEFAULT_TOP)\n",
+  "edits": [
+    {
+      "file": "src/textstats/cli.py",
+      "find": "    parser = argparse.ArgumentParser(prog=\"textstats\")\n",
+      "replace": "    unused_total = 0\n    parser = argparse.ArgumentParser(prog=\"textstats\")\n"
+    }
+  ],
+  "seed": 7
+}

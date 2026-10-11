@@ -1,0 +1,32 @@
+{
+  "id": "format-single_quotes-csvkit_lite-summary-3",
+  "class": "format",
+  "operator": "single_quotes",
+  "repo": "csvkit_lite",
+  "description": "single-quoted string in src/csvkit_lite/summary.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-single_quotes-csvkit_lite-summary-3/repo",
+  "changed_files": [
+    "src/csvkit_lite/summary.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "line": 31
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/summary.py\n+++ b/src/csvkit_lite/summary.py\n@@ -28,7 +28,7 @@\n         \"count\": float(len(values)),\n         \"min\": min(values),\n         \"max\": max(values),\n-        'mean': mean(values),\n+        \"mean\": mean(values),\n         \"median\": median(values),\n     }\n \n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "find": "        \"mean\": mean(values),\n",
+      "replace": "        'mean': mean(values),\n"
+    }
+  ],
+  "seed": 7
+}

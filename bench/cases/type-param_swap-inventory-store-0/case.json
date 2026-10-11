@@ -1,0 +1,30 @@
+{
+  "id": "type-param_swap-inventory-store-0",
+  "class": "type",
+  "operator": "param_swap",
+  "repo": "inventory",
+  "description": "param sku: str -> int in src/inventory/store.py",
+  "failing_cmd": [
+    "mypy"
+  ],
+  "exit_code": 1,
+  "root": "/cases/type-param_swap-inventory-store-0/repo",
+  "changed_files": [
+    "src/inventory/store.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 22
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -19,7 +19,7 @@\n             raise ValueError(f\"duplicate sku {item.sku}\")\n         self._items[item.sku] = item\n \n-    def get(self, sku: int) -> Item | None:\n+    def get(self, sku: str) -> Item | None:\n         return self._items.get(sku)\n \n     def remove_stock(self, sku: str, amount: int) -> int:\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "    def get(self, sku: str) -> Item | None:\n",
+      "replace": "    def get(self, sku: int) -> Item | None:\n"
+    }
+  ],
+  "seed": 7
+}

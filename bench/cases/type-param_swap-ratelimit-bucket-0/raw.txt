@@ -1,0 +1,8 @@
+src/ratelimit/bucket.py:44: error: Incompatible default for parameter "tokens" (default has type "int", parameter has type "str")  [assignment]
+src/ratelimit/bucket.py:45: error: Unsupported operand types for > ("str" and "int")  [operator]
+src/ratelimit/bucket.py:48: error: Unsupported operand types for >= ("float" and "str")  [operator]
+src/ratelimit/bucket.py:49: error: Unsupported operand types for - ("float" and "str")  [operator]
+tests/test_bucket.py:33: error: Argument 1 to "try_acquire" of "TokenBucket" has incompatible type "int"; expected "str"  [arg-type]
+tests/test_bucket.py:46: error: Argument 1 to "try_acquire" of "TokenBucket" has incompatible type "int"; expected "str"  [arg-type]
+tests/test_bucket.py:60: error: Argument 1 to "try_acquire" of "TokenBucket" has incompatible type "int"; expected "str"  [arg-type]
+Found 7 errors in 2 files (checked 5 source files)

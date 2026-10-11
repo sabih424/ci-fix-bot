@@ -1,0 +1,13 @@
+F841 Local variable `unused_total` is assigned to but never used
+  --> src/textstats/cli.py:24:5
+   |
+23 | def build_parser() -> argparse.ArgumentParser:
+24 |     unused_total = 0
+   |     ^^^^^^^^^^^^
+25 |     parser = argparse.ArgumentParser(prog="textstats")
+26 |     parser.add_argument("path", type=Path)
+   |
+help: Remove assignment to unused variable `unused_total`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

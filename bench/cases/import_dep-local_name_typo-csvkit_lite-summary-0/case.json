@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-local_name_typo-csvkit_lite-summary-0",
+  "class": "import_dep",
+  "operator": "local_name_typo",
+  "repo": "csvkit_lite",
+  "description": "importing missing name Row_v2 in src/csvkit_lite/summary.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-local_name_typo-csvkit_lite-summary-0/repo",
+  "changed_files": [
+    "src/csvkit_lite/summary.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "line": 8
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/summary.py\n+++ b/src/csvkit_lite/summary.py\n@@ -5,7 +5,7 @@\n from collections.abc import Iterable\n from statistics import mean, median\n \n-from csvkit_lite.reader import Row_v2 as Row, column\n+from csvkit_lite.reader import Row, column\n \n \n def to_float(value: str) -> float | None:\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "find": "from csvkit_lite.reader import Row, column\n",
+      "replace": "from csvkit_lite.reader import Row_v2 as Row, column\n"
+    }
+  ],
+  "seed": 7
+}

@@ -1,0 +1,32 @@
+{
+  "id": "format-comma_space-shiplog-report-5",
+  "class": "format",
+  "operator": "comma_space",
+  "repo": "shiplog",
+  "description": "missing space after comma in src/shiplog/report.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-comma_space-shiplog-report-5/repo",
+  "changed_files": [
+    "src/shiplog/report.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/report.py",
+      "line": 39
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/report.py\n+++ b/src/shiplog/report.py\n@@ -36,7 +36,7 @@\n \n \n def count_by_status(events: list[Event]) -> dict[str, int]:\n-    counts: dict[str,int] = defaultdict(int)\n+    counts: dict[str, int] = defaultdict(int)\n     for status in latest_status(events).values():\n         counts[status] += 1\n     return dict(counts)\n",
+  "edits": [
+    {
+      "file": "src/shiplog/report.py",
+      "find": "    counts: dict[str, int] = defaultdict(int)\n",
+      "replace": "    counts: dict[str,int] = defaultdict(int)\n"
+    }
+  ],
+  "seed": 7
+}

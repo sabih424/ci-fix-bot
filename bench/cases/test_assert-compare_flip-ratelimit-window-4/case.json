@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-compare_flip-ratelimit-window-4",
+  "class": "test_assert",
+  "operator": "compare_flip",
+  "repo": "ratelimit",
+  "description": "`<` -> `<=` in src/ratelimit/window.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-compare_flip-ratelimit-window-4/repo",
+  "changed_files": [
+    "src/ratelimit/window.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/window.py",
+      "line": 45
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/window.py\n+++ b/src/ratelimit/window.py\n@@ -42,6 +42,6 @@\n         \"\"\"Seconds until the oldest event leaves the window.\"\"\"\n         now = self._clock()\n         self._evict(now)\n-        if len(self._events) <= self.limit:\n+        if len(self._events) < self.limit:\n             return 0.0\n         return self.window - (now - self._events[0])\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/window.py",
+      "find": "        \"\"\"Seconds until the oldest event leaves the window.\"\"\"\n        now = self._clock()\n        self._evict(now)\n        if len(self._events) < self.limit:\n",
+      "replace": "        \"\"\"Seconds until the oldest event leaves the window.\"\"\"\n        now = self._clock()\n        self._evict(now)\n        if len(self._events) <= self.limit:\n"
+    }
+  ],
+  "seed": 7
+}

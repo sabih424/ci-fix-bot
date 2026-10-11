@@ -1,0 +1,5 @@
+src/shiplog/report.py:34: error: Incompatible return value type (got "float", expected "str")  [return-value]
+src/shiplog/report.py:35: error: Incompatible return value type (got "float", expected "str")  [return-value]
+tests/test_report.py:29: error: Non-overlapping equality check (left operand type: "str", right operand type: "float")  [comparison-overlap]
+tests/test_report.py:30: error: Non-overlapping equality check (left operand type: "str", right operand type: "float")  [comparison-overlap]
+Found 4 errors in 2 files (checked 5 source files)

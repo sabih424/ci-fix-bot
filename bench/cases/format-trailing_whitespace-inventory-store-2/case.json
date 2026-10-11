@@ -1,0 +1,32 @@
+{
+  "id": "format-trailing_whitespace-inventory-store-2",
+  "class": "format",
+  "operator": "trailing_whitespace",
+  "repo": "inventory",
+  "description": "trailing whitespace in src/inventory/store.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-trailing_whitespace-inventory-store-2/repo",
+  "changed_files": [
+    "src/inventory/store.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 23
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -20,7 +20,7 @@\n         self._items[item.sku] = item\n \n     def get(self, sku: str) -> Item | None:\n-        return self._items.get(sku)   \n+        return self._items.get(sku)\n \n     def remove_stock(self, sku: str, amount: int) -> int:\n         item = self._require(sku)\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "        return self._items.get(sku)\n",
+      "replace": "        return self._items.get(sku)   \n"
+    }
+  ],
+  "seed": 7
+}

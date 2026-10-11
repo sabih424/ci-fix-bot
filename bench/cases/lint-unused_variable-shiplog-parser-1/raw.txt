@@ -1,0 +1,13 @@
+F841 Local variable `unused_total` is assigned to but never used
+  --> src/shiplog/parser.py:38:5
+   |
+37 | def parse_lines(lines: list[str]) -> list[Event]:
+38 |     unused_total = 0
+   |     ^^^^^^^^^^^^
+39 |     events: list[Event] = []
+40 |     for line in lines:
+   |
+help: Remove assignment to unused variable `unused_total`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

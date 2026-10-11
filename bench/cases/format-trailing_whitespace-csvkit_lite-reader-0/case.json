@@ -1,0 +1,32 @@
+{
+  "id": "format-trailing_whitespace-csvkit_lite-reader-0",
+  "class": "format",
+  "operator": "trailing_whitespace",
+  "repo": "csvkit_lite",
+  "description": "trailing whitespace in src/csvkit_lite/reader.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-trailing_whitespace-csvkit_lite-reader-0/repo",
+  "changed_files": [
+    "src/csvkit_lite/reader.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "line": 14
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/reader.py\n+++ b/src/csvkit_lite/reader.py\n@@ -11,7 +11,7 @@\n \n def read_rows(text: str) -> list[Row]:\n     reader = csv.DictReader(io.StringIO(text))\n-    return [dict(row) for row in reader]   \n+    return [dict(row) for row in reader]\n \n \n def column(rows: Iterable[Row], name: str) -> list[str]:\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "find": "    return [dict(row) for row in reader]\n",
+      "replace": "    return [dict(row) for row in reader]   \n"
+    }
+  ],
+  "seed": 7
+}

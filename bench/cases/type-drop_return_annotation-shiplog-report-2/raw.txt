@@ -1,0 +1,2 @@
+src/shiplog/report.py:31: error: Function is missing a return type annotation  [no-untyped-def]
+Found 1 error in 1 file (checked 5 source files)

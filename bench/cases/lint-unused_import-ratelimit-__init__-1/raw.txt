@@ -1,0 +1,33 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> src/ratelimit/__init__.py:3:1
+  |
+1 |   """Small in-process rate limiters."""
+2 |
+3 | / import math
+4 | | from ratelimit.bucket import RateLimitError, TokenBucket
+5 | | from ratelimit.window import SlidingWindow
+  | |__________________________________________^
+6 |
+7 |   __all__ = ["RateLimitError", "SlidingWindow", "TokenBucket"]
+  |
+help: Organize imports
+  |
+3 | import math
+4 +
+5 | from ratelimit.bucket import RateLimitError, TokenBucket
+  |
+
+F401 `math` imported but unused
+ --> src/ratelimit/__init__.py:3:8
+  |
+1 | """Small in-process rate limiters."""
+2 |
+3 | import math
+  |        ^^^^
+4 | from ratelimit.bucket import RateLimitError, TokenBucket
+5 | from ratelimit.window import SlidingWindow
+  |
+help: Remove unused import: `math`
+
+Found 2 errors.
+[*] 1 fixable with the `--fix` option.

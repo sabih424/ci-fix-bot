@@ -1,0 +1,43 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/csvkit_lite/reader.py:3:1
+   |
+ 1 |   """Reading, filtering and writing CSV rows."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import functools
+ 6 | | import csv
+ 7 | | import io
+ 8 | | from collections.abc import Callable, Iterable
+   | |______________________________________________^
+ 9 |
+10 |   Row = dict[str, str]
+   |
+help: Organize imports
+  |
+4 |
+5 + import csv
+6 | import functools
+  - import csv
+7 | import io
+  |
+
+F401 [*] `functools` imported but unused
+ --> src/csvkit_lite/reader.py:5:8
+  |
+3 | from __future__ import annotations
+4 |
+5 | import functools
+  |        ^^^^^^^^^
+6 | import csv
+7 | import io
+  |
+help: Remove unused import: `functools`
+  |
+4 |
+  - import functools
+5 | import csv
+  |
+
+Found 2 errors.
+[*] 2 fixable with the `--fix` option.

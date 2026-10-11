@@ -1,0 +1,4 @@
+would reformat /cases/format-comma_space-shiplog-report-5/repo/src/shiplog/report.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 4 files would be left unchanged.

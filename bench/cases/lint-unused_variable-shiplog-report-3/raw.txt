@@ -1,0 +1,13 @@
+F841 Local variable `unused_total` is assigned to but never used
+  --> src/shiplog/report.py:39:5
+   |
+38 | def count_by_status(events: list[Event]) -> dict[str, int]:
+39 |     unused_total = 0
+   |     ^^^^^^^^^^^^
+40 |     counts: dict[str, int] = defaultdict(int)
+41 |     for status in latest_status(events).values():
+   |
+help: Remove assignment to unused variable `unused_total`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

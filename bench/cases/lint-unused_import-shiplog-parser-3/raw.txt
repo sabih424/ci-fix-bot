@@ -1,0 +1,19 @@
+F401 [*] `sys` imported but unused
+ --> src/shiplog/parser.py:5:8
+  |
+3 | from __future__ import annotations
+4 |
+5 | import sys
+  |        ^^^
+6 | from dataclasses import dataclass
+7 | from datetime import date
+  |
+help: Remove unused import: `sys`
+  |
+4 |
+  - import sys
+5 | from dataclasses import dataclass
+  |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

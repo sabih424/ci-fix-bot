@@ -1,0 +1,4 @@
+src/csvkit_lite/reader.py:18: error: Invalid index type "int" for "dict[str, str]"; expected type "str"  [index]
+tests/test_reader.py:14: error: Argument 2 to "column" has incompatible type "str"; expected "int"  [arg-type]
+src/csvkit_lite/summary.py:19: error: Argument 2 to "column" has incompatible type "str"; expected "int"  [arg-type]
+Found 3 errors in 3 files (checked 5 source files)

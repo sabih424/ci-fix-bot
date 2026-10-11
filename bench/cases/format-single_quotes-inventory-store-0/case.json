@@ -1,0 +1,32 @@
+{
+  "id": "format-single_quotes-inventory-store-0",
+  "class": "format",
+  "operator": "single_quotes",
+  "repo": "inventory",
+  "description": "single-quoted string in src/inventory/store.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-single_quotes-inventory-store-0/repo",
+  "changed_files": [
+    "src/inventory/store.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 34
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -31,7 +31,7 @@\n \n     def restock(self, sku: str, amount: int) -> int:\n         if amount <= 0:\n-            raise ValueError('restock amount must be positive')\n+            raise ValueError(\"restock amount must be positive\")\n         item = self._require(sku)\n         item.quantity += amount\n         return item.quantity\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "            raise ValueError(\"restock amount must be positive\")\n",
+      "replace": "            raise ValueError('restock amount must be positive')\n"
+    }
+  ],
+  "seed": 7
+}

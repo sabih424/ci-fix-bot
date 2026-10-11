@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-local_module_typo-inventory-pricing-0",
+  "class": "import_dep",
+  "operator": "local_module_typo",
+  "repo": "inventory",
+  "description": "misspelled module inventory.models in src/inventory/pricing.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-local_module_typo-inventory-pricing-0/repo",
+  "changed_files": [
+    "src/inventory/pricing.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/pricing.py",
+      "line": 5
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/pricing.py\n+++ b/src/inventory/pricing.py\n@@ -2,7 +2,7 @@\n \n from __future__ import annotations\n \n-from inventory.model import Item\n+from inventory.models import Item\n \n BULK_QUANTITY = 100\n BULK_DISCOUNT_PERCENT = 10.0\n",
+  "edits": [
+    {
+      "file": "src/inventory/pricing.py",
+      "find": "from inventory.models import Item\n",
+      "replace": "from inventory.model import Item\n"
+    }
+  ],
+  "seed": 7
+}

@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-local_name_typo-inventory-__init__-0",
+  "class": "import_dep",
+  "operator": "local_name_typo",
+  "repo": "inventory",
+  "description": "importing missing name Item_v2 in src/inventory/__init__.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-local_name_typo-inventory-__init__-0/repo",
+  "changed_files": [
+    "src/inventory/__init__.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/__init__.py",
+      "line": 3
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/__init__.py\n+++ b/src/inventory/__init__.py\n@@ -1,6 +1,6 @@\n \"\"\"A small class-based inventory library.\"\"\"\n \n-from inventory.models import Item_v2 as Item, OutOfStockError\n+from inventory.models import Item, OutOfStockError\n from inventory.store import Inventory\n \n __all__ = [\"Inventory\", \"Item\", \"OutOfStockError\"]\n",
+  "edits": [
+    {
+      "file": "src/inventory/__init__.py",
+      "find": "from inventory.models import Item, OutOfStockError\n",
+      "replace": "from inventory.models import Item_v2 as Item, OutOfStockError\n"
+    }
+  ],
+  "seed": 7
+}

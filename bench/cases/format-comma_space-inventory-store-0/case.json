@@ -1,0 +1,32 @@
+{
+  "id": "format-comma_space-inventory-store-0",
+  "class": "format",
+  "operator": "comma_space",
+  "repo": "inventory",
+  "description": "missing space after comma in src/inventory/store.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-comma_space-inventory-store-0/repo",
+  "changed_files": [
+    "src/inventory/store.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 17
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -14,7 +14,7 @@\n     def __len__(self) -> int:\n         return len(self._items)\n \n-    def add(self,item: Item) -> None:\n+    def add(self, item: Item) -> None:\n         if item.sku in self._items:\n             raise ValueError(f\"duplicate sku {item.sku}\")\n         self._items[item.sku] = item\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "    def add(self, item: Item) -> None:\n",
+      "replace": "    def add(self,item: Item) -> None:\n"
+    }
+  ],
+  "seed": 7
+}

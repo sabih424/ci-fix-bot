@@ -1,0 +1,23 @@
+F......                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_main_prints_report ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-ci/pytest-28/test_main_prints_report0')
+capsys = <_pytest.capture.CaptureFixture object at 0x738cf6190320>
+
+    def test_main_prints_report(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+        sample = tmp_path / "sample.txt"
+        sample.write_text("red fish\nblue fish\n", encoding="utf-8")
+>       assert main([str(sample), "--top", "1"]) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = main(['/tmp/pytest-of-ci/pytest-28/test_main_prints_report0/sample.txt', '--top', '1'])
+
+tests/test_cli.py:11: AssertionError
+----------------------------- Captured stdout call -----------------------------
+lines: 2
+words: 4
+chars: 19
+  fish: 2
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_main_prints_report - AssertionError: assert 1 ...
+1 failed, 6 passed in 0.02s

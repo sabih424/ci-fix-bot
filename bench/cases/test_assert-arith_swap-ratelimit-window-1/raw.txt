@@ -1,0 +1,16 @@
+...........F...                                                          [100%]
+=================================== FAILURES ===================================
+________________________________ test_remaining ________________________________
+
+    def test_remaining() -> None:
+        win = SlidingWindow(3, 1.0, FakeClock())
+        win.allow()
+>       assert win.remaining() == 2
+E       assert 4 == 2
+E        +  where 4 = remaining()
+E        +    where remaining = <ratelimit.window.SlidingWindow object at 0x7898100ee7e0>.remaining
+
+tests/test_window.py:32: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_window.py::test_remaining - assert 4 == 2
+1 failed, 14 passed in 0.02s

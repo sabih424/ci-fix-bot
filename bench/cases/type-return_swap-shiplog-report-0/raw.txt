@@ -1,0 +1,4 @@
+src/shiplog/report.py:16: error: Incompatible return value type (got "dict[str, str]", expected "str")  [return-value]
+src/shiplog/report.py:40: error: "str" has no attribute "values"  [attr-defined]
+tests/test_report.py:17: error: Non-overlapping equality check (left operand type: "str", right operand type: "dict[str, str]")  [comparison-overlap]
+Found 3 errors in 2 files (checked 5 source files)

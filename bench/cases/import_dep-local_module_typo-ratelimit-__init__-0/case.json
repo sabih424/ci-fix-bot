@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-local_module_typo-ratelimit-__init__-0",
+  "class": "import_dep",
+  "operator": "local_module_typo",
+  "repo": "ratelimit",
+  "description": "misspelled module ratelimit.bucket in src/ratelimit/__init__.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-local_module_typo-ratelimit-__init__-0/repo",
+  "changed_files": [
+    "src/ratelimit/__init__.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/__init__.py",
+      "line": 3
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/__init__.py\n+++ b/src/ratelimit/__init__.py\n@@ -1,6 +1,6 @@\n \"\"\"Small in-process rate limiters.\"\"\"\n \n-from ratelimit.bucke import RateLimitError, TokenBucket\n+from ratelimit.bucket import RateLimitError, TokenBucket\n from ratelimit.window import SlidingWindow\n \n __all__ = [\"RateLimitError\", \"SlidingWindow\", \"TokenBucket\"]\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/__init__.py",
+      "find": "from ratelimit.bucket import RateLimitError, TokenBucket\n",
+      "replace": "from ratelimit.bucke import RateLimitError, TokenBucket\n"
+    }
+  ],
+  "seed": 7
+}

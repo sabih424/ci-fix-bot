@@ -1,0 +1,5 @@
+src/shiplog/parser.py:24: error: "int" has no attribute "split"  [attr-defined]
+src/shiplog/parser.py:43: error: Argument 1 to "parse_line" has incompatible type "str"; expected "int"  [arg-type]
+tests/test_parser.py:11: error: Argument 1 to "parse_line" has incompatible type "str"; expected "int"  [arg-type]
+tests/test_parser.py:22: error: Argument 1 to "parse_line" has incompatible type "str"; expected "int"  [arg-type]
+Found 4 errors in 2 files (checked 5 source files)

@@ -1,0 +1,30 @@
+{
+  "id": "type-return_swap-textstats-stats-1",
+  "class": "type",
+  "operator": "return_swap",
+  "repo": "textstats",
+  "description": "return type int -> str in src/textstats/stats.py",
+  "failing_cmd": [
+    "mypy"
+  ],
+  "exit_code": 1,
+  "root": "/cases/type-return_swap-textstats-stats-1/repo",
+  "changed_files": [
+    "src/textstats/stats.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/stats.py",
+      "line": 26
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/stats.py\n+++ b/src/textstats/stats.py\n@@ -23,7 +23,7 @@\n     return [word.lower() for word in WORD_RE.findall(text)]\n \n \n-def count_lines(text: str) -> str:\n+def count_lines(text: str) -> int:\n     \"\"\"Count lines, treating a missing trailing newline as a final line.\"\"\"\n     if not text:\n         return 0\n",
+  "edits": [
+    {
+      "file": "src/textstats/stats.py",
+      "find": "def count_lines(text: str) -> int:\n",
+      "replace": "def count_lines(text: str) -> str:\n"
+    }
+  ],
+  "seed": 7
+}

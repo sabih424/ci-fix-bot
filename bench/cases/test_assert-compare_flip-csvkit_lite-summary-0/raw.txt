@@ -1,0 +1,14 @@
+.......F                                                                 [100%]
+=================================== FAILURES ===================================
+______________________________ test_percent_above ______________________________
+
+    def test_percent_above() -> None:
+        assert percent_above(ROWS, "price", 15) == 66.7
+>       assert percent_above(ROWS, "price", 30) == 0.0
+E       AssertionError: assert 33.3 == 0.0
+E        +  where 33.3 = percent_above([{'item': 'a', 'price': '10'}, {'item': 'b', 'price': '20'}, {'item': 'c', 'price': '30'}, {'item': 'd', 'price': 'oops'}], 'price', 30)
+
+tests/test_summary.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_summary.py::test_percent_above - AssertionError: assert 33....
+1 failed, 7 passed in 0.02s

@@ -1,0 +1,33 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> src/shiplog/__init__.py:3:1
+  |
+1 |   """Parse and summarise shipment event logs."""
+2 |
+3 | / import itertools
+4 | | from shiplog.parser import Event, ParseError, parse_line, parse_lines
+5 | | from shiplog.report import average_transit, count_by_status, latest_status
+  | |__________________________________________________________________________^
+6 |
+7 |   __all__ = [
+  |
+help: Organize imports
+  |
+3 | import itertools
+4 +
+5 | from shiplog.parser import Event, ParseError, parse_line, parse_lines
+  |
+
+F401 `itertools` imported but unused
+ --> src/shiplog/__init__.py:3:8
+  |
+1 | """Parse and summarise shipment event logs."""
+2 |
+3 | import itertools
+  |        ^^^^^^^^^
+4 | from shiplog.parser import Event, ParseError, parse_line, parse_lines
+5 | from shiplog.report import average_transit, count_by_status, latest_status
+  |
+help: Remove unused import: `itertools`
+
+Found 2 errors.
+[*] 1 fixable with the `--fix` option.

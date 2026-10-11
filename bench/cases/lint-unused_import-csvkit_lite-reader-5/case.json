@@ -1,0 +1,32 @@
+{
+  "id": "lint-unused_import-csvkit_lite-reader-5",
+  "class": "lint",
+  "operator": "unused_import",
+  "repo": "csvkit_lite",
+  "description": "unused `import functools` in src/csvkit_lite/reader.py",
+  "failing_cmd": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/lint-unused_import-csvkit_lite-reader-5/repo",
+  "changed_files": [
+    "src/csvkit_lite/reader.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "line": 5
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/reader.py\n+++ b/src/csvkit_lite/reader.py\n@@ -2,7 +2,6 @@\n \n from __future__ import annotations\n \n-import functools\n import csv\n import io\n from collections.abc import Callable, Iterable\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/reader.py",
+      "find": "import csv\n",
+      "replace": "import functools\nimport csv\n"
+    }
+  ],
+  "seed": 7
+}

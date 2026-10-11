@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-stdlib_typo-shiplog-report-0",
+  "class": "import_dep",
+  "operator": "stdlib_typo",
+  "repo": "shiplog",
+  "description": "misspelled stdlib module collections in src/shiplog/report.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-stdlib_typo-shiplog-report-0/repo",
+  "changed_files": [
+    "src/shiplog/report.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/report.py",
+      "line": 5
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/report.py\n+++ b/src/shiplog/report.py\n@@ -2,7 +2,7 @@\n \n from __future__ import annotations\n \n-from collection import defaultdict\n+from collections import defaultdict\n \n from shiplog.parser import Event\n \n",
+  "edits": [
+    {
+      "file": "src/shiplog/report.py",
+      "find": "from collections import defaultdict\n",
+      "replace": "from collection import defaultdict\n"
+    }
+  ],
+  "seed": 7
+}

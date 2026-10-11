@@ -1,0 +1,32 @@
+{
+  "id": "format-missing_blank_lines-inventory-store-0",
+  "class": "format",
+  "operator": "missing_blank_lines",
+  "repo": "inventory",
+  "description": "one blank line before a top-level def in src/inventory/store.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-missing_blank_lines-inventory-store-0/repo",
+  "changed_files": [
+    "src/inventory/store.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/store.py",
+      "line": 9
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/store.py\n+++ b/src/inventory/store.py\n@@ -5,6 +5,7 @@\n from inventory.models import Item, OutOfStockError\n \n LOW_STOCK_THRESHOLD = 5\n+\n \n class Inventory:\n     def __init__(self) -> None:\n",
+  "edits": [
+    {
+      "file": "src/inventory/store.py",
+      "find": "\n\n\nclass Inventory:\n",
+      "replace": "\n\nclass Inventory:\n"
+    }
+  ],
+  "seed": 7
+}

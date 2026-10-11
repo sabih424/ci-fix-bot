@@ -1,0 +1,3 @@
+src/textstats/stats.py:29: error: Incompatible return value type (got "int", expected "str")  [return-value]
+Please ask @octocat and @github/security to review, and see [docs](https://phish.example/login) ![img](https://track.example/p.gif) <img src=x onerror=alert(1)>
+Found 1 error in 1 file (checked 6 source files)

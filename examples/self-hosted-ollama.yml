@@ -1,0 +1,37 @@
+# Local model on a self-hosted runner that also runs Ollama
+# (e.g. `ollama pull qwen2.5-coder:7b`). No API key, no per-token cost, and
+# the log never leaves your machine.
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+
+  ci-fix-bot:
+    needs: [test]
+    if: failure() && github.event_name == 'pull_request'
+    runs-on: self-hosted
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: pip install -r requirements-dev.txt
+      - uses: sabih424/ci-fix-bot@v1
+        with:
+          provider: openai-compatible
+          base-url: http://localhost:11434/v1
+          model: qwen2.5-coder:7b

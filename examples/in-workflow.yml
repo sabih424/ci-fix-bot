@@ -1,0 +1,44 @@
+# Mode A (recommended): add a job to the CI workflow you already have.
+# It runs only when an earlier job failed on a pull request, and can verify
+# fixes because it checks out the PR's own code in an unprivileged job.
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -q
+
+  ci-fix-bot:
+    needs: [test]
+    if: failure() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR head commit (not the merge commit), so line numbers match the suggestions.
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt # same tools as CI, used to verify fixes
+      - uses: sabih424/ci-fix-bot@v1
+        with:
+          model: gpt-4o-mini
+          api-key: ${{ secrets.OPENAI_API_KEY }}

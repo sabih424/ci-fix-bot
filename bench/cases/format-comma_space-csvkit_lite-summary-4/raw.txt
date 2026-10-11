@@ -1,0 +1,4 @@
+would reformat /cases/format-comma_space-csvkit_lite-summary-4/repo/src/csvkit_lite/summary.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 4 files would be left unchanged.

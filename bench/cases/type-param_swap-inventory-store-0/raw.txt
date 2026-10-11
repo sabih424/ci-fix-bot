@@ -1,0 +1,7 @@
+src/inventory/store.py:23: error: Returning Any from function declared to return "Item | None"  [no-any-return]
+src/inventory/store.py:23: error: No overload variant of "get" of "dict" matches argument type "int"  [call-overload]
+src/inventory/store.py:23: note: Possible overload variants:
+src/inventory/store.py:23: note:     def get(self, str, None = ..., /) -> Item | None
+src/inventory/store.py:23: note:     def get(self, str, Item, /) -> Item
+src/inventory/store.py:23: note:     def [_T] get(self, str, _T, /) -> Item | _T
+Found 2 errors in 1 file (checked 6 source files)

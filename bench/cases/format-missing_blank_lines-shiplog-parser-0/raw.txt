@@ -1,0 +1,4 @@
+would reformat /cases/format-missing_blank_lines-shiplog-parser-0/repo/src/shiplog/parser.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 4 files would be left unchanged.

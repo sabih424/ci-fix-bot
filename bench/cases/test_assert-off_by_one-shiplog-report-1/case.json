@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-off_by_one-shiplog-report-1",
+  "class": "test_assert",
+  "operator": "off_by_one",
+  "repo": "shiplog",
+  "description": "constant 1 -> 2 in src/shiplog/report.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-off_by_one-shiplog-report-1/repo",
+  "changed_files": [
+    "src/shiplog/report.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/report.py",
+      "line": 41
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/report.py\n+++ b/src/shiplog/report.py\n@@ -38,5 +38,5 @@\n def count_by_status(events: list[Event]) -> dict[str, int]:\n     counts: dict[str, int] = defaultdict(int)\n     for status in latest_status(events).values():\n-        counts[status] += 2\n+        counts[status] += 1\n     return dict(counts)\n",
+  "edits": [
+    {
+      "file": "src/shiplog/report.py",
+      "find": "        counts[status] += 1\n",
+      "replace": "        counts[status] += 2\n"
+    }
+  ],
+  "seed": 7
+}

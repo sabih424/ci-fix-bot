@@ -1,0 +1,30 @@
+{
+  "id": "type-return_swap-inventory-models-0",
+  "class": "type",
+  "operator": "return_swap",
+  "repo": "inventory",
+  "description": "return type float -> str in src/inventory/models.py",
+  "failing_cmd": [
+    "mypy"
+  ],
+  "exit_code": 1,
+  "root": "/cases/type-return_swap-inventory-models-0/repo",
+  "changed_files": [
+    "src/inventory/models.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/inventory/models.py",
+      "line": 20
+    }
+  ],
+  "ground_truth_diff": "--- a/src/inventory/models.py\n+++ b/src/inventory/models.py\n@@ -17,7 +17,7 @@\n     unit_price: float\n \n     @property\n-    def total_value(self) -> str:\n+    def total_value(self) -> float:\n         return self.quantity * self.unit_price\n \n     def label(self) -> str:\n",
+  "edits": [
+    {
+      "file": "src/inventory/models.py",
+      "find": "    def total_value(self) -> float:\n",
+      "replace": "    def total_value(self) -> str:\n"
+    }
+  ],
+  "seed": 7
+}

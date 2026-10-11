@@ -1,0 +1,35 @@
+{
+  "id": "test_assert-minmax_swap-ratelimit-bucket-1",
+  "class": "test_assert",
+  "operator": "minmax_swap",
+  "repo": "ratelimit",
+  "description": "`min` -> `max` in src/ratelimit/bucket.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "root": "/cases/test_assert-minmax_swap-ratelimit-bucket-1/repo",
+  "changed_files": [
+    "src/ratelimit/bucket.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "line": 36
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/bucket.py\n+++ b/src/ratelimit/bucket.py\n@@ -33,7 +33,7 @@\n         now = self.clock()\n         elapsed = max(0.0, now - self._updated)\n         refilled = self._tokens + elapsed * self.refill_per_second\n-        self._tokens = max(float(self.capacity), refilled)\n+        self._tokens = min(float(self.capacity), refilled)\n         self._updated = now\n \n     @property\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/bucket.py",
+      "find": "        self._tokens = min(float(self.capacity), refilled)\n",
+      "replace": "        self._tokens = max(float(self.capacity), refilled)\n"
+    }
+  ],
+  "seed": 7
+}

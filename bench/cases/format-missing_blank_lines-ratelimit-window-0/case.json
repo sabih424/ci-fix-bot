@@ -1,0 +1,32 @@
+{
+  "id": "format-missing_blank_lines-ratelimit-window-0",
+  "class": "format",
+  "operator": "missing_blank_lines",
+  "repo": "ratelimit",
+  "description": "one blank line before a top-level def in src/ratelimit/window.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-missing_blank_lines-ratelimit-window-0/repo",
+  "changed_files": [
+    "src/ratelimit/window.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/ratelimit/window.py",
+      "line": 9
+    }
+  ],
+  "ground_truth_diff": "--- a/src/ratelimit/window.py\n+++ b/src/ratelimit/window.py\n@@ -5,6 +5,7 @@\n import time\n from collections import deque\n from collections.abc import Callable\n+\n \n class SlidingWindow:\n     \"\"\"Allow at most `limit` events in any `window` seconds.\"\"\"\n",
+  "edits": [
+    {
+      "file": "src/ratelimit/window.py",
+      "find": "\n\n\nclass SlidingWindow:\n",
+      "replace": "\n\nclass SlidingWindow:\n"
+    }
+  ],
+  "seed": 7
+}

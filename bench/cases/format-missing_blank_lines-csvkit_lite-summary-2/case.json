@@ -1,0 +1,32 @@
+{
+  "id": "format-missing_blank_lines-csvkit_lite-summary-2",
+  "class": "format",
+  "operator": "missing_blank_lines",
+  "repo": "csvkit_lite",
+  "description": "one blank line before a top-level def in src/csvkit_lite/summary.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-missing_blank_lines-csvkit_lite-summary-2/repo",
+  "changed_files": [
+    "src/csvkit_lite/summary.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "line": 22
+    }
+  ],
+  "ground_truth_diff": "--- a/src/csvkit_lite/summary.py\n+++ b/src/csvkit_lite/summary.py\n@@ -19,6 +19,7 @@\n     values = [to_float(value) for value in column(rows, name)]\n     return [value for value in values if value is not None]\n \n+\n def summarize(rows: list[Row], name: str) -> dict[str, float]:\n     values = numeric_column(rows, name)\n     if not values:\n",
+  "edits": [
+    {
+      "file": "src/csvkit_lite/summary.py",
+      "find": "\n\n\ndef summarize(rows: list[Row], name: str) -> dict[str, float]:\n",
+      "replace": "\n\ndef summarize(rows: list[Row], name: str) -> dict[str, float]:\n"
+    }
+  ],
+  "seed": 7
+}

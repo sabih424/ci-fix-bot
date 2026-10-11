@@ -1,0 +1,32 @@
+{
+  "id": "format-trailing_whitespace-shiplog-parser-0",
+  "class": "format",
+  "operator": "trailing_whitespace",
+  "repo": "shiplog",
+  "description": "trailing whitespace in src/shiplog/parser.py",
+  "failing_cmd": [
+    "black",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "root": "/cases/format-trailing_whitespace-shiplog-parser-0/repo",
+  "changed_files": [
+    "src/shiplog/parser.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/shiplog/parser.py",
+      "line": 25
+    }
+  ],
+  "ground_truth_diff": "--- a/src/shiplog/parser.py\n+++ b/src/shiplog/parser.py\n@@ -22,7 +22,7 @@\n \n def parse_line(line: str) -> Event:\n     parts = line.split()\n-    if len(parts) != FIELDS:   \n+    if len(parts) != FIELDS:\n         raise ParseError(f\"expected {FIELDS} fields, got {len(parts)}: {line!r}\")\n     raw_day, package, status = parts\n     try:\n",
+  "edits": [
+    {
+      "file": "src/shiplog/parser.py",
+      "find": "    if len(parts) != FIELDS:\n",
+      "replace": "    if len(parts) != FIELDS:   \n"
+    }
+  ],
+  "seed": 7
+}

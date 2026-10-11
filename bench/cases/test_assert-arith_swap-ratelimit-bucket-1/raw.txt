@@ -1,0 +1,27 @@
+..FF...........                                                          [100%]
+=================================== FAILURES ===================================
+____________________________ test_refills_over_time ____________________________
+
+    def test_refills_over_time() -> None:
+        bucket, clock = make()
+        assert bucket.try_acquire(3)
+        clock.now = 2.0
+>       assert bucket.available == 2
+E       assert -2 == 2
+E        +  where -2 = TokenBucket(capacity=3, refill_per_second=1.0, clock=<test_bucket.FakeClock object at 0x7bfee7bb6240>, _tokens=-2.0, _updated=2.0).available
+
+tests/test_bucket.py:35: AssertionError
+_________________________ test_refill_caps_at_capacity _________________________
+
+    def test_refill_caps_at_capacity() -> None:
+        bucket, clock = make()
+        clock.now = 100.0
+>       assert bucket.available == 3
+E       assert -97 == 3
+E        +  where -97 = TokenBucket(capacity=3, refill_per_second=1.0, clock=<test_bucket.FakeClock object at 0x7bfee7baf950>, _tokens=-97.0, _updated=100.0).available
+
+tests/test_bucket.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bucket.py::test_refills_over_time - assert -2 == 2
+FAILED tests/test_bucket.py::test_refill_caps_at_capacity - assert -97 == 3
+2 failed, 13 passed in 0.02s

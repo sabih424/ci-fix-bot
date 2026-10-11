@@ -1,0 +1,12 @@
+F841 Local variable `unused_total` is assigned to but never used
+  --> src/csvkit_lite/reader.py:18:5
+   |
+17 | def column(rows: Iterable[Row], name: str) -> list[str]:
+18 |     unused_total = 0
+   |     ^^^^^^^^^^^^
+19 |     return [row[name] for row in rows]
+   |
+help: Remove assignment to unused variable `unused_total`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

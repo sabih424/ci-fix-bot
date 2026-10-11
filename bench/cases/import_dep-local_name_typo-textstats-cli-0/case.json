@@ -1,0 +1,35 @@
+{
+  "id": "import_dep-local_name_typo-textstats-cli-0",
+  "class": "import_dep",
+  "operator": "local_name_typo",
+  "repo": "textstats",
+  "description": "importing missing name DEFAULT_TOP_v2 in src/textstats/cli.py",
+  "failing_cmd": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 2,
+  "root": "/cases/import_dep-local_name_typo-textstats-cli-0/repo",
+  "changed_files": [
+    "src/textstats/cli.py"
+  ],
+  "fix_locations": [
+    {
+      "file": "src/textstats/cli.py",
+      "line": 9
+    }
+  ],
+  "ground_truth_diff": "--- a/src/textstats/cli.py\n+++ b/src/textstats/cli.py\n@@ -6,7 +6,7 @@\n import sys\n from pathlib import Path\n \n-from textstats.stats import DEFAULT_TOP_v2 as DEFAULT_TOP, TextStats, analyze\n+from textstats.stats import DEFAULT_TOP, TextStats, analyze\n \n \n def format_report(stats: TextStats) -> str:\n",
+  "edits": [
+    {
+      "file": "src/textstats/cli.py",
+      "find": "from textstats.stats import DEFAULT_TOP, TextStats, analyze\n",
+      "replace": "from textstats.stats import DEFAULT_TOP_v2 as DEFAULT_TOP, TextStats, analyze\n"
+    }
+  ],
+  "seed": 7
+}
