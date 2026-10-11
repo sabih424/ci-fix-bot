@@ -6,11 +6,11 @@ A free GitHub Action. Bring your own key (OpenAI, Anthropic, any OpenAI-compatib
 
 <!-- GIF: broken PR → red CI → bot comment → Commit suggestion → green CI (TBD) -->
 
-| | |
-|---|---|
+|                                        |                                              |
+| -------------------------------------- | -------------------------------------------- |
 | Fix rate on the injected-bug benchmark | TBD (see [bench/REPORT.md](bench/REPORT.md)) |
-| Log reduction before the LLM | TBD |
-| Cost per failure | TBD (API model) · $0 (local model) |
+| Log reduction before the LLM           | TBD                                          |
+| Cost per failure                       | TBD (API model) · $0 (local model)           |
 
 ## What it does
 
@@ -29,21 +29,21 @@ A free GitHub Action. Bring your own key (OpenAI, Anthropic, any OpenAI-compatib
 Add a job to your existing CI workflow. It runs only when an earlier job failed on a PR:
 
 ```yaml
-  ci-fix-bot:
-    needs: [test]
-    if: failure() && github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    permissions: { contents: read, pull-requests: write, actions: read }
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { ref: '${{ github.event.pull_request.head.sha }}' }
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-        with: { python-version: '3.12' }
-      - run: pip install -r requirements-dev.txt   # your tools, used to verify fixes
-      - uses: sabih424/ci-fix-bot@v1
-        with:
-          model: gpt-4o-mini
-          api-key: ${{ secrets.OPENAI_API_KEY }}
+ci-fix-bot:
+  needs: [test]
+  if: failure() && github.event_name == 'pull_request'
+  runs-on: ubuntu-latest
+  permissions: { contents: read, pull-requests: write, actions: read }
+  steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with: { ref: '${{ github.event.pull_request.head.sha }}' }
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with: { python-version: '3.12' }
+    - run: pip install -r requirements-dev.txt # your tools, used to verify fixes
+    - uses: sabih424/ci-fix-bot@v1
+      with:
+        model: gpt-4o-mini
+        api-key: ${{ secrets.OPENAI_API_KEY }}
 ```
 
 Check out the PR **head** commit (`ref:` above), not the default merge commit, so line numbers match the suggestions. Without it the bot still diagnoses and suggests, but marks fixes unverified.
@@ -52,42 +52,42 @@ Full examples: [`examples/in-workflow.yml`](examples/in-workflow.yml), [`example
 
 ## Which mode?
 
-| | Mode A: job in your CI workflow | Mode B: separate `workflow_run` workflow |
-|---|---|---|
-| Changes to your CI file | one extra job | none |
-| Verifies fixes | yes, same-repo PRs | no, never runs PR code |
-| Fork PRs | skipped (GitHub withholds secrets) | diagnose + suggest with `allow-fork-prs: true` |
-| Privileges | unprivileged PR context | secrets + write token, so PR code is only read as data |
+|                         | Mode A: job in your CI workflow    | Mode B: separate `workflow_run` workflow               |
+| ----------------------- | ---------------------------------- | ------------------------------------------------------ |
+| Changes to your CI file | one extra job                      | none                                                   |
+| Verifies fixes          | yes, same-repo PRs                 | no, never runs PR code                                 |
+| Fork PRs                | skipped (GitHub withholds secrets) | diagnose + suggest with `allow-fork-prs: true`         |
+| Privileges              | unprivileged PR context            | secrets + write token, so PR code is only read as data |
 
 ## Local models
 
 Point `base-url` at any OpenAI-compatible server. With Ollama on a self-hosted runner:
 
 ```yaml
-      - uses: sabih424/ci-fix-bot@v1
-        with:
-          provider: openai-compatible
-          base-url: http://localhost:11434/v1
-          model: qwen2.5-coder:7b
+- uses: sabih424/ci-fix-bot@v1
+  with:
+    provider: openai-compatible
+    base-url: http://localhost:11434/v1
+    model: qwen2.5-coder:7b
 ```
 
 No key is needed for local endpoints, and cost is reported as $0. Don't run fork PRs on self-hosted runners.
 
 ## Inputs
 
-| Input | Default | Notes |
-|---|---|---|
-| `model` | required | e.g. `gpt-4o-mini`, `claude-haiku-5-5`, `qwen2.5-coder:7b` |
-| `provider` | `openai-compatible` | or `anthropic` |
-| `api-key` | `''` | from your repo secrets; optional for local endpoints |
-| `base-url` | `https://api.openai.com/v1` | Ollama, vLLM, llama.cpp server, LM Studio… |
-| `mode` | `suggest` | `diagnose` posts only the comment |
-| `verify` | `true` | only ever runs for same-repo PRs with a head checkout |
-| `max-log-chars` | `24000` | budget for the reduced log |
-| `max-context-chars` | `24000` | budget for code context |
-| `max-fixes` | `3` | |
-| `allow-fork-prs` | `false` | diagnose/suggest on forks (Mode B); never verifies |
-| `github-token` | `${{ github.token }}` | needs `contents: read`, `pull-requests: write`, `actions: read` |
+| Input               | Default                     | Notes                                                           |
+| ------------------- | --------------------------- | --------------------------------------------------------------- |
+| `model`             | required                    | e.g. `gpt-4o-mini`, `claude-haiku-5-5`, `qwen2.5-coder:7b`      |
+| `provider`          | `openai-compatible`         | or `anthropic`                                                  |
+| `api-key`           | `''`                        | from your repo secrets; optional for local endpoints            |
+| `base-url`          | `https://api.openai.com/v1` | Ollama, vLLM, llama.cpp server, LM Studio…                      |
+| `mode`              | `suggest`                   | `diagnose` posts only the comment                               |
+| `verify`            | `true`                      | only ever runs for same-repo PRs with a head checkout           |
+| `max-log-chars`     | `24000`                     | budget for the reduced log                                      |
+| `max-context-chars` | `24000`                     | budget for code context                                         |
+| `max-fixes`         | `3`                         |                                                                 |
+| `allow-fork-prs`    | `false`                     | diagnose/suggest on forks (Mode B); never verifies              |
+| `github-token`      | `${{ github.token }}`       | needs `contents: read`, `pull-requests: write`, `actions: read` |
 
 Outputs: `failure-class`, `verified-count`, `comment-url`.
 
@@ -99,13 +99,13 @@ The model gets no tools, logs and code are framed as untrusted data, secrets are
 
 ## How it compares
 
-| | CI Fix Bot | GitHub Copilot "Fix with Copilot" | CodeRabbit CI analysis | Diagnosis-only Marketplace actions |
-|---|---|---|---|---|
-| Price | free, BYO key or local | paid seat | paid SaaS | mostly free |
-| Output | suggested changes you click | commits / PR | comments | comments |
-| Re-runs the fix first | yes (Mode A) | — | — | no |
-| Local model | yes | no | no | varies |
-| Published benchmark | [yes](bench/REPORT.md) | no | no | rarely |
+|                       | CI Fix Bot                  | GitHub Copilot "Fix with Copilot" | CodeRabbit CI analysis | Diagnosis-only Marketplace actions |
+| --------------------- | --------------------------- | --------------------------------- | ---------------------- | ---------------------------------- |
+| Price                 | free, BYO key or local      | paid seat                         | paid SaaS              | mostly free                        |
+| Output                | suggested changes you click | commits / PR                      | comments               | comments                           |
+| Re-runs the fix first | yes (Mode A)                | —                                 | —                      | no                                 |
+| Local model           | yes                         | no                                | no                     | varies                             |
+| Published benchmark   | [yes](bench/REPORT.md)      | no                                | no                     | rarely                             |
 
 ## Limitations
 

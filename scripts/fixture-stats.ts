@@ -23,7 +23,10 @@ for (const dir of ['local', 'gha']) {
   const path = join('fixtures/logs', dir);
   for (const f of readdirSync(path).filter((x) => x.endsWith('.txt'))) {
     const id = f.slice(0, -4);
-    const meta = JSON.parse(readFileSync(join(path, `${id}.json`), 'utf8')) as { class: string; repo: string };
+    const meta = JSON.parse(readFileSync(join(path, `${id}.json`), 'utf8')) as {
+      class: string;
+      repo: string;
+    };
     const log = readFileSync(join(path, f), 'utf8');
     const r = reduceLog(log, { maxChars: 24000 });
     const roots = dir === 'local' ? [`/work/${meta.repo}`] : [];
@@ -50,5 +53,8 @@ for (const source of ['local', 'gha']) {
 }
 const correct = rows.filter((r) => r.cls === r.predicted).length;
 console.log(`classifier: ${String(correct)}/${String(rows.length)} correct`);
-for (const r of rows.filter((x) => x.cls !== x.predicted)) console.log(`  miss ${r.id}: ${r.cls} -> ${r.predicted}`);
-console.log(`redaction false positives: ${String(rows.filter((r) => r.redactions > 0).length)}/${String(rows.length)} logs`);
+for (const r of rows.filter((x) => x.cls !== x.predicted))
+  console.log(`  miss ${r.id}: ${r.cls} -> ${r.predicted}`);
+console.log(
+  `redaction false positives: ${String(rows.filter((r) => r.redactions > 0).length)}/${String(rows.length)} logs`,
+);
