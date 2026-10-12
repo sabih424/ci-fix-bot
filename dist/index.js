@@ -47491,6 +47491,9 @@ function codeBlock(content, lang = '') {
 }
 /** Suggestion block body: code only. */
 function suggestionBlock(replacement) {
+    // An empty block deletes the lines; a block holding one empty line would replace them with a blank line.
+    if (replacement === '')
+        return '```suggestion\n```';
     return codeBlock(replacement.replace(/\n$/, ''), 'suggestion');
 }
 const CLASS_LABEL = {
@@ -47498,7 +47501,7 @@ const CLASS_LABEL = {
     format: 'formatting',
     type: 'type check',
     import_dep: 'import / dependency',
-    test_assert: 'test failure',
+    test_assert: 'test',
     other: 'other',
 };
 const STATUS_LABEL = {

@@ -50,6 +50,9 @@ describe('code blocks', () => {
   it('suggestion blocks contain only the replacement', () => {
     expect(suggestionBlock('return 1\n')).toBe('```suggestion\nreturn 1\n```');
   });
+  it('an empty replacement deletes the lines instead of leaving a blank one', () => {
+    expect(suggestionBlock('')).toBe('```suggestion\n```');
+  });
 });
 
 describe('marker', () => {
