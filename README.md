@@ -6,11 +6,14 @@ A free GitHub Action. Bring your own key (OpenAI, Anthropic, any OpenAI-compatib
 
 <!-- GIF: broken PR → red CI → bot comment → Commit suggestion → green CI (TBD) -->
 
-|                                        |                                              |
-| -------------------------------------- | -------------------------------------------- |
-| Fix rate on the injected-bug benchmark | TBD (see [bench/REPORT.md](bench/REPORT.md)) |
-| Log reduction before the LLM           | TBD                                          |
-| Cost per failure                       | TBD (API model) · $0 (local model)           |
+|                                         |                                                                           |
+| --------------------------------------- | ------------------------------------------------------------------------- |
+| Fix rate, 120 injected bugs × 3 runs    | **92.8%** with claude-haiku-5-5 ([bench/REPORT.md](bench/REPORT.md))      |
+| Precision of fixes labelled ✅ verified | **100%** (334/334 passed an independent re-check)                         |
+| Log reduction before the LLM            | **−96%** on real GitHub Actions job logs (23.3k → 0.9k chars avg, n=21)   |
+| Cost per failure                        | **$0.0008** (claude-haiku-5-5), p50 latency 4.2 s · $0 with a local model |
+
+Weakest spot: logic bugs that only show up as a failing test assertion (75%). Full numbers in [METRICS.md](METRICS.md).
 
 ## What it does
 
