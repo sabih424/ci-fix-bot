@@ -1,6 +1,6 @@
 # CI Fix Bot benchmark report
 
-Generated 2026-10-11 from `bench/results/*.jsonl` by `bench/report.py`. Commits: 11240d8-dirty.
+Generated 2026-10-11 from `bench/results/*.jsonl` by `bench/report.py`. Commits: 0db98f5-dirty.
 
 Cases: 120 injected bugs (lint 24, format 24, type 24, import_dep 24, test_assert 24).
 
