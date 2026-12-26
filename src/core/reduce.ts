@@ -4,6 +4,7 @@
  * windows around error signatures and the tail, within a character budget.
  */
 
+import { redact } from './redact.js';
 import { plainLine, plainLines } from './text.js';
 
 export type AnchorKind =
@@ -51,9 +52,11 @@ export interface ReduceOptions {
   maxRepeats?: number;
   /** Longest single line kept before it is cut. */
   maxLineChars?: number;
+  /** Exact values to remove from text that is about to be cut. */
+  knownSecrets?: readonly string[];
 }
 
-const DEFAULTS = { window: 15, tail: 150, maxRepeats: 3, maxLineChars: 600 };
+const DEFAULTS = { window: 15, tail: 150, maxRepeats: 3, maxLineChars: 600, knownSecrets: [] };
 
 const NOISE: RegExp[] = [
   /^\s*Downloading\b/,
@@ -82,10 +85,12 @@ const ANCHORS: { kind: AnchorKind; re: RegExp }[] = [
 const FRAME = /^\s*File ".*", line \d+|^\S+\.pyi?:\d+: in \S/;
 const PYTEST_SECTION = /^_{3,} (.+?) _{3,}$/;
 
-function cleanLine(line: string, maxLineChars: number): string {
+function cleanLine(line: string, maxLineChars: number, knownSecrets: readonly string[]): string {
   let l = plainLine(line);
   if (l.length > maxLineChars) {
-    l = `${l.slice(0, maxLineChars)} …[${String(l.length - maxLineChars)} chars cut]`;
+    // Redact first: half a token no longer looks like one.
+    const start = redact(l.slice(0, maxLineChars + 1000), { knownSecrets }).text;
+    l = `${start.slice(0, maxLineChars)} …[${String(l.length - maxLineChars)} chars cut]`;
   }
   return l;
 }
@@ -245,7 +250,7 @@ function hardTruncate(text: string, maxChars: number): string {
 export function reduceLog(raw: string, options: ReduceOptions): ReduceResult {
   const opts = { ...DEFAULTS, ...options };
   const rawLines = plainLines(raw);
-  const cleaned = rawLines.map((l) => cleanLine(l, opts.maxLineChars));
+  const cleaned = rawLines.map((l) => cleanLine(l, opts.maxLineChars, opts.knownSecrets));
   const { lines: section, usedSteps } = selectSection(cleaned);
   const filtered = collapseBlank(
     dedupe(
@@ -271,7 +276,8 @@ export function reduceLog(raw: string, options: ReduceOptions): ReduceResult {
     if (text.length <= opts.maxChars) break;
   }
   const truncated = text.length > opts.maxChars;
-  if (truncated) text = hardTruncate(text, opts.maxChars);
+  if (truncated)
+    text = hardTruncate(redact(text, { knownSecrets: opts.knownSecrets }).text, opts.maxChars);
 
   return {
     reduced: text,

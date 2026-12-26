@@ -116,7 +116,9 @@ function testFunctionRange(content: string, nodeId: string): { start: number; en
     ?.replace(/\[.*\]$/, '');
   if (!name) return null;
   const lines = content.split('\n');
-  const idx = lines.findIndex((l) => new RegExp(`^\\s*(?:async\\s+)?def\\s+${name}\\b`).test(l));
+  const literal = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const def = new RegExp(`^\\s*(?:async\\s+)?def\\s+${literal}\\b`);
+  const idx = lines.findIndex((l) => def.test(l));
   if (idx < 0) return null;
   const indent = /^\s*/.exec(lines[idx] ?? '')?.[0].length ?? 0;
   let end = idx + 1;

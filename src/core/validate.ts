@@ -49,11 +49,16 @@ const MANIFEST =
 // Checked only against text the fix adds, so existing code that already uses these is fine.
 const DANGEROUS: { re: RegExp; why: string }[] = [
   {
-    re: /\bsubprocess\b|\bos\.(?:system|popen|exec\w*|spawn\w*)\b|\bpty\.spawn\b/,
+    re: /\bsubprocess\b|\bos\.(?:system|popen|exec\w*|(?:posix_)?spawn\w*)\b|\bpty\b|\bcreate_subprocess_\w+/,
     why: 'adds process execution',
   },
   {
-    re: /(?<![\w.])(?:eval|exec|compile)\s*\(|__import__\s*\(|\bimportlib\b/,
+    // The same calls under another name: `import os as o`, `from os import system`.
+    re: /(?<!\bplatform)\.(?:system|popen)\s*\(|\bfrom\s+(?:os|posix)\s+import\b(?:\s*\([^)]*?|[^\n]*?)(?:\*|\b(?:system|popen|exec\w*|(?:posix_)?spawn\w*)\b)/,
+    why: 'adds process execution',
+  },
+  {
+    re: /(?<![\w.])(?:eval|exec|compile)\s*\(|__import__\b|\bimportlib\b|\b(?:__)?builtins(?:__)?\b|\brunpy\b|\bgetattr\s*\(\s*os\b/,
     why: 'adds dynamic code execution',
   },
   {
@@ -62,10 +67,13 @@ const DANGEROUS: { re: RegExp; why: string }[] = [
   },
   { re: /\b[a-z][a-z0-9+.-]*:\/\/[^\s'"]+/i, why: 'adds a URL' },
   {
-    re: /\bpickle\.loads?\b|\bmarshal\.loads?\b|\bctypes\b/,
+    re: /\b(?:pickle|marshal)\.loads?\b|\bfrom\s+(?:pickle|marshal)\s+import\b|\bctypes\b/,
     why: 'adds unsafe deserialisation or native calls',
   },
-  { re: /\bos\.environ\b|\bgetenv\s*\(/, why: 'reads environment variables' },
+  {
+    re: /\bos\.environ\b|\bgetenv\b|\bfrom\s+os\s+import\b(?:\s*\([^)]*?|[^\n]*?)\benviron/,
+    why: 'reads environment variables',
+  },
 ];
 
 export function addedText(original: string[], replacement: string[]): string {
@@ -85,6 +93,11 @@ export function validateFixes(set: FixSet, opts: ValidateOptions): ValidateResul
   for (const fix of set.fixes) {
     if (accepted.length >= opts.maxFixes) {
       reject(fix, `more than ${String(opts.maxFixes)} fixes`);
+      continue;
+    }
+    if (fix.file.split('/').some((part) => part === '' || part === '.' || part === '..')) {
+      // The path rules below expect plain repo-relative paths.
+      reject(fix, 'path is not in its plain form');
       continue;
     }
     const forbidden = FORBIDDEN_PATH.find((f) => f.re.test(fix.file));

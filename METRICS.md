@@ -32,7 +32,7 @@ Raw facts only. Every number comes from a real run; anything not yet measured is
 
 ## Tests (2026-10-11)
 
-- 282 vitest tests passing; tsc strict, eslint (strictTypeChecked, core purity rules) clean
+- 314 vitest tests passing; tsc strict, eslint (strictTypeChecked, core purity rules) clean
 
 ## Adoption (date: TBD)
 

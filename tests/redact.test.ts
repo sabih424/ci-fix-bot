@@ -52,6 +52,14 @@ describe('redact: known token formats', () => {
     expect(r.text).toBe('git clone https://[REDACTED:url_credentials]@github.com/o/r.git');
   });
 
+  it('redacts bearer and basic values in any case', () => {
+    const value = 'dXNlcjpw' + 'YXNzd29yZDEy';
+    expect(redact(`authorization: basic ${value}`).text).toBe(
+      'authorization: basic [REDACTED:bearer]',
+    );
+    expect(redact(`BEARER ${value}`).text).toBe('BEARER [REDACTED:bearer]');
+  });
+
   it('redacts bearer tokens', () => {
     const r = redact(`Authorization: Bearer ${rep('abcDEF123', 3)}`);
     expect(r.text).toBe('Authorization: Bearer [REDACTED:bearer]');
@@ -65,12 +73,17 @@ describe('redact: assignments', () => {
     ["api_key = 'abcdef123456'", "api_key = '[REDACTED:assignment]'"],
     ['--token abcdef123456', '--token [REDACTED:assignment]'],
     ['CLIENT_SECRET=zzzzzzzz', 'CLIENT_SECRET=[REDACTED:assignment]'],
+    ['DB_PASSWORD=x9(Kq!vT2m', 'DB_PASSWORD=[REDACTED:assignment]'],
+    ['DB_PASSWORD=ab{cd}ef!', 'DB_PASSWORD=[REDACTED:assignment]'],
   ])('%s', (input, expected) => {
     expect(redact(input).text).toBe(expected);
   });
 
   it.each([
     'token = get_token()',
+    'token = data[key]',
+    'tokens: list[str]',
+    'use basic authentication-headers',
     'password = os.environ["PW"]',
     'GITHUB_TOKEN Permissions',
     'token: ***',
@@ -81,6 +94,14 @@ describe('redact: assignments', () => {
     'password=${{ secrets.PW }}',
   ])('leaves code and placeholders alone: %s', (input) => {
     expect(redact(input).text).toBe(input);
+  });
+});
+
+describe('redact: long input', () => {
+  it('stays fast on a long run of name characters', () => {
+    const started = Date.now();
+    redact('.'.repeat(10_000) + 'token'.repeat(2_000));
+    expect(Date.now() - started).toBeLessThan(2_000);
   });
 });
 

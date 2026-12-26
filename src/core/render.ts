@@ -12,7 +12,7 @@ export const marker = (sha: string): string => `${MARKER_PREFIX} sha=${sha} -->`
 
 /** Head SHA recorded in an existing bot comment, or null if the body is not ours. */
 export function markerSha(body: string): string | null {
-  const m = /<!-- ci-fix-bot sha=([0-9a-f]{7,64}) -->/.exec(body);
+  const m = /^<!-- ci-fix-bot sha=([0-9a-f]{7,64}) -->/.exec(body);
   return m?.[1] ?? null;
 }
 
@@ -21,21 +21,26 @@ const ZWSP = '​';
 /** Make untrusted text safe to drop into markdown prose. */
 export function sanitizeText(text: string, maxChars = 1200): string {
   let t = text.slice(0, maxChars);
+  t = t.replace(/<[^>]*>/g, ''); // raw HTML, first: removing it can join the parts of a link
   t = t.replace(/!\[[^\]]*\]\([^)]*\)/g, ''); // images
   t = t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'); // links -> text
-  t = t.replace(/<[^>]*>/g, ''); // raw HTML
+  t = t.replace(/\](?=[([:])/g, `]${ZWSP}`); // nested or escaped links, link definitions
   t = t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  t = t.replace(/\b(?:https?|ftp|file|javascript|data):\/*[^\s)]*/gi, '[link removed]');
-  t = t.replace(/\bwww\.[^\s)]+/gi, '[link removed]');
+  // Markdown drops a backslash before punctuation, so `https\\://` counts too.
+  t = t.replace(
+    /(?<![A-Za-z0-9])(?:https?|ftp|file|javascript|data)\\*:[\\/]*[^\s)]*/gi,
+    '[link removed]',
+  );
+  t = t.replace(/(?<![A-Za-z0-9])www\\*\.[^\s)]+/gi, '[link removed]');
   t = t.replace(/@(?=[A-Za-z0-9_-])/g, `@${ZWSP}`); // no mentions
   t = t.replace(/#(?=\d)/g, `#${ZWSP}`); // no issue cross-references
-  t = t.replace(/`{3,}/g, '`'); // cannot open a code block
+  t = t.replace(/`{3,}/g, '`').replace(/~{3,}/g, '~'); // cannot open a code block
   return t.trim();
 }
 
 /** Single-line version for table cells. */
 export function sanitizeCell(text: string, maxChars = 300): string {
-  return sanitizeText(text.replace(/\s+/g, ' '), maxChars).replace(/\|/g, '\\|');
+  return sanitizeText(text.replace(/\s+/g, ' '), maxChars).replace(/\\*\|/g, '\\|');
 }
 
 /** A code fence longer than any backtick run inside the content, so it cannot be closed early. */
@@ -194,7 +199,7 @@ export function renderComment(input: CommentInput): string {
     }
   }
 
-  for (const n of input.notes) out.push(`> ${sanitizeText(n, 300)}`, '');
+  for (const n of input.notes) out.push(`> ${sanitizeText(n.replace(/\s+/g, ' '), 300)}`, '');
 
   out.push(
     '<details><summary>Reduced log (secrets redacted)</summary>',
@@ -213,7 +218,7 @@ export function renderComment(input: CommentInput): string {
 
 export function renderSuggestionBody(fix: RenderedFix, replacement: string): string {
   return [
-    `**CI Fix Bot** · ${STATUS_LABEL[fix.status]} · ${sanitizeText(fix.rationale, 300)}`,
+    `**CI Fix Bot** · ${STATUS_LABEL[fix.status]} · ${sanitizeText(fix.rationale.replace(/\s+/g, ' '), 300)}`,
     '',
     suggestionBlock(replacement),
   ].join('\n');

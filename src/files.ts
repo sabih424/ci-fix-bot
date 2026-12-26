@@ -9,6 +9,8 @@ import { modulePaths, importedModules } from './core/contextBuilder.js';
 import type { Classification } from './core/classify.js';
 
 const MAX_FILE_BYTES = 512 * 1024;
+/** Cap on API reads for one job, so a huge PR or log cannot use up the rate limit. */
+const MAX_PREFETCH = 300;
 
 export function workspaceReader(root: string): (path: string) => string | null {
   const realRoot = realpathSync(root);
@@ -62,6 +64,7 @@ export async function prefetchReader(
     await Promise.all(
       [...ps]
         .filter((p) => !files.has(p) && /^(?!-)[A-Za-z0-9_./-]+$/.test(p))
+        .slice(0, Math.max(0, MAX_PREFETCH - files.size))
         .map(async (p) => {
           files.set(p, await load(p));
         }),

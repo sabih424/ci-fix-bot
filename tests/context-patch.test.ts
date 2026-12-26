@@ -37,6 +37,14 @@ describe('buildContext', () => {
     expect(test?.text).toContain('def test_count_lines_handles_trailing_newline');
   });
 
+  it.each(['(a+', '(a+)+Z'])('treats the test name %s as text, not a pattern', (name) => {
+    const cls = { ...classify(''), testNodeIds: [`tests/t.py::${name}`] };
+    const started = Date.now();
+    const content = `def ${'a'.repeat(40)}\n`;
+    buildContext({ classification: cls, changed: [], readFile: () => content, maxChars: 9999 });
+    expect(Date.now() - started).toBeLessThan(1_000);
+  });
+
   it('adds signatures of one-hop local imports as read-only context', () => {
     const t = classify('src/textstats/cli.py:18:5: F841 something\n');
     const ctx = buildContext({ classification: t, changed: [], readFile: read, maxChars: 24000 });
@@ -111,6 +119,13 @@ describe('validateFixes', () => {
   const run = (fixes: Fix[]): ReturnType<typeof validateFixes> =>
     validateFixes({ fixes, cannot_fix_reason: null } satisfies FixSet, opts);
 
+  it.each(['from os import path', 'x = platform.system()', 'model.eval()'])(
+    'does not mistake %s for something dangerous',
+    (replacement) => {
+      expect(run([fix({ replacement })]).rejected).toEqual([]);
+    },
+  );
+
   it('accepts a small fix inside the shown lines', () => {
     expect(run([fix({})]).accepted).toHaveLength(1);
   });
@@ -123,7 +138,21 @@ describe('validateFixes', () => {
     [fix({ start_line: 50, end_line: 50 }), /not shown/],
     [fix({ start_line: 6, end_line: 5 }), /before start_line/],
     [fix({ start_line: 5, end_line: 5, replacement: 'import subprocess' }), /process execution/],
+    [fix({ start_line: 5, end_line: 5, replacement: 'from os import system' }), /process/],
+    [
+      fix({ start_line: 5, end_line: 5, replacement: 'from os import (path,\n  popen)' }),
+      /process/,
+    ],
+    [fix({ start_line: 5, end_line: 5, replacement: 'import os as o; o.system("x")' }), /process/],
+    [
+      fix({ start_line: 5, end_line: 5, replacement: 'asyncio.create_subprocess_shell("x")' }),
+      /process/,
+    ],
     [fix({ start_line: 5, end_line: 5, replacement: 'x = eval(data)' }), /dynamic code/],
+    [fix({ start_line: 5, end_line: 5, replacement: 'builtins.exec(data)' }), /dynamic code/],
+    [fix({ start_line: 5, end_line: 5, replacement: 'from os import environ' }), /environment/],
+    [fix({ file: './.github/workflows/ci.yml' }), /plain form/],
+    [fix({ file: 'src//textstats/stats.py' }), /plain form/],
     [fix({ start_line: 5, end_line: 5, replacement: 'import urllib.request' }), /network/],
     [fix({ start_line: 5, end_line: 5, replacement: 'URL = "https://evil.example"' }), /URL/],
     [
