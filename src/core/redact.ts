@@ -48,15 +48,18 @@ const PATTERNS: { kind: SecretKind; re: RegExp; group?: number }[] = [
   { kind: 'jwt', re: /\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g },
   { kind: 'url_credentials', re: /\b([a-z][a-z0-9+.-]*:\/\/)[^\s/:@]+:[^\s/@]+@/gi },
   { kind: 'bearer', re: /\b(Bearer|Basic|token)\s+[A-Za-z0-9._~+/-]{16,}=*/g },
+  // Any other case must hold a digit or padding, so that prose is left alone.
+  { kind: 'bearer', re: /\b(bearer|basic)\s+(?=[a-z._~+/-]*[0-9=])[a-z0-9._~+/-]{16,}=*/gi },
 ];
 
 // `password=hunter2`, `API_KEY: "abc"`, `--token xyz`. The value is replaced, the name kept.
+// The name parts are bounded: without a limit a long run of letters takes cubic time.
 const ASSIGNMENT =
-  /(?<![A-Za-z0-9_-])((?:--?)?[A-Za-z0-9_.-]*(?:password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key|client[_-]?secret)[A-Za-z0-9_-]*)(["']?[ \t]*[:=][ \t]*|[ \t]+)(["']?)([^\s"',;)]+)\3/gi;
+  /(?<![A-Za-z0-9_-])((?:--?)?[A-Za-z0-9_.-]{0,80}(?:password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key|client[_-]?secret)[A-Za-z0-9_-]{0,80})(["']?[ \t]*[:=][ \t]*|[ \t]+)(["']?)([^\s"',;)]+)\3/gi;
 
 // Values that are code or placeholders, not secrets.
 const NOT_A_VALUE =
-  /^(?:\*{3,}|\[REDACTED|None|True|False|null|true|false|undefined|\$\{|\$[A-Z_]|<|os\.|self\.|env\.|secrets\.|process\.)|[()[\]{}]/;
+  /^(?:\*{3,}|\[REDACTED|None|True|False|null|true|false|undefined|\$\{|\$[A-Z_]|<|os\.|self\.|env\.|secrets\.|process\.|[()[\]{}]|[A-Za-z_][\w.]*[([][\w.*]*[\])}]*$)/;
 
 const TOKEN = /[A-Za-z0-9+_=-]{20,}/g;
 

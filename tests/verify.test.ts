@@ -59,6 +59,11 @@ describe('planCheck', () => {
     expect(plan).toMatchObject({ command: { argv: ['ruff', 'check', 'a.py'] } });
   });
 
+  it('never runs a test from outside the checkout', () => {
+    const cls = { ...c('1 failed\n'), testNodeIds: ['../t.py::test_a', '/tmp/t.py::test_a'] };
+    expect(planCheck('test_assert', cls, []).kind).toBe('skip');
+  });
+
   it('scrubs secrets from the environment', () => {
     const env = scrubbedEnv({
       PATH: '/bin',
@@ -66,6 +71,9 @@ describe('planCheck', () => {
       GITHUB_TOKEN: 'y',
       'INPUT_API-KEY': 'z',
       ACTIONS_RUNTIME_TOKEN: 'w',
+      GITHUB_ENV: '/r/env',
+      GITHUB_PATH: '/r/path',
+      GITHUB_OUTPUT: '/r/out',
       HOME: '/h',
     });
     expect(env).toEqual({ PATH: '/bin', HOME: '/h', PYTHONDONTWRITEBYTECODE: '1' });

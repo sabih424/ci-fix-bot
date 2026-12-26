@@ -97,7 +97,10 @@ export async function listPrFiles(
   }));
 }
 
-/** Find the open PR for a head branch (workflow_run payloads omit pull_requests for forks). */
+/**
+ * Find the open PR whose head is this commit (workflow_run payloads omit pull_requests for forks).
+ * Null when the branch has moved on: that push has a run of its own.
+ */
 export async function findPrForHead(
   octokit: Octokit,
   owner: string,
@@ -115,7 +118,7 @@ export async function findPrForHead(
     head: `${headOwner}:${branch}`,
     per_page: 10,
   });
-  return prs.data.find((p) => p.head.sha === sha)?.number ?? prs.data[0]?.number ?? null;
+  return prs.data.find((p) => p.head.sha === sha)?.number ?? null;
 }
 
 /** Fetch a file's text at a commit, as data. Returns null for missing, binary or huge files. */

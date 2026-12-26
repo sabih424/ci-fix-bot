@@ -14,7 +14,8 @@ export interface CheckCommand {
 export type CommandPlan = { kind: 'run'; command: CheckCommand } | { kind: 'skip'; reason: string };
 
 const SAFE_PATH = /^(?!-)[A-Za-z0-9_./-]+$/;
-const SAFE_NODE = /^(?!-)[A-Za-z0-9_./-]+\.py::[A-Za-z0-9_[\]\-.:]+$/;
+// Read from the log, so it must also stay inside the checkout.
+const SAFE_NODE = /^(?![-/])(?!(?:.*\/)?\.\.\/)[A-Za-z0-9_./-]+\.py::[A-Za-z0-9_[\]\-.:]+$/;
 
 export function planCheck(
   cls: FailureClass,
@@ -93,6 +94,8 @@ export function scrubbedEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   for (const [k, v] of Object.entries(env)) {
     if (/KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|AUTH/i.test(k)) continue;
     if (/^(?:INPUT_|ACTIONS_|GITHUB_TOKEN)/.test(k)) continue;
+    // Files a step uses to change later steps; code under test has no business there.
+    if (/^GITHUB_(?:ENV|PATH|OUTPUT|STATE|STEP_SUMMARY)$/.test(k)) continue;
     out[k] = v;
   }
   // Patched and original files are written seconds apart, often with the same

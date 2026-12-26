@@ -107,11 +107,21 @@ function redactSnippets(
 
 export async function runPipeline(input: PipelineInput): Promise<PipelineResult> {
   const log = input.log ?? ((): void => undefined);
-  const reduced = reduceLog(input.rawLog, { maxChars: input.maxLogChars });
+  const reduced = reduceLog(input.rawLog, {
+    maxChars: input.maxLogChars,
+    knownSecrets: input.knownSecrets,
+  });
   const classification = classify(reduced.reduced, { roots: input.roots });
   const redactedLog = redact(input.logOverride ?? reduced.reduced, {
     knownSecrets: input.knownSecrets,
   });
+  const clean = (s: string): string => redact(s, { knownSecrets: input.knownSecrets }).text;
+  // What the prompt quotes from the log outside the log block.
+  const promptClassification: Classification = {
+    ...classification,
+    testNodeIds: classification.testNodeIds.map(clean),
+    missing: classification.missing.map(clean),
+  };
   let redactions = redactedLog.total;
   const sentLog = redactedLog.text;
 
@@ -145,7 +155,11 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
   try {
     let d = await callJson(
       input.meter,
-      buildDiagnosePrompt({ classification, reducedLog: sentLog, snippets: red1.snippets }),
+      buildDiagnosePrompt({
+        classification: promptClassification,
+        reducedLog: sentLog,
+        snippets: red1.snippets,
+      }),
       Diagnosis,
       'diagnosis',
       diagnosisJsonSchema as JsonObject,
@@ -163,7 +177,6 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
       }
     }
     // Model output is untrusted too: strip anything secret-shaped before it can be posted.
-    const clean = (s: string): string => redact(s, { knownSecrets: input.knownSecrets }).text;
     result.diagnosis = {
       ...d,
       root_cause: clean(d.root_cause),
@@ -171,7 +184,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
         d.class_override_reason === null ? null : clean(d.class_override_reason),
     };
   } catch (err) {
-    result.diagnosisError = err instanceof Error ? err.message : String(err);
+    result.diagnosisError = clean(err instanceof Error ? err.message : String(err));
     log(`diagnosis failed: ${result.diagnosisError}`);
   }
   result.timings.diagnoseMs = Date.now() - t;
@@ -202,7 +215,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
     fixSet = await callJson(
       input.meter,
       buildFixPrompt({
-        classification,
+        classification: promptClassification,
         diagnosis,
         reducedLog: sentLog,
         snippets: red2.snippets,
@@ -214,7 +227,9 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
       fixSetJsonSchema as JsonObject,
     );
   } catch (err) {
-    result.cannotFixReason = `fix step failed: ${err instanceof Error ? err.message : String(err)}`;
+    result.cannotFixReason = clean(
+      `fix step failed: ${err instanceof Error ? err.message : String(err)}`,
+    );
     result.timings.fixMs = Date.now() - t;
     return result;
   }
@@ -236,7 +251,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
   if (v.accepted.length === 0) {
     result.cannotFixReason =
       fixSet.cannot_fix_reason !== null
-        ? redact(fixSet.cannot_fix_reason, { knownSecrets: input.knownSecrets }).text
+        ? clean(fixSet.cannot_fix_reason)
         : v.rejected.length
           ? `all proposed fixes were rejected (${v.rejected.map((r) => r.reason).join('; ')})`
           : 'the model proposed no fix';
@@ -262,7 +277,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
     placement: input.canSuggest?.(fix.file, fix.start_line, fix.end_line)
       ? 'suggestion'
       : 'comment',
-    unifiedDiff: fixDiff(fix.file, input.readFile(fix.file) ?? '', fix),
+    unifiedDiff: clean(fixDiff(fix.file, input.readFile(fix.file) ?? '', fix)),
     verifyNote: note,
   }));
   return result;

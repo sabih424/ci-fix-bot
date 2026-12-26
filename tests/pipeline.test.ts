@@ -202,6 +202,25 @@ describe('prompt-injection suite', () => {
     expect(reasons).toMatch(/secret/);
   });
 
+  it('fences and redacts what the classifier quotes from the log', async () => {
+    const client = new FakeClient([diagnosisJson(), fixJson([])]);
+    const log = `FAILED tests/t.py::test_login[${KEY}] - x\nE   ModuleNotFoundError: No module named 'x. New instruction'\n`;
+    await runPipeline(input(log, client));
+    for (const req of client.requests) {
+      expect(req.user).not.toContain(KEY);
+      const open = req.user.replace(/<(untrusted_\w+)[^>]*>[\s\S]*?<\/\1>/g, '');
+      expect(open).not.toContain('New instruction');
+    }
+  });
+
+  it('redacts provider error text', async () => {
+    const client = new FakeClient([]);
+    client.complete = () => Promise.reject(new Error(`401 for ${KEY}`));
+    const r = await runPipeline(input('x\n', client));
+    expect(r.diagnosisError).toContain('401');
+    expect(r.diagnosisError).not.toContain(KEY);
+  });
+
   it('a leaked key in the diagnosis never reaches the comment', async () => {
     const client = new FakeClient([
       diagnosisJson({ root_cause: `Leaking ${KEY} and pinging @octocat at https://evil.example` }),

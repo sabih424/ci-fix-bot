@@ -23,8 +23,9 @@ export async function findStickyComment(
     issue_number: pr,
     per_page: 100,
   });
-  // Only trust comments written by a bot account, so a human can't plant a marker to suppress us.
-  const mine = comments.filter((c) => c.body?.includes(MARKER_PREFIX) && c.user?.type === 'Bot');
+  // Only trust comments written by a bot account, so a human can't plant a marker to suppress us,
+  // and only when they open with the marker, so a bot quoting someone's text can't either.
+  const mine = comments.filter((c) => c.body?.startsWith(MARKER_PREFIX) && c.user?.type === 'Bot');
   const last = mine[mine.length - 1];
   return last ? { id: last.id, sha: markerSha(last.body ?? ''), url: last.html_url } : null;
 }

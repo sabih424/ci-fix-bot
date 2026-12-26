@@ -7,6 +7,7 @@ import {
   renderComment,
   sanitizeCell,
   sanitizeText,
+  renderSuggestionBody,
   suggestionBlock,
   type CommentInput,
 } from '../src/core/render.js';
@@ -20,10 +21,30 @@ describe('sanitizeText', () => {
     expect(t).toContain('docs');
   });
 
+  it('leaves no tag when tags are nested in each other', () => {
+    expect(sanitizeText('a <scr<b></b>ipt>x')).not.toMatch(/[<>]/);
+    expect(sanitizeText('<'.repeat(1200))).not.toContain('<');
+  });
+
   it('neutralises bare URLs and javascript: URLs', () => {
     expect(sanitizeText('go to https://evil.example/a and javascript:alert(1)')).not.toMatch(
       /https:\/\/|javascript:/,
     );
+  });
+
+  it.each([
+    '[a\\]b](https\\://evil.example)',
+    '[[x](y)](//evil.example)',
+    '[x]<b></b>(//evil.example)',
+    '[x][1]\n\n[1]: //evil.example',
+    '_https://evil.example',
+    '_www.evil.example',
+  ])('leaves no working link in %s', (text) => {
+    expect(sanitizeText(text)).not.toMatch(/\][([:]|https?\\*:|www\\*\./);
+  });
+
+  it('keeps ordinary code text', () => {
+    expect(sanitizeText('`f(a[0])` got metadata: 3')).toBe('`f(a[0])` got metadata: 3');
   });
 
   it('neutralises @mentions and issue references', () => {
@@ -34,6 +55,7 @@ describe('sanitizeText', () => {
 
   it('cannot open a code block', () => {
     expect(sanitizeText('```suggestion\nrm -rf /\n```')).not.toContain('```');
+    expect(sanitizeText('~~~suggestion\nrm -rf /\n~~~')).not.toContain('~~~');
   });
 
   it('escapes pipes in table cells and flattens newlines', () => {
@@ -55,10 +77,29 @@ describe('code blocks', () => {
   });
 });
 
+describe('renderSuggestionBody', () => {
+  it('keeps the rationale on one line', () => {
+    const body = renderSuggestionBody(
+      {
+        file: 'a.py',
+        startLine: 1,
+        endLine: 1,
+        rationale: 'x\n\n    y\n# z',
+        status: 'unverified',
+        placement: 'suggestion',
+        unifiedDiff: '',
+      },
+      'a = 1\n',
+    );
+    expect(body.split('\n')[0]).toContain('x y # z');
+  });
+});
+
 describe('marker', () => {
   it('round-trips the head sha', () => {
     const sha = '3d3c42e5aac5ba805825da76410c181273ba90b1';
-    expect(markerSha(`hello\n${marker(sha)}\n`)).toBe(sha);
+    expect(markerSha(`${marker(sha)}\nhello\n`)).toBe(sha);
+    expect(markerSha(`hello\n${marker(sha)}\n`)).toBeNull(); // quoted, not ours
     expect(markerSha('<!-- other -->')).toBeNull();
   });
 });
