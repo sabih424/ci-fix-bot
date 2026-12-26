@@ -1,6 +1,6 @@
 # Releasing CI Fix Bot
 
-Release-ready code, not published, and the benchmark hasn't run. Each step below is public or costs money; run them yourself.
+Not published yet. Steps 1 and 2 were done on 2026-10-12 with claude-haiku-5-5 (results in METRICS.md) and are kept here for re-runs. Each step is public or costs money; run them yourself.
 
 ## 1. End-to-end check on the playground (Phases 1–3 done-when)
 
@@ -34,8 +34,6 @@ git tag -f v1 v1.0.0 && git push -f origin v1
 gh release create v1.0.0 --title "v1.0.0" --generate-notes   # then tick "Publish to Marketplace" in the web UI
 ```
 
+After tagging, change `@main` to `@v1` in README.md and `examples/`.
+
 The action name "CI Fix Bot" must be unique on the Marketplace; check before publishing.
-
-## Housekeeping
-
-- The remote branch `phase-0` (from the first session) duplicates the `phase-0` tag. Delete it if you don't need it: `git push origin --delete phase-0`.

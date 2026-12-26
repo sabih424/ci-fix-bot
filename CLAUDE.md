@@ -11,10 +11,7 @@
 
 ## Status
 - Phase 0 done (tag phase-0).
-- Phases 1–4 code complete and tested offline. Remaining done-when checks need a model run:
-  - Phase 1/2: a broken PR on the playground repo gets a diagnosis comment and a clickable suggestion.
-  - Phase 3: a local model end to end through the CLI.
-  - Phase 4: `bench/run_bench.py` with an API model and a local model, plus the raw-tail ablation.
+- Phases 1–4 done with claude-haiku-5-5, including the playground PRs, the benchmark and the raw-tail ablation (METRICS.md). Still open: a local model end to end through the CLI and in the benchmark.
 - Phase 5 (Marketplace release, GIF, ADOPTERS.md) not started. See RELEASE.md.
 
 ## Commands
