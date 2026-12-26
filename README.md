@@ -43,13 +43,15 @@ ci-fix-bot:
     - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
       with: { python-version: '3.12' }
     - run: pip install -r requirements-dev.txt # your tools, used to verify fixes
-    - uses: sabih424/ci-fix-bot@v1
+    - uses: sabih424/ci-fix-bot@main
       with:
         model: gpt-4o-mini
         api-key: ${{ secrets.OPENAI_API_KEY }}
 ```
 
 Check out the PR **head** commit (`ref:` above), not the default merge commit, so line numbers match the suggestions. Without it the bot still diagnoses and suggests, but marks fixes unverified.
+
+There is no tagged release yet, so the examples use `@main`. To stop it changing under you, pin a commit SHA instead.
 
 Full examples: [`examples/in-workflow.yml`](examples/in-workflow.yml), [`examples/workflow-run.yml`](examples/workflow-run.yml), [`examples/self-hosted-ollama.yml`](examples/self-hosted-ollama.yml).
 
@@ -67,7 +69,7 @@ Full examples: [`examples/in-workflow.yml`](examples/in-workflow.yml), [`example
 Point `base-url` at any OpenAI-compatible server. With Ollama on a self-hosted runner:
 
 ```yaml
-- uses: sabih424/ci-fix-bot@v1
+- uses: sabih424/ci-fix-bot@main
   with:
     provider: openai-compatible
     base-url: http://localhost:11434/v1

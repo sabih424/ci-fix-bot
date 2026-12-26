@@ -38,7 +38,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements-dev.txt # same tools as CI, used to verify fixes
-      - uses: sabih424/ci-fix-bot@v1
+      - uses: sabih424/ci-fix-bot@main
         with:
           model: gpt-4o-mini
           api-key: ${{ secrets.OPENAI_API_KEY }}
