@@ -22,7 +22,7 @@ jobs:
       actions: read
     steps:
       # No checkout: nothing from the PR is executed here.
-      - uses: sabih424/ci-fix-bot@v1
+      - uses: sabih424/ci-fix-bot@main
         with:
           model: gpt-4o-mini
           api-key: ${{ secrets.OPENAI_API_KEY }}

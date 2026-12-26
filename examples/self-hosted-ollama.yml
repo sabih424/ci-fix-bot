@@ -30,7 +30,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
       - run: pip install -r requirements-dev.txt
-      - uses: sabih424/ci-fix-bot@v1
+      - uses: sabih424/ci-fix-bot@main
         with:
           provider: openai-compatible
           base-url: http://localhost:11434/v1

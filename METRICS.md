@@ -16,7 +16,7 @@ Raw facts only. Every number comes from a real run; anything not yet measured is
 
 ## End-to-end on GitHub (2026-10-12)
 
-- Playground PRs sabih424/ci-fix-bot-playground#1 (ruff F401) and #2 (off-by-one test): bot job posted a diagnosis comment and a ✅ verified one-click suggestion on both (claude-haiku-5-5). First run found a bug: deletions were posted as a suggestion with one blank line; fixed in 155fce5 and re-posted.
+- Playground PRs (private repo) sabih424/ci-fix-bot-playground#1 (ruff F401) and #2 (off-by-one test): bot job posted a diagnosis comment and a ✅ verified one-click suggestion on both (claude-haiku-5-5). First run found a bug: deletions were posted as a suggestion with one blank line; fixed in 155fce5 and re-posted.
 
 ## Harness check (2026-10-11, not a model result)
 
