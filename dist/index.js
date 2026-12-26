@@ -47817,7 +47817,12 @@ const ZWSP = '​';
 /** Make untrusted text safe to drop into markdown prose. */
 function sanitizeText(text, maxChars = 1200) {
     let t = text.slice(0, maxChars);
-    t = t.replace(/<[^>]*>/g, ''); // raw HTML, first: removing it can join the parts of a link
+    // Raw HTML, first: removing it can join the parts of a link, or of another tag.
+    let before;
+    do {
+        before = t;
+        t = t.replace(/<[^>]*>/g, '');
+    } while (t !== before);
     t = t.replace(/!\[[^\]]*\]\([^)]*\)/g, ''); // images
     t = t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'); // links -> text
     t = t.replace(/\](?=[([:])/g, `]${ZWSP}`); // nested or escaped links, link definitions

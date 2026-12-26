@@ -21,6 +21,11 @@ describe('sanitizeText', () => {
     expect(t).toContain('docs');
   });
 
+  it('removes tags that only appear once others are gone', () => {
+    expect(sanitizeText('a <scr<b></b>ipt>x')).toBe('a x');
+    expect(sanitizeText('<'.repeat(1200))).not.toContain('<');
+  });
+
   it('neutralises bare URLs and javascript: URLs', () => {
     expect(sanitizeText('go to https://evil.example/a and javascript:alert(1)')).not.toMatch(
       /https:\/\/|javascript:/,
