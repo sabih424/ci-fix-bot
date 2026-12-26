@@ -1,7 +1,7 @@
 # Exact pins for the Python tools used to capture fixture logs.
 # Rule: newest release that is at least 7 days old when pinned (2026-10-10).
 ruff==0.16.10
-black==26.5.1
+black==26.10.1
 mypy==2.4.0
 pytest==9.1.1
 pip==26.2.1
