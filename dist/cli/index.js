@@ -11011,7 +11011,7 @@ const CLASSES = `Failure classes:
 - other: anything else (syntax errors, crashes, no tests collected)`;
 /** Escape a closing tag so data cannot end its own block early. */
 function fence(tag, body, attrs = '') {
-    const safe = body.replace(new RegExp(`</?${tag}`, 'gi'), (m) => m.replace('<', '&lt;'));
+    const safe = body.replace(new RegExp(`<(/?${tag})`, 'gi'), '&lt;$1');
     return `<${tag}${attrs}>\n${safe}\n</${tag}>`;
 }
 function renderSnippets(snippets) {
