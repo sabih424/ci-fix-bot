@@ -39,7 +39,7 @@ const CLASSES = `Failure classes:
 
 /** Escape a closing tag so data cannot end its own block early. */
 function fence(tag: string, body: string, attrs = ''): string {
-  const safe = body.replace(new RegExp(`</?${tag}`, 'gi'), (m) => m.replace('<', '&lt;'));
+  const safe = body.replace(new RegExp(`<(/?${tag})`, 'gi'), '&lt;$1');
   return `<${tag}${attrs}>\n${safe}\n</${tag}>`;
 }
 

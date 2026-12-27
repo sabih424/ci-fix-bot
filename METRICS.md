@@ -30,7 +30,7 @@ Raw facts only. Every number comes from a real run; anything not yet measured is
 - Secret redaction false positives on the 63 real logs: 0
 - Prompt-injection suite: 5 injection logs × (prompt never contains the key; dangerous fixes rejected) all pass in `tests/pipeline.test.ts`
 
-## Tests (2026-10-11)
+## Tests (2026-12-27)
 
 - 315 vitest tests passing; tsc strict, eslint (strictTypeChecked, core purity rules) clean
 
@@ -42,6 +42,8 @@ Raw facts only. Every number comes from a real run; anything not yet measured is
 ## Fixture corpus (Phase 0, 2026-10-10)
 
 Captured by running the real tools on injected bugs (`fixtures/capture.py`) and from real GitHub Actions runs on the playground repo (`fixtures/fetch_gha_logs.py`). Tools: Python 3.12.15, ruff 0.16.10, black 26.5.1, mypy 2.4.0, pytest 9.1.1, pip 26.2.1.
+
+The black pin moved to 26.10.1 on 2026-12-27, after these logs and the benchmark. Both versions give the same `--check --diff` output and the same formatted files on all 5 fixture repos and 120 bench cases, so the numbers here stand. The benchmark itself was not re-run.
 
 - Local logs: 42 (lint 7, format 7, type 7, import_dep 7, test_assert 11, other 3; includes 2 mixed lint/type + test logs, labelled test_assert)
 - Local determinism: 40/40 non-network logs identical on recapture (durations, object addresses and diff timestamps masked); 2 pip logs depend on PyPI and are excluded
